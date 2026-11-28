@@ -1,0 +1,21 @@
+{
+  "name": "icalp-conference-skills",
+  "version": "0.1.0",
+  "description": "Conference skills for ICALP.",
+  "skills": [
+    "./skills/icalp-topic-selection",
+    "./skills/icalp-workflow",
+    "./skills/icalp-writing-style",
+    "./skills/icalp-related-work",
+    "./skills/icalp-experiments",
+    "./skills/icalp-reproducibility",
+    "./skills/icalp-supplementary",
+    "./skills/icalp-artifact",
+    "./skills/icalp-submission",
+    "./skills/icalp-review-process",
+    "./skills/icalp-author-response",
+    "./skills/icalp-camera-ready",
+    "./skills/icalp-oral",
+    "./skills/icalp-poster"
+  ]
+}

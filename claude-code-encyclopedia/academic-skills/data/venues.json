@@ -1,0 +1,2400 @@
+{
+  "schemaVersion": 1,
+  "asOf": "2026-11-28",
+  "systems": {
+    "core": {
+      "label": "CORE",
+      "edition": "ICORE 2026",
+      "url": "https://portal.core.edu.au/conf-ranks/?search=&by=all&source=ICORE2026&sort=atitle&page=1",
+      "note": "Ranks come from the ICORE 2026 export of the CORE portal, matched on the portal's row id. The history strip reads the 2018, 2020, 2021 and 2023 editions the same way. A dash means the edition does not list the venue, and TBR means to be reviewed.",
+      "editions": [
+        {
+          "id": "CORE2018",
+          "year": 2018
+        },
+        {
+          "id": "CORE2020",
+          "year": 2020
+        },
+        {
+          "id": "CORE2021",
+          "year": 2021
+        },
+        {
+          "id": "CORE2023",
+          "year": 2023
+        },
+        {
+          "id": "ICORE2026",
+          "year": 2026
+        }
+      ]
+    },
+    "ccf": {
+      "label": "CCF",
+      "edition": "7th edition, 2026-03-31, corrected 2026-04-09",
+      "url": "https://www.ccf.org.cn/Academic_Evaluation/By_category/",
+      "note": "Classes come from the PDF of the China Computer Federation list, 7th edition, published 31 March 2026 and corrected 9 April 2026. The category pages on the CCF site were still showing an older edition when this was checked. CCF asks that the list not be used as the sole basis for evaluating anyone's work."
+    }
+  },
+  "areas": [
+    {
+      "id": "vision",
+      "label": "Computer vision",
+      "short": "Vision",
+      "words": [
+        "vision",
+        "image",
+        "video",
+        "multimedia",
+        "medical imaging",
+        "cv"
+      ]
+    },
+    {
+      "id": "ml",
+      "label": "Machine learning",
+      "short": "ML",
+      "words": [
+        "machine learning",
+        "deep learning",
+        "ml",
+        "learning"
+      ]
+    },
+    {
+      "id": "nlp",
+      "label": "Natural language processing",
+      "short": "NLP",
+      "words": [
+        "nlp",
+        "language",
+        "computational linguistics",
+        "text"
+      ]
+    },
+    {
+      "id": "ai",
+      "label": "Artificial intelligence",
+      "short": "AI",
+      "words": [
+        "ai",
+        "artificial intelligence",
+        "planning",
+        "reasoning"
+      ]
+    },
+    {
+      "id": "robotics",
+      "label": "Robotics",
+      "short": "Robotics",
+      "words": [
+        "robot",
+        "robots",
+        "robotics",
+        "autonomous"
+      ]
+    },
+    {
+      "id": "hci",
+      "label": "HCI & accessibility",
+      "short": "HCI",
+      "words": [
+        "hci",
+        "human-computer interaction",
+        "accessibility",
+        "a11y",
+        "interaction",
+        "ux",
+        "ubiquitous"
+      ]
+    },
+    {
+      "id": "graphics",
+      "label": "Graphics, VR & visualization",
+      "short": "Graphics",
+      "words": [
+        "graphics",
+        "vr",
+        "ar",
+        "xr",
+        "visualization",
+        "rendering"
+      ]
+    },
+    {
+      "id": "security",
+      "label": "Security & cryptography",
+      "short": "Security",
+      "words": [
+        "security",
+        "privacy",
+        "cryptography",
+        "crypto"
+      ]
+    },
+    {
+      "id": "systems",
+      "label": "Systems & architecture",
+      "short": "Systems",
+      "words": [
+        "systems",
+        "architecture",
+        "operating systems",
+        "hardware",
+        "performance",
+        "eda"
+      ]
+    },
+    {
+      "id": "networks",
+      "label": "Networking & mobile",
+      "short": "Networks",
+      "words": [
+        "network",
+        "networks",
+        "networking",
+        "mobile",
+        "wireless"
+      ]
+    },
+    {
+      "id": "data",
+      "label": "Data & information retrieval",
+      "short": "Data & IR",
+      "words": [
+        "database",
+        "databases",
+        "data",
+        "data mining",
+        "information retrieval",
+        "ir",
+        "web",
+        "search"
+      ]
+    },
+    {
+      "id": "theory",
+      "label": "Theory & logic",
+      "short": "Theory",
+      "words": [
+        "theory",
+        "algorithms",
+        "complexity",
+        "logic",
+        "geometry",
+        "economics"
+      ]
+    },
+    {
+      "id": "plse",
+      "label": "Programming languages & software engineering",
+      "short": "PL & SE",
+      "words": [
+        "software engineering",
+        "se",
+        "programming languages",
+        "pl",
+        "verification",
+        "testing"
+      ]
+    }
+  ],
+  "venues": [
+    {
+      "id": "3dv",
+      "name": "3DV",
+      "fullName": "International Conference on 3D Vision",
+      "aliases": [
+        "3DIMPVT",
+        "3DIM",
+        "3DPVT",
+        "3D Vision"
+      ],
+      "area": "vision",
+      "field": "Computer vision",
+      "kind": "conference",
+      "call": "https://3dv.org/",
+      "core": {
+        "status": "not-listed",
+        "why": "Not in the ICORE 2026 list."
+      },
+      "ccf": {
+        "rank": "C",
+        "page": 49
+      }
+    },
+    {
+      "id": "aaai",
+      "name": "AAAI",
+      "fullName": "AAAI Conference on Artificial Intelligence",
+      "aliases": [],
+      "area": "ai",
+      "field": "Artificial intelligence",
+      "kind": "conference",
+      "call": "https://aaai.org/conference/aaai/aaai-27/submission-instructions/",
+      "core": {
+        "status": "ranked",
+        "rank": "A*",
+        "id": 1629,
+        "title": "National Conference of the American Association for Artificial Intelligence",
+        "history": {
+          "CORE2018": "A*",
+          "CORE2020": "A*",
+          "CORE2021": "A*",
+          "CORE2023": "A*",
+          "ICORE2026": "A*"
+        }
+      },
+      "ccf": {
+        "rank": "A",
+        "page": 57
+      }
+    },
+    {
+      "id": "acl",
+      "name": "ACL",
+      "fullName": "Annual Meeting of the Association for Computational Linguistics",
+      "aliases": [],
+      "area": "nlp",
+      "field": "Natural language processing",
+      "kind": "conference",
+      "call": "https://2026.aclweb.org/calls/main_conference_papers/",
+      "core": {
+        "status": "ranked",
+        "rank": "A*",
+        "id": 196,
+        "title": "Association for Computational Linguistics",
+        "history": {
+          "CORE2018": "A*",
+          "CORE2020": "A*",
+          "CORE2021": "A*",
+          "CORE2023": "A*",
+          "ICORE2026": "A*"
+        }
+      },
+      "ccf": {
+        "rank": "A",
+        "page": 57
+      }
+    },
+    {
+      "id": "acmmm",
+      "name": "ACM Multimedia",
+      "fullName": "ACM International Conference on Multimedia",
+      "aliases": [
+        "ACM MM",
+        "MM",
+        "ACMMM"
+      ],
+      "area": "vision",
+      "field": "Multimedia",
+      "kind": "conference",
+      "call": "https://2026.acmmm.org/site/author-instructions.html",
+      "core": {
+        "status": "ranked",
+        "rank": "A*",
+        "id": 37,
+        "title": "ACM Multimedia",
+        "history": {
+          "CORE2018": "A*",
+          "CORE2020": "A*",
+          "CORE2021": "A*",
+          "CORE2023": "A*",
+          "ICORE2026": "A*"
+        }
+      },
+      "ccf": {
+        "rank": "A",
+        "page": 47
+      }
+    },
+    {
+      "id": "arr",
+      "name": "ARR",
+      "fullName": "ACL Rolling Review",
+      "aliases": [
+        "ACL Rolling Review",
+        "Rolling Review"
+      ],
+      "area": "nlp",
+      "field": "NLP review process",
+      "kind": "process",
+      "call": "https://aclrollingreview.org/cfp",
+      "core": {
+        "status": "process",
+        "why": "A review process shared by the ACL venues, not a venue, so it has no rank of its own."
+      },
+      "ccf": {
+        "note": "CCF lists the ACL venues, not the review process."
+      }
+    },
+    {
+      "id": "ase",
+      "name": "ASE",
+      "fullName": "IEEE/ACM International Conference on Automated Software Engineering",
+      "aliases": [
+        "KBSE"
+      ],
+      "area": "plse",
+      "field": "Software engineering",
+      "kind": "conference",
+      "call": "https://conf.researchr.org/track/ase-2026/ase-2026-submission-instructions-and-policies",
+      "core": {
+        "status": "ranked",
+        "rank": "A*",
+        "id": 279,
+        "title": "Automated Software Engineering Conference",
+        "history": {
+          "CORE2018": "A",
+          "CORE2020": "A",
+          "CORE2021": "A*",
+          "CORE2023": "A*",
+          "ICORE2026": "A*"
+        }
+      },
+      "ccf": {
+        "rank": "A",
+        "page": 27
+      }
+    },
+    {
+      "id": "asplos",
+      "name": "ASPLOS",
+      "fullName": "ACM International Conference on Architectural Support for Programming Languages and Operating Systems",
+      "aliases": [],
+      "area": "systems",
+      "field": "Computer systems",
+      "kind": "conference",
+      "call": "https://www.asplos-conference.org/asplos2026/cfp/",
+      "core": {
+        "status": "ranked",
+        "rank": "A*",
+        "id": 147,
+        "title": "Architectural Support for Programming Languages and Operating Systems",
+        "history": {
+          "CORE2018": "A*",
+          "CORE2020": "A*",
+          "CORE2021": "A*",
+          "CORE2023": "A*",
+          "ICORE2026": "A*"
+        }
+      },
+      "ccf": {
+        "rank": "A",
+        "page": 5
+      }
+    },
+    {
+      "id": "assets",
+      "name": "ASSETS",
+      "fullName": "International ACM SIGACCESS Conference on Computers and Accessibility",
+      "aliases": [
+        "SIGACCESS"
+      ],
+      "area": "hci",
+      "field": "Accessibility",
+      "kind": "conference",
+      "call": "https://www.sigaccess.org/",
+      "core": {
+        "status": "ranked",
+        "rank": "A",
+        "id": 2258,
+        "title": "International ACM SIGACCESS Conference on Computers and Accessibility",
+        "history": {
+          "CORE2021": "A",
+          "CORE2023": "A",
+          "ICORE2026": "A"
+        }
+      },
+      "ccf": {
+        "rank": "C",
+        "page": 66
+      }
+    },
+    {
+      "id": "bmvc",
+      "name": "BMVC",
+      "fullName": "British Machine Vision Conference",
+      "aliases": [],
+      "area": "vision",
+      "field": "Computer vision",
+      "kind": "conference",
+      "call": "https://bmva.org/",
+      "core": {
+        "status": "ranked",
+        "rank": "A",
+        "id": 296,
+        "title": "British Machine Vision Conference",
+        "history": {
+          "CORE2023": "A",
+          "ICORE2026": "A"
+        }
+      },
+      "ccf": {
+        "rank": "C",
+        "page": 59
+      }
+    },
+    {
+      "id": "cav",
+      "name": "CAV",
+      "fullName": "International Conference on Computer Aided Verification",
+      "aliases": [],
+      "area": "plse",
+      "field": "Formal verification",
+      "kind": "conference",
+      "call": "http://conferences.i-cav.org/2026/cfp/",
+      "core": {
+        "status": "ranked",
+        "rank": "A*",
+        "id": 331,
+        "title": "Computer Aided Verification",
+        "history": {
+          "CORE2018": "A*",
+          "CORE2020": "A*",
+          "CORE2021": "A*",
+          "CORE2023": "A*",
+          "ICORE2026": "A*"
+        }
+      },
+      "ccf": {
+        "rank": "A",
+        "page": 41
+      }
+    },
+    {
+      "id": "ccs",
+      "name": "CCS",
+      "fullName": "ACM SIGSAC Conference on Computer and Communications Security",
+      "aliases": [
+        "ACM CCS"
+      ],
+      "area": "security",
+      "field": "Security",
+      "kind": "conference",
+      "call": "https://www.sigsac.org/",
+      "core": {
+        "status": "ranked",
+        "rank": "A*",
+        "id": 12,
+        "title": "ACM Conference on Computer and Communications Security",
+        "history": {
+          "CORE2018": "A*",
+          "CORE2020": "A*",
+          "CORE2021": "A*",
+          "CORE2023": "A*",
+          "ICORE2026": "A*"
+        }
+      },
+      "ccf": {
+        "rank": "A",
+        "page": 20
+      }
+    },
+    {
+      "id": "chi",
+      "name": "CHI",
+      "fullName": "ACM CHI Conference on Human Factors in Computing Systems",
+      "aliases": [
+        "SIGCHI",
+        "ACM CHI"
+      ],
+      "area": "hci",
+      "field": "Human-computer interaction",
+      "kind": "conference",
+      "call": "https://chi.acm.org/",
+      "core": {
+        "status": "ranked",
+        "rank": "A*",
+        "id": 1053,
+        "title": "International Conference on Human Factors in Computing Systems",
+        "history": {
+          "CORE2018": "A*",
+          "CORE2020": "A*",
+          "CORE2021": "A*",
+          "CORE2023": "A*",
+          "ICORE2026": "A*"
+        }
+      },
+      "ccf": {
+        "rank": "A",
+        "page": 64
+      }
+    },
+    {
+      "id": "chi-access",
+      "name": "CHI accessibility",
+      "fullName": "CHI accessibility subcommittee",
+      "aliases": [
+        "CHI access"
+      ],
+      "area": "hci",
+      "field": "Accessibility at CHI",
+      "kind": "subset",
+      "call": "https://chi.acm.org/",
+      "core": {
+        "status": "subset",
+        "why": "A subcommittee of CHI, not a separate venue. CHI itself is ranked A* in ICORE 2026 and class A by CCF."
+      },
+      "ccf": {
+        "note": "CCF lists CHI, not its subcommittees."
+      }
+    },
+    {
+      "id": "colt",
+      "name": "COLT",
+      "fullName": "Conference on Learning Theory",
+      "aliases": [],
+      "area": "ml",
+      "field": "Learning theory",
+      "kind": "conference",
+      "call": "https://learningtheory.org/colt2026/cfp.html",
+      "core": {
+        "status": "ranked",
+        "rank": "A*",
+        "id": 124,
+        "title": "Conference on Learning Theory",
+        "history": {
+          "CORE2018": "A*",
+          "CORE2020": "A*",
+          "CORE2021": "A*",
+          "CORE2023": "A*",
+          "ICORE2026": "A*"
+        }
+      },
+      "ccf": {
+        "rank": "B",
+        "page": 58
+      }
+    },
+    {
+      "id": "corl",
+      "name": "CoRL",
+      "fullName": "Conference on Robot Learning",
+      "aliases": [],
+      "area": "robotics",
+      "field": "Robot learning",
+      "kind": "conference",
+      "call": "https://sites.google.com/corl.org/corl2026/contributions/instruction-for-authors",
+      "core": {
+        "status": "unranked",
+        "why": "ICORE 2026 lists it as Unranked, as CORE 2023 did.",
+        "history": {
+          "CORE2023": "Unranked",
+          "ICORE2026": "Unranked"
+        },
+        "id": 2308
+      },
+      "ccf": {}
+    },
+    {
+      "id": "crypto",
+      "name": "CRYPTO",
+      "fullName": "Annual International Cryptology Conference",
+      "aliases": [
+        "IACR Crypto",
+        "Advances in Cryptology"
+      ],
+      "area": "security",
+      "field": "Cryptography",
+      "kind": "conference",
+      "call": "https://crypto.iacr.org/",
+      "core": {
+        "status": "ranked",
+        "rank": "A*",
+        "id": 94,
+        "title": "Advances in Cryptology",
+        "history": {
+          "CORE2018": "A*",
+          "CORE2020": "A*",
+          "CORE2021": "A*",
+          "CORE2023": "A*",
+          "ICORE2026": "A*"
+        }
+      },
+      "ccf": {
+        "rank": "A",
+        "page": 20
+      }
+    },
+    {
+      "id": "cscw",
+      "name": "CSCW",
+      "fullName": "ACM SIGCHI Conference on Computer-Supported Cooperative Work & Social Computing",
+      "aliases": [],
+      "area": "hci",
+      "field": "Human-computer interaction",
+      "kind": "conference",
+      "call": "https://cscw.acm.org/",
+      "core": {
+        "status": "ranked",
+        "rank": "A",
+        "id": 13,
+        "title": "ACM Conference on Computer Supported Cooperative Work",
+        "history": {
+          "CORE2018": "A",
+          "CORE2020": "A",
+          "CORE2021": "A",
+          "CORE2023": "A",
+          "ICORE2026": "A"
+        }
+      },
+      "ccf": {
+        "rank": "A",
+        "page": 64
+      }
+    },
+    {
+      "id": "cvpr",
+      "name": "CVPR",
+      "fullName": "IEEE/CVF Conference on Computer Vision and Pattern Recognition",
+      "aliases": [],
+      "area": "vision",
+      "field": "Computer vision",
+      "kind": "conference",
+      "call": "https://cvpr.thecvf.com/Conferences/2026/AuthorGuidelines",
+      "core": {
+        "status": "ranked",
+        "rank": "A*",
+        "id": 604,
+        "title": "IEEE Conference on Computer Vision and Pattern Recognition",
+        "history": {
+          "CORE2018": "A*",
+          "CORE2020": "A*",
+          "CORE2021": "A*",
+          "CORE2023": "A*",
+          "ICORE2026": "A*"
+        }
+      },
+      "ccf": {
+        "rank": "A",
+        "page": 57
+      }
+    },
+    {
+      "id": "dac",
+      "name": "DAC",
+      "fullName": "DAC: The Chips to Systems Conference (Design Automation Conference)",
+      "aliases": [],
+      "area": "systems",
+      "field": "Design automation",
+      "kind": "conference",
+      "call": "https://www.dac.com/",
+      "core": {
+        "status": "ranked",
+        "rank": "A*",
+        "id": 1996,
+        "title": "Design Automation Conf",
+        "history": {
+          "CORE2018": "A",
+          "CORE2023": "TBR",
+          "ICORE2026": "A*"
+        }
+      },
+      "ccf": {
+        "rank": "A",
+        "page": 5
+      }
+    },
+    {
+      "id": "dis",
+      "name": "DIS",
+      "fullName": "ACM Conference on Designing Interactive Systems",
+      "aliases": [],
+      "area": "hci",
+      "field": "Human-computer interaction",
+      "kind": "conference",
+      "call": "https://dis.acm.org/",
+      "core": {
+        "status": "ranked",
+        "rank": "A",
+        "id": 422,
+        "title": "Designing Interactive Systems",
+        "history": {
+          "CORE2018": "B",
+          "CORE2020": "B",
+          "CORE2021": "A",
+          "CORE2023": "A",
+          "ICORE2026": "A"
+        }
+      },
+      "ccf": {
+        "rank": "C",
+        "page": 66
+      }
+    },
+    {
+      "id": "eacl",
+      "name": "EACL",
+      "fullName": "Conference of the European Chapter of the Association for Computational Linguistics",
+      "aliases": [],
+      "area": "nlp",
+      "field": "Natural language processing",
+      "kind": "conference",
+      "call": "https://aclrollingreview.org/cfp",
+      "core": {
+        "status": "ranked",
+        "rank": "A",
+        "id": 468,
+        "title": "European Association for Computational Linguistics",
+        "history": {
+          "CORE2018": "A",
+          "CORE2020": "A",
+          "CORE2021": "A",
+          "CORE2023": "A",
+          "ICORE2026": "A"
+        }
+      },
+      "ccf": {}
+    },
+    {
+      "id": "ec",
+      "name": "EC",
+      "fullName": "ACM Conference on Economics and Computation",
+      "aliases": [
+        "ACM EC",
+        "SIGecom",
+        "Electronic Commerce"
+      ],
+      "area": "theory",
+      "field": "Economics and computation",
+      "kind": "conference",
+      "call": "https://ec26.sigecom.org/call-for-contributions-acm/papers/",
+      "core": {
+        "status": "ranked",
+        "rank": "A*",
+        "id": 14,
+        "title": "ACM Conference on Economics and Computation",
+        "history": {
+          "CORE2018": "A*",
+          "CORE2020": "A*",
+          "CORE2021": "A*",
+          "CORE2023": "A*",
+          "ICORE2026": "A*"
+        }
+      },
+      "ccf": {}
+    },
+    {
+      "id": "eccv",
+      "name": "ECCV",
+      "fullName": "European Conference on Computer Vision",
+      "aliases": [],
+      "area": "vision",
+      "field": "Computer vision",
+      "kind": "conference",
+      "call": "https://eccv.ecva.net/Conferences/2026/SubmissionPolicies",
+      "core": {
+        "status": "ranked",
+        "rank": "A*",
+        "id": 479,
+        "title": "European Conference on Computer Vision",
+        "history": {
+          "CORE2018": "A",
+          "CORE2020": "A",
+          "CORE2021": "A*",
+          "CORE2023": "A*",
+          "ICORE2026": "A*"
+        }
+      },
+      "ccf": {
+        "rank": "B",
+        "page": 58
+      }
+    },
+    {
+      "id": "emnlp",
+      "name": "EMNLP",
+      "fullName": "Conference on Empirical Methods in Natural Language Processing",
+      "aliases": [],
+      "area": "nlp",
+      "field": "Natural language processing",
+      "kind": "conference",
+      "call": "https://2025.emnlp.org/calls/main_conference_papers/",
+      "core": {
+        "status": "ranked",
+        "rank": "A*",
+        "id": 448,
+        "title": "Empirical Methods in Natural Language Processing",
+        "history": {
+          "CORE2018": "A",
+          "CORE2020": "A",
+          "CORE2021": "A",
+          "CORE2023": "A*",
+          "ICORE2026": "A*"
+        }
+      },
+      "ccf": {
+        "rank": "B",
+        "page": 58
+      }
+    },
+    {
+      "id": "eurocrypt",
+      "name": "Eurocrypt",
+      "fullName": "Annual International Conference on the Theory and Applications of Cryptographic Techniques",
+      "aliases": [
+        "IACR Eurocrypt",
+        "Advances in Cryptology"
+      ],
+      "area": "security",
+      "field": "Cryptography",
+      "kind": "conference",
+      "call": "https://eurocrypt.iacr.org/2026/callforpapers.php",
+      "core": {
+        "status": "ranked",
+        "rank": "A*",
+        "id": 1242,
+        "title": "International Conference on the Theory and Application of Cryptographic Techniques",
+        "history": {
+          "CORE2018": "A*",
+          "CORE2020": "A*",
+          "CORE2021": "A*",
+          "CORE2023": "A*",
+          "ICORE2026": "A*"
+        }
+      },
+      "ccf": {
+        "rank": "A",
+        "page": 20
+      }
+    },
+    {
+      "id": "facct",
+      "name": "FAccT",
+      "fullName": "ACM Conference on Fairness, Accountability, and Transparency",
+      "aliases": [
+        "FAT*",
+        "FATML"
+      ],
+      "area": "hci",
+      "field": "Fairness and accountability",
+      "kind": "conference",
+      "call": "https://fatconference.org/2026/authorguide.html",
+      "core": {
+        "status": "not-listed",
+        "why": "Not in the ICORE 2026 list."
+      },
+      "ccf": {}
+    },
+    {
+      "id": "focs",
+      "name": "FOCS",
+      "fullName": "IEEE Symposium on Foundations of Computer Science",
+      "aliases": [],
+      "area": "theory",
+      "field": "Theory",
+      "kind": "conference",
+      "call": "https://sanjeevkhanna.org/FOCS2026_CFP.html",
+      "core": {
+        "status": "ranked",
+        "rank": "A*",
+        "id": 745,
+        "title": "IEEE Symposium on Foundations of Computer Science",
+        "history": {
+          "CORE2018": "A*",
+          "CORE2020": "A*",
+          "CORE2021": "A*",
+          "CORE2023": "A*",
+          "ICORE2026": "A*"
+        }
+      },
+      "ccf": {
+        "rank": "A",
+        "page": 41
+      }
+    },
+    {
+      "id": "fse",
+      "name": "FSE",
+      "fullName": "ACM International Conference on the Foundations of Software Engineering",
+      "aliases": [
+        "ESEC/FSE",
+        "ESEC",
+        "SIGSOFT FSE"
+      ],
+      "area": "plse",
+      "field": "Software engineering",
+      "kind": "conference",
+      "call": "https://conf.researchr.org/track/fse-2026/fse-2026-how-to-submit",
+      "core": {
+        "status": "ranked",
+        "rank": "A*",
+        "id": 52,
+        "title": "ACM International Conference on the Foundations of Software Engineering (was ESEC/FSE, changed 2024; duplicate previously listed as ESEC, removed from DB)",
+        "history": {
+          "CORE2018": "A*",
+          "CORE2020": "A*",
+          "CORE2021": "A*",
+          "CORE2023": "A*",
+          "ICORE2026": "A*"
+        }
+      },
+      "ccf": {
+        "rank": "A",
+        "page": 27
+      }
+    },
+    {
+      "id": "hpca",
+      "name": "HPCA",
+      "fullName": "IEEE International Symposium on High-Performance Computer Architecture",
+      "aliases": [],
+      "area": "systems",
+      "field": "Computer architecture",
+      "kind": "conference",
+      "call": "https://conf.researchr.org/track/hpca-2027/hpca-2027-main-conference",
+      "core": {
+        "status": "ranked",
+        "rank": "A*",
+        "id": 1386,
+        "title": "International Symposium on High Performance Computer Architecture",
+        "history": {
+          "CORE2018": "A*",
+          "CORE2020": "A*",
+          "CORE2021": "A*",
+          "CORE2023": "A*",
+          "ICORE2026": "A*"
+        }
+      },
+      "ccf": {
+        "rank": "A",
+        "page": 5
+      }
+    },
+    {
+      "id": "hri",
+      "name": "HRI",
+      "fullName": "ACM/IEEE International Conference on Human-Robot Interaction",
+      "aliases": [],
+      "area": "robotics",
+      "field": "Human-robot interaction",
+      "kind": "conference",
+      "call": "https://humanrobotinteraction.org/2026/full-papers/",
+      "core": {
+        "status": "ranked",
+        "rank": "A*",
+        "id": 2310,
+        "title": "ACM/IEEE International Conference on Human-Robot Interaction",
+        "history": {
+          "CORE2023": "A",
+          "ICORE2026": "A*"
+        }
+      },
+      "ccf": {}
+    },
+    {
+      "id": "icalp",
+      "name": "ICALP",
+      "fullName": "International Colloquium on Automata, Languages, and Programming",
+      "aliases": [],
+      "area": "theory",
+      "field": "Theory",
+      "kind": "conference",
+      "call": "https://icalppodcspaa2026.cs.rhul.ac.uk/icalp-cfp",
+      "core": {
+        "status": "ranked",
+        "rank": "A*",
+        "id": 864,
+        "title": "International Colloquium on Automata Languages and Programming",
+        "history": {
+          "CORE2018": "A",
+          "CORE2020": "A",
+          "CORE2021": "A",
+          "CORE2023": "A",
+          "ICORE2026": "A*"
+        }
+      },
+      "ccf": {
+        "rank": "B",
+        "page": 42
+      }
+    },
+    {
+      "id": "icaps",
+      "name": "ICAPS",
+      "fullName": "International Conference on Automated Planning and Scheduling",
+      "aliases": [
+        "AIPS"
+      ],
+      "area": "ai",
+      "field": "Planning",
+      "kind": "conference",
+      "call": "https://icaps27.icaps-conference.org/calls/cfp/",
+      "core": {
+        "status": "ranked",
+        "rank": "A*",
+        "id": 919,
+        "title": "International Conference on Automated Planning and Scheduling",
+        "history": {
+          "CORE2018": "A*",
+          "CORE2020": "A*",
+          "CORE2021": "A*",
+          "CORE2023": "A*",
+          "ICORE2026": "A*"
+        }
+      },
+      "ccf": {
+        "rank": "B",
+        "page": 58
+      }
+    },
+    {
+      "id": "iccv",
+      "name": "ICCV",
+      "fullName": "IEEE/CVF International Conference on Computer Vision",
+      "aliases": [],
+      "area": "vision",
+      "field": "Computer vision",
+      "kind": "conference",
+      "call": "https://iccv.thecvf.com/Conferences/2025/AuthorGuidelines",
+      "core": {
+        "status": "ranked",
+        "rank": "A*",
+        "id": 638,
+        "title": "IEEE International Conference on Computer Vision",
+        "history": {
+          "CORE2018": "A*",
+          "CORE2020": "A*",
+          "CORE2021": "A*",
+          "CORE2023": "A*",
+          "ICORE2026": "A*"
+        }
+      },
+      "ccf": {
+        "rank": "A",
+        "page": 57
+      }
+    },
+    {
+      "id": "icde",
+      "name": "ICDE",
+      "fullName": "IEEE International Conference on Data Engineering",
+      "aliases": [],
+      "area": "data",
+      "field": "Data engineering",
+      "kind": "conference",
+      "call": "https://www.computer.org/",
+      "core": {
+        "status": "ranked",
+        "rank": "A*",
+        "id": 986,
+        "title": "International Conference on Data Engineering",
+        "history": {
+          "CORE2018": "A*",
+          "CORE2020": "A*",
+          "CORE2021": "A*",
+          "CORE2023": "A*",
+          "ICORE2026": "A*"
+        }
+      },
+      "ccf": {
+        "rank": "A",
+        "page": 35
+      }
+    },
+    {
+      "id": "icdm",
+      "name": "ICDM",
+      "fullName": "IEEE International Conference on Data Mining",
+      "aliases": [],
+      "area": "data",
+      "field": "Data mining",
+      "kind": "conference",
+      "call": "https://www.ieee.org/",
+      "core": {
+        "status": "ranked",
+        "rank": "A*",
+        "id": 642,
+        "title": "IEEE International Conference on Data Mining",
+        "history": {
+          "CORE2018": "A*",
+          "CORE2020": "A*",
+          "CORE2021": "A*",
+          "CORE2023": "A*",
+          "ICORE2026": "A*"
+        }
+      },
+      "ccf": {
+        "rank": "B",
+        "page": 36
+      }
+    },
+    {
+      "id": "iclr",
+      "name": "ICLR",
+      "fullName": "International Conference on Learning Representations",
+      "aliases": [],
+      "area": "ml",
+      "field": "Machine learning",
+      "kind": "conference",
+      "call": "https://iclr.cc/Conferences/2026/AuthorGuide",
+      "core": {
+        "status": "ranked",
+        "rank": "A*",
+        "id": 2273,
+        "title": "International Conference on Learning Representations",
+        "history": {
+          "CORE2021": "A*",
+          "CORE2023": "A*",
+          "ICORE2026": "A*"
+        }
+      },
+      "ccf": {
+        "rank": "A",
+        "page": 57
+      }
+    },
+    {
+      "id": "icml",
+      "name": "ICML",
+      "fullName": "International Conference on Machine Learning",
+      "aliases": [],
+      "area": "ml",
+      "field": "Machine learning",
+      "kind": "conference",
+      "call": "https://icml.cc/Conferences/2026/AuthorInstructions",
+      "core": {
+        "status": "ranked",
+        "rank": "A*",
+        "id": 1121,
+        "title": "International Conference on Machine Learning",
+        "history": {
+          "CORE2018": "A*",
+          "CORE2020": "A*",
+          "CORE2021": "A*",
+          "CORE2023": "A*",
+          "ICORE2026": "A*"
+        }
+      },
+      "ccf": {
+        "rank": "A",
+        "page": 57
+      }
+    },
+    {
+      "id": "icra",
+      "name": "ICRA",
+      "fullName": "IEEE International Conference on Robotics and Automation",
+      "aliases": [],
+      "area": "robotics",
+      "field": "Robotics",
+      "kind": "conference",
+      "call": "https://www.ieee-ras.org/",
+      "core": {
+        "status": "ranked",
+        "rank": "A*",
+        "id": 2051,
+        "title": "IEEE International Conference on Robotics and Automation",
+        "history": {
+          "CORE2018": "B",
+          "CORE2020": "B",
+          "CORE2021": "B (needs review)",
+          "CORE2023": "A*",
+          "ICORE2026": "A*"
+        }
+      },
+      "ccf": {
+        "rank": "B",
+        "page": 58
+      }
+    },
+    {
+      "id": "icse",
+      "name": "ICSE",
+      "fullName": "IEEE/ACM International Conference on Software Engineering",
+      "aliases": [],
+      "area": "plse",
+      "field": "Software engineering",
+      "kind": "conference",
+      "call": "https://conf.researchr.org/track/icse-2026/icse-2026-research-track",
+      "core": {
+        "status": "ranked",
+        "rank": "A*",
+        "id": 1209,
+        "title": "International Conference on Software Engineering",
+        "history": {
+          "CORE2018": "A*",
+          "CORE2020": "A*",
+          "CORE2021": "A*",
+          "CORE2023": "A*",
+          "ICORE2026": "A*"
+        }
+      },
+      "ccf": {
+        "rank": "A",
+        "page": 27
+      }
+    },
+    {
+      "id": "sp",
+      "name": "IEEE S&P",
+      "fullName": "IEEE Symposium on Security and Privacy",
+      "aliases": [
+        "Oakland",
+        "S&P",
+        "SP",
+        "IEEE SSP"
+      ],
+      "area": "security",
+      "field": "Security",
+      "kind": "conference",
+      "call": "https://www.ieee-security.org/",
+      "core": {
+        "status": "ranked",
+        "rank": "A*",
+        "id": 750,
+        "title": "IEEE Symposium on Security and Privacy",
+        "history": {
+          "CORE2018": "A*",
+          "CORE2020": "A*",
+          "CORE2021": "A*",
+          "CORE2023": "A*",
+          "ICORE2026": "A*"
+        }
+      },
+      "ccf": {
+        "rank": "A",
+        "page": 20
+      }
+    },
+    {
+      "id": "vis",
+      "name": "IEEE VIS",
+      "fullName": "IEEE VIS: Visualization & Visual Analytics",
+      "aliases": [
+        "VIS",
+        "InfoVis",
+        "VAST",
+        "SciVis",
+        "VisWeek",
+        "IEEE Visualization"
+      ],
+      "area": "graphics",
+      "field": "Visualization",
+      "kind": "conference",
+      "call": "https://ieeevis.org/year/2026/info/call-participation/paper-submission-guidelines",
+      "core": {
+        "status": "ranked",
+        "rank": "A",
+        "id": 759,
+        "title": "IEEE Visualization",
+        "history": {
+          "CORE2018": "A",
+          "CORE2020": "A",
+          "CORE2021": "A",
+          "CORE2023": "A",
+          "ICORE2026": "A"
+        }
+      },
+      "ccf": {
+        "rank": "A",
+        "page": 47
+      }
+    },
+    {
+      "id": "vr",
+      "name": "IEEE VR",
+      "fullName": "IEEE Conference on Virtual Reality and 3D User Interfaces",
+      "aliases": [
+        "VR",
+        "IEEEVR",
+        "IEEE Virtual Reality",
+        "VRAIS"
+      ],
+      "area": "graphics",
+      "field": "Virtual reality",
+      "kind": "conference",
+      "call": "https://ieeevr.org/",
+      "core": {
+        "status": "ranked",
+        "rank": "A*",
+        "id": 758,
+        "title": "IEEE Conference on Virtual Reality and 3D User Interfaces",
+        "history": {
+          "CORE2018": "A",
+          "CORE2020": "A",
+          "CORE2021": "A*",
+          "CORE2023": "A*",
+          "ICORE2026": "A*"
+        }
+      },
+      "ccf": {
+        "rank": "A",
+        "page": 47
+      }
+    },
+    {
+      "id": "ijcai",
+      "name": "IJCAI",
+      "fullName": "International Joint Conference on Artificial Intelligence",
+      "aliases": [
+        "IJCAI-ECAI"
+      ],
+      "area": "ai",
+      "field": "Artificial intelligence",
+      "kind": "conference",
+      "call": "https://proceedings.ijcai.org/info",
+      "core": {
+        "status": "ranked",
+        "rank": "A*",
+        "id": 1313,
+        "title": "International Joint Conference on Artificial Intelligence",
+        "history": {
+          "CORE2018": "A*",
+          "CORE2020": "A*",
+          "CORE2021": "A*",
+          "CORE2023": "A*",
+          "ICORE2026": "A*"
+        }
+      },
+      "ccf": {
+        "rank": "B",
+        "page": 58
+      }
+    },
+    {
+      "id": "imwut",
+      "name": "IMWUT",
+      "fullName": "Proceedings of the ACM on Interactive, Mobile, Wearable and Ubiquitous Technologies",
+      "aliases": [
+        "UbiComp",
+        "UbiComp/ISWC",
+        "PACM IMWUT"
+      ],
+      "area": "hci",
+      "field": "Ubiquitous computing",
+      "kind": "journal",
+      "call": "https://dl.acm.org/journal/imwut/author-guidelines",
+      "core": {
+        "status": "journal",
+        "why": "A journal, so it has no CORE conference rank. CORE lists its conference, UbiComp, as “journal published”."
+      },
+      "ccf": {
+        "note": "Not named in the CCF list, 7th edition (2026). That list has UbiComp, the conference where IMWUT papers are presented, as class A."
+      }
+    },
+    {
+      "id": "infocom",
+      "name": "INFOCOM",
+      "fullName": "IEEE International Conference on Computer Communications",
+      "aliases": [],
+      "area": "networks",
+      "field": "Computer networks",
+      "kind": "conference",
+      "call": "https://www.ieee-infocom.org/",
+      "core": {
+        "status": "ranked",
+        "rank": "A*",
+        "id": 2074,
+        "title": "IEEE International Conference on Computer Communications",
+        "history": {
+          "CORE2018": "A*",
+          "CORE2020": "A*",
+          "CORE2021": "A*",
+          "CORE2023": "A*",
+          "ICORE2026": "A*"
+        }
+      },
+      "ccf": {
+        "rank": "A",
+        "page": 13
+      }
+    },
+    {
+      "id": "iros",
+      "name": "IROS",
+      "fullName": "IEEE/RSJ International Conference on Intelligent Robots and Systems",
+      "aliases": [],
+      "area": "robotics",
+      "field": "Robotics",
+      "kind": "conference",
+      "call": "https://2026.ieee-iros.org/contribute/call-for-papers/",
+      "core": {
+        "status": "ranked",
+        "rank": "A",
+        "id": 792,
+        "title": "IEEE/RSJ International Conference on Intelligent Robots and Systems",
+        "history": {
+          "CORE2018": "A",
+          "CORE2020": "A",
+          "CORE2021": "A",
+          "CORE2023": "A",
+          "ICORE2026": "A"
+        }
+      },
+      "ccf": {
+        "rank": "C",
+        "page": 59
+      }
+    },
+    {
+      "id": "isca",
+      "name": "ISCA",
+      "fullName": "ACM/IEEE International Symposium on Computer Architecture",
+      "aliases": [],
+      "area": "systems",
+      "field": "Computer architecture",
+      "kind": "conference",
+      "call": "https://iscaconf.org/isca2026/submit/guidelines.php",
+      "core": {
+        "status": "ranked",
+        "rank": "A*",
+        "id": 32,
+        "title": "ACM International Symposium on Computer Architecture",
+        "history": {
+          "CORE2018": "A*",
+          "CORE2020": "A*",
+          "CORE2021": "A*",
+          "CORE2023": "A*",
+          "ICORE2026": "A*"
+        }
+      },
+      "ccf": {
+        "rank": "A",
+        "page": 5
+      }
+    },
+    {
+      "id": "ismar",
+      "name": "ISMAR",
+      "fullName": "IEEE International Symposium on Mixed and Augmented Reality",
+      "aliases": [],
+      "area": "graphics",
+      "field": "Mixed reality",
+      "kind": "conference",
+      "call": "https://www.ieeeismar.net/",
+      "core": {
+        "status": "ranked",
+        "rank": "A*",
+        "id": 785,
+        "title": "IEEE/ACM International Symposium on Mixed and Augmented Reality",
+        "history": {
+          "CORE2018": "A*",
+          "CORE2020": "A*",
+          "CORE2021": "A*",
+          "CORE2023": "A*",
+          "ICORE2026": "A*"
+        }
+      },
+      "ccf": {
+        "rank": "B",
+        "page": 48
+      }
+    },
+    {
+      "id": "iui",
+      "name": "IUI",
+      "fullName": "ACM Conference on Intelligent User Interfaces",
+      "aliases": [],
+      "area": "hci",
+      "field": "Human-computer interaction",
+      "kind": "conference",
+      "call": "https://iui.acm.org/",
+      "core": {
+        "status": "ranked",
+        "rank": "A",
+        "id": 1101,
+        "title": "International Conference on Intelligent User Interfaces",
+        "history": {
+          "CORE2018": "A",
+          "CORE2020": "A",
+          "CORE2021": "A",
+          "CORE2023": "A",
+          "ICORE2026": "A"
+        }
+      },
+      "ccf": {
+        "rank": "B",
+        "page": 65
+      }
+    },
+    {
+      "id": "kdd",
+      "name": "KDD",
+      "fullName": "ACM SIGKDD Conference on Knowledge Discovery and Data Mining",
+      "aliases": [
+        "SIGKDD"
+      ],
+      "area": "data",
+      "field": "Data mining",
+      "kind": "conference",
+      "call": "https://kdd2026.kdd.org/research-track-call-for-papers/",
+      "core": {
+        "status": "ranked",
+        "rank": "A*",
+        "id": 26,
+        "title": "ACM International Conference on Knowledge Discovery and Data Mining",
+        "history": {
+          "CORE2018": "A*",
+          "CORE2020": "A*",
+          "CORE2021": "A*",
+          "CORE2023": "A*",
+          "ICORE2026": "A*"
+        }
+      },
+      "ccf": {
+        "rank": "A",
+        "page": 35
+      }
+    },
+    {
+      "id": "kr",
+      "name": "KR",
+      "fullName": "International Conference on Principles of Knowledge Representation and Reasoning",
+      "aliases": [],
+      "area": "ai",
+      "field": "Knowledge representation",
+      "kind": "conference",
+      "call": "https://kr.org/",
+      "core": {
+        "status": "ranked",
+        "rank": "A*",
+        "id": 1239,
+        "title": "International Conference on the Principles of Knowledge Representation and Reasoning",
+        "history": {
+          "CORE2018": "A*",
+          "CORE2020": "A*",
+          "CORE2021": "A*",
+          "CORE2023": "A*",
+          "ICORE2026": "A*"
+        }
+      },
+      "ccf": {
+        "rank": "B",
+        "page": 58
+      }
+    },
+    {
+      "id": "lics",
+      "name": "LICS",
+      "fullName": "ACM/IEEE Symposium on Logic in Computer Science",
+      "aliases": [],
+      "area": "theory",
+      "field": "Logic",
+      "kind": "conference",
+      "call": "https://lics.siglog.org/",
+      "core": {
+        "status": "ranked",
+        "rank": "A*",
+        "id": 748,
+        "title": "IEEE Symposium on Logic in Computer Science",
+        "history": {
+          "CORE2018": "A*",
+          "CORE2020": "A*",
+          "CORE2021": "A*",
+          "CORE2023": "A*",
+          "ICORE2026": "A*"
+        }
+      },
+      "ccf": {
+        "rank": "A",
+        "page": 41
+      }
+    },
+    {
+      "id": "miccai",
+      "name": "MICCAI",
+      "fullName": "International Conference on Medical Image Computing and Computer-Assisted Intervention",
+      "aliases": [],
+      "area": "vision",
+      "field": "Medical imaging",
+      "kind": "conference",
+      "call": "https://conferences.miccai.org/2026/en/PAPER-SUBMISSION-GUIDELINES.html",
+      "core": {
+        "status": "ranked",
+        "rank": "A",
+        "id": 1607,
+        "title": "Medical Image Computing and Computer-Assisted Intervention",
+        "history": {
+          "CORE2018": "A",
+          "CORE2020": "A",
+          "CORE2021": "A",
+          "CORE2023": "A",
+          "ICORE2026": "A"
+        }
+      },
+      "ccf": {
+        "rank": "B",
+        "page": 71
+      }
+    },
+    {
+      "id": "micro",
+      "name": "MICRO",
+      "fullName": "IEEE/ACM International Symposium on Microarchitecture",
+      "aliases": [],
+      "area": "systems",
+      "field": "Microarchitecture",
+      "kind": "conference",
+      "call": "https://www.microarch.org/",
+      "core": {
+        "status": "ranked",
+        "rank": "A*",
+        "id": 2098,
+        "title": "International Symposium on Microarchitecture",
+        "history": {
+          "CORE2018": "A",
+          "CORE2023": "TBR",
+          "ICORE2026": "A*"
+        }
+      },
+      "ccf": {
+        "rank": "A",
+        "page": 5
+      }
+    },
+    {
+      "id": "mobicom",
+      "name": "MobiCom",
+      "fullName": "ACM Annual International Conference on Mobile Computing and Networking",
+      "aliases": [
+        "SIGMOBILE MobiCom"
+      ],
+      "area": "networks",
+      "field": "Mobile computing",
+      "kind": "conference",
+      "call": "https://www.sigmobile.org/mobicom/",
+      "core": {
+        "status": "ranked",
+        "rank": "A*",
+        "id": 27,
+        "title": "ACM International Conference on Mobile Computing and Networking",
+        "history": {
+          "CORE2018": "A*",
+          "CORE2020": "A*",
+          "CORE2021": "A*",
+          "CORE2023": "A*",
+          "ICORE2026": "A*"
+        }
+      },
+      "ccf": {
+        "rank": "A",
+        "page": 13
+      }
+    },
+    {
+      "id": "naacl",
+      "name": "NAACL",
+      "fullName": "Conference of the Nations of the Americas Chapter of the Association for Computational Linguistics",
+      "aliases": [
+        "NAACL-HLT"
+      ],
+      "area": "nlp",
+      "field": "Natural language processing",
+      "kind": "conference",
+      "call": "https://aclrollingreview.org/cfp",
+      "core": {
+        "status": "ranked",
+        "rank": "A",
+        "id": 1648,
+        "title": "North American Association for Computational Linguistics",
+        "history": {
+          "CORE2018": "A",
+          "CORE2020": "A",
+          "CORE2021": "A",
+          "CORE2023": "A",
+          "ICORE2026": "A"
+        }
+      },
+      "ccf": {
+        "rank": "B",
+        "page": 58
+      }
+    },
+    {
+      "id": "ndss",
+      "name": "NDSS",
+      "fullName": "Network and Distributed System Security Symposium",
+      "aliases": [],
+      "area": "security",
+      "field": "Security",
+      "kind": "conference",
+      "call": "https://www.ndss-symposium.org/",
+      "core": {
+        "status": "ranked",
+        "rank": "A*",
+        "id": 1840,
+        "title": "Usenix Network and Distributed System Security Symposium",
+        "history": {
+          "CORE2018": "A*",
+          "CORE2020": "A*",
+          "CORE2021": "A*",
+          "CORE2023": "A*",
+          "ICORE2026": "A*"
+        }
+      },
+      "ccf": {
+        "rank": "A",
+        "page": 20
+      }
+    },
+    {
+      "id": "neurips",
+      "name": "NeurIPS",
+      "fullName": "Conference on Neural Information Processing Systems",
+      "aliases": [
+        "NIPS"
+      ],
+      "area": "ml",
+      "field": "Machine learning",
+      "kind": "conference",
+      "call": "https://neurips.cc/Conferences/2026/CallForPapers",
+      "core": {
+        "status": "ranked",
+        "rank": "A*",
+        "id": 98,
+        "title": "Advances in Neural Information Processing Systems (was NIPS)",
+        "history": {
+          "CORE2018": "A*",
+          "CORE2020": "A*",
+          "CORE2021": "A*",
+          "CORE2023": "A*",
+          "ICORE2026": "A*"
+        }
+      },
+      "ccf": {
+        "rank": "A",
+        "page": 57
+      }
+    },
+    {
+      "id": "osdi",
+      "name": "OSDI",
+      "fullName": "USENIX Symposium on Operating Systems Design and Implementation",
+      "aliases": [],
+      "area": "systems",
+      "field": "Operating systems",
+      "kind": "conference",
+      "call": "https://www.usenix.org/conference/osdi27/call-for-papers",
+      "core": {
+        "status": "ranked",
+        "rank": "A*",
+        "id": 1842,
+        "title": "Usenix Symposium on Operating Systems Design and Implementation",
+        "history": {
+          "CORE2018": "A*",
+          "CORE2020": "A*",
+          "CORE2021": "A*",
+          "CORE2023": "A*",
+          "ICORE2026": "A*"
+        }
+      },
+      "ccf": {
+        "rank": "A",
+        "page": 27
+      }
+    },
+    {
+      "id": "percom",
+      "name": "PerCom",
+      "fullName": "IEEE International Conference on Pervasive Computing and Communications",
+      "aliases": [],
+      "area": "networks",
+      "field": "Pervasive computing",
+      "kind": "conference",
+      "call": "https://www.percom.org/",
+      "core": {
+        "status": "ranked",
+        "rank": "A*",
+        "id": 669,
+        "title": "IEEE International Conference on Pervasive Computing and Communications",
+        "history": {
+          "CORE2018": "A*",
+          "CORE2020": "A*",
+          "CORE2021": "A*",
+          "CORE2023": "A*",
+          "ICORE2026": "A*"
+        }
+      },
+      "ccf": {
+        "rank": "B",
+        "page": 65
+      }
+    },
+    {
+      "id": "pldi",
+      "name": "PLDI",
+      "fullName": "ACM SIGPLAN Conference on Programming Language Design and Implementation",
+      "aliases": [
+        "PACMPL"
+      ],
+      "area": "plse",
+      "field": "Programming languages",
+      "kind": "conference",
+      "call": "https://pldi27.sigplan.org/",
+      "core": {
+        "status": "ranked",
+        "rank": "A*",
+        "id": 84,
+        "title": "ACM-SIGPLAN Conference on Programming Language Design and Implementation",
+        "history": {
+          "CORE2018": "A*",
+          "CORE2020": "A*",
+          "CORE2021": "A*",
+          "CORE2023": "A*",
+          "ICORE2026": "A*"
+        }
+      },
+      "ccf": {
+        "rank": "A",
+        "page": 27
+      }
+    },
+    {
+      "id": "podc",
+      "name": "PODC",
+      "fullName": "ACM Symposium on Principles of Distributed Computing",
+      "aliases": [],
+      "area": "theory",
+      "field": "Distributed computing",
+      "kind": "conference",
+      "call": "https://www.podc.org/",
+      "core": {
+        "status": "ranked",
+        "rank": "A*",
+        "id": 63,
+        "title": "ACM Symposium on Principles of Distributed Computing",
+        "history": {
+          "CORE2018": "A*",
+          "CORE2020": "A*",
+          "CORE2021": "A*",
+          "CORE2023": "A*",
+          "ICORE2026": "A*"
+        }
+      },
+      "ccf": {
+        "rank": "B",
+        "page": 6
+      }
+    },
+    {
+      "id": "pods",
+      "name": "PODS",
+      "fullName": "ACM Symposium on Principles of Database Systems",
+      "aliases": [
+        "SIGMOD/PODS"
+      ],
+      "area": "data",
+      "field": "Database theory",
+      "kind": "conference",
+      "call": "https://2027.sigmod.org/",
+      "core": {
+        "status": "ranked",
+        "rank": "A*",
+        "id": 46,
+        "title": "ACM SIGMOD-SIGACT-SIGART Conference on Principles of Database Systems",
+        "history": {
+          "CORE2018": "A*",
+          "CORE2020": "A*",
+          "CORE2021": "A*",
+          "CORE2023": "A*",
+          "ICORE2026": "A*"
+        }
+      },
+      "ccf": {
+        "rank": "B",
+        "page": 36
+      }
+    },
+    {
+      "id": "popl",
+      "name": "POPL",
+      "fullName": "ACM SIGPLAN Symposium on Principles of Programming Languages",
+      "aliases": [
+        "PACMPL"
+      ],
+      "area": "plse",
+      "field": "Programming languages",
+      "kind": "conference",
+      "call": "https://popl26.sigplan.org/",
+      "core": {
+        "status": "ranked",
+        "rank": "A*",
+        "id": 82,
+        "title": "ACM-SIGACT Symposium on Principles of Programming Languages",
+        "history": {
+          "CORE2018": "A*",
+          "CORE2020": "A*",
+          "CORE2021": "A*",
+          "CORE2023": "A*",
+          "ICORE2026": "A*"
+        }
+      },
+      "ccf": {
+        "rank": "A",
+        "page": 27
+      }
+    },
+    {
+      "id": "rss",
+      "name": "RSS",
+      "fullName": "Robotics: Science and Systems",
+      "aliases": [],
+      "area": "robotics",
+      "field": "Robotics",
+      "kind": "conference",
+      "call": "https://roboticsconference.org/information/authorinfo",
+      "core": {
+        "status": "not-listed",
+        "why": "Not in the ICORE 2026 list. CORE 2018 ranked it A*, and CORE 2023 listed it as “TBR” (to be reviewed).",
+        "history": {
+          "CORE2018": "A*",
+          "CORE2023": "TBR"
+        },
+        "id": 1709
+      },
+      "ccf": {}
+    },
+    {
+      "id": "sigcomm",
+      "name": "SIGCOMM",
+      "fullName": "ACM SIGCOMM Conference",
+      "aliases": [],
+      "area": "networks",
+      "field": "Computer networks",
+      "kind": "conference",
+      "call": "https://www.sigcomm.org/",
+      "core": {
+        "status": "ranked",
+        "rank": "A*",
+        "id": 11,
+        "title": "ACM Conference on Applications, Technologies, Architectures, and Protocols for Computer Communication",
+        "history": {
+          "CORE2018": "A*",
+          "CORE2020": "A*",
+          "CORE2021": "A*",
+          "CORE2023": "A*",
+          "ICORE2026": "A*"
+        }
+      },
+      "ccf": {
+        "rank": "A",
+        "page": 13
+      }
+    },
+    {
+      "id": "siggraph",
+      "name": "SIGGRAPH",
+      "fullName": "ACM SIGGRAPH Conference on Computer Graphics and Interactive Techniques",
+      "aliases": [],
+      "area": "graphics",
+      "field": "Computer graphics",
+      "kind": "conference",
+      "call": "https://s2026.siggraph.org/program/technical-papers/",
+      "core": {
+        "status": "ranked",
+        "rank": "A*",
+        "id": 38,
+        "title": "ACM SIG International Conference on Computer Graphics and Interactive Techniques",
+        "history": {
+          "CORE2018": "A*",
+          "CORE2020": "A*",
+          "CORE2021": "A*",
+          "CORE2023": "A*",
+          "ICORE2026": "A*"
+        }
+      },
+      "ccf": {
+        "rank": "A",
+        "page": 47
+      }
+    },
+    {
+      "id": "siggrapha",
+      "name": "SIGGRAPH Asia",
+      "fullName": "ACM SIGGRAPH Conference and Exhibition on Computer Graphics and Interactive Techniques in Asia",
+      "aliases": [
+        "SIGGRAPHA"
+      ],
+      "area": "graphics",
+      "field": "Computer graphics",
+      "kind": "conference",
+      "call": "https://asia.siggraph.org/",
+      "core": {
+        "status": "ranked",
+        "rank": "A*",
+        "id": 957,
+        "title": "SIGGRAPH Asia",
+        "history": {
+          "CORE2018": "journal published",
+          "CORE2020": "journal published",
+          "CORE2021": "journal published",
+          "CORE2023": "journal published",
+          "ICORE2026": "A*"
+        }
+      },
+      "ccf": {}
+    },
+    {
+      "id": "sigir",
+      "name": "SIGIR",
+      "fullName": "International ACM SIGIR Conference on Research and Development in Information Retrieval",
+      "aliases": [],
+      "area": "data",
+      "field": "Information retrieval",
+      "kind": "conference",
+      "call": "https://sigir.org/",
+      "core": {
+        "status": "ranked",
+        "rank": "A*",
+        "id": 29,
+        "title": "ACM International Conference on Research and Development in Information Retrieval",
+        "history": {
+          "CORE2018": "A*",
+          "CORE2020": "A*",
+          "CORE2021": "A*",
+          "CORE2023": "A*",
+          "ICORE2026": "A*"
+        }
+      },
+      "ccf": {
+        "rank": "A",
+        "page": 35
+      }
+    },
+    {
+      "id": "sigmetrics",
+      "name": "SIGMETRICS",
+      "fullName": "ACM SIGMETRICS International Conference on Measurement and Modeling of Computer Systems",
+      "aliases": [
+        "POMACS"
+      ],
+      "area": "systems",
+      "field": "Performance",
+      "kind": "conference",
+      "call": "https://www.sigmetrics.org/",
+      "core": {
+        "status": "ranked",
+        "rank": "A*",
+        "id": 39,
+        "title": "Measurement and Modeling of Computer Systems",
+        "history": {
+          "CORE2018": "A*",
+          "CORE2020": "A*",
+          "CORE2021": "A*",
+          "CORE2023": "A*",
+          "ICORE2026": "A*"
+        }
+      },
+      "ccf": {
+        "rank": "B",
+        "page": 7
+      }
+    },
+    {
+      "id": "sigmod",
+      "name": "SIGMOD",
+      "fullName": "ACM SIGMOD International Conference on Management of Data",
+      "aliases": [
+        "PACMMOD",
+        "SIGMOD/PODS"
+      ],
+      "area": "data",
+      "field": "Data management",
+      "kind": "conference",
+      "call": "https://2027.sigmod.org/calls_papers_sigmod_research.shtml",
+      "core": {
+        "status": "ranked",
+        "rank": "A*",
+        "id": 56,
+        "title": "ACM Special Interest Group on Management of Data Conference",
+        "history": {
+          "CORE2018": "A*",
+          "CORE2020": "A*",
+          "CORE2021": "A*",
+          "CORE2023": "A*",
+          "ICORE2026": "A*"
+        }
+      },
+      "ccf": {
+        "rank": "A",
+        "page": 35
+      }
+    },
+    {
+      "id": "socg",
+      "name": "SoCG",
+      "fullName": "International Symposium on Computational Geometry",
+      "aliases": [
+        "CG Week"
+      ],
+      "area": "theory",
+      "field": "Computational geometry",
+      "kind": "conference",
+      "call": "https://socg.org/",
+      "core": {
+        "status": "ranked",
+        "rank": "A*",
+        "id": 60,
+        "title": "International Symposium on Computational Geometry",
+        "history": {
+          "CORE2018": "A",
+          "CORE2020": "A",
+          "CORE2021": "A",
+          "CORE2023": "A",
+          "ICORE2026": "A*"
+        }
+      },
+      "ccf": {
+        "rank": "B",
+        "page": 42
+      }
+    },
+    {
+      "id": "soda",
+      "name": "SODA",
+      "fullName": "ACM-SIAM Symposium on Discrete Algorithms",
+      "aliases": [],
+      "area": "theory",
+      "field": "Discrete algorithms",
+      "kind": "conference",
+      "call": "https://www.siam.org/",
+      "core": {
+        "status": "ranked",
+        "rank": "A*",
+        "id": 80,
+        "title": "ACM/SIAM Symposium on Discrete Algorithms",
+        "history": {
+          "CORE2018": "A*",
+          "CORE2020": "A*",
+          "CORE2021": "A*",
+          "CORE2023": "A*",
+          "ICORE2026": "A*"
+        }
+      },
+      "ccf": {
+        "rank": "A",
+        "page": 41
+      }
+    },
+    {
+      "id": "sosp",
+      "name": "SOSP",
+      "fullName": "ACM SIGOPS Symposium on Operating Systems Principles",
+      "aliases": [],
+      "area": "systems",
+      "field": "Operating systems",
+      "kind": "conference",
+      "call": "https://sigops.org/",
+      "core": {
+        "status": "ranked",
+        "rank": "A*",
+        "id": 48,
+        "title": "ACM SIGOPS Symposium on Operating Systems Principles",
+        "history": {
+          "CORE2018": "A*",
+          "CORE2020": "A*",
+          "CORE2021": "A*",
+          "CORE2023": "A*",
+          "ICORE2026": "A*"
+        }
+      },
+      "ccf": {
+        "rank": "A",
+        "page": 27
+      }
+    },
+    {
+      "id": "stoc",
+      "name": "STOC",
+      "fullName": "ACM Symposium on Theory of Computing",
+      "aliases": [],
+      "area": "theory",
+      "field": "Theory",
+      "kind": "conference",
+      "call": "https://acm-stoc.org/",
+      "core": {
+        "status": "ranked",
+        "rank": "A*",
+        "id": 65,
+        "title": "ACM Symposium on Theory of Computing",
+        "history": {
+          "CORE2018": "A*",
+          "CORE2020": "A*",
+          "CORE2021": "A*",
+          "CORE2023": "A*",
+          "ICORE2026": "A*"
+        }
+      },
+      "ccf": {
+        "rank": "A",
+        "page": 41
+      }
+    },
+    {
+      "id": "taccess",
+      "name": "TACCESS",
+      "fullName": "ACM Transactions on Accessible Computing",
+      "aliases": [],
+      "area": "hci",
+      "field": "Accessible computing",
+      "kind": "journal",
+      "call": "https://dl.acm.org/journal/taccess",
+      "core": {
+        "status": "journal",
+        "why": "A journal, so it has no CORE conference rank."
+      },
+      "ccf": {}
+    },
+    {
+      "id": "www",
+      "name": "The Web Conference",
+      "fullName": "The ACM Web Conference",
+      "aliases": [
+        "WWW",
+        "TheWebConf",
+        "World Wide Web Conference"
+      ],
+      "area": "data",
+      "field": "The Web",
+      "kind": "conference",
+      "call": "https://www2026.thewebconf.org/",
+      "core": {
+        "status": "ranked",
+        "rank": "A*",
+        "id": 1548,
+        "title": "International World Wide Web Conference",
+        "history": {
+          "CORE2018": "A*",
+          "CORE2020": "A*",
+          "CORE2021": "A*",
+          "CORE2023": "A*",
+          "ICORE2026": "A*"
+        }
+      },
+      "ccf": {
+        "rank": "A",
+        "page": 70
+      }
+    },
+    {
+      "id": "uist",
+      "name": "UIST",
+      "fullName": "ACM Symposium on User Interface Software and Technology",
+      "aliases": [],
+      "area": "hci",
+      "field": "Human-computer interaction",
+      "kind": "conference",
+      "call": "https://uist.acm.org/",
+      "core": {
+        "status": "ranked",
+        "rank": "A*",
+        "id": 66,
+        "title": "ACM Symposium on User Interface Software and Technology",
+        "history": {
+          "CORE2018": "A",
+          "CORE2020": "A",
+          "CORE2021": "A*",
+          "CORE2023": "A*",
+          "ICORE2026": "A*"
+        }
+      },
+      "ccf": {
+        "rank": "A",
+        "page": 64
+      }
+    },
+    {
+      "id": "usenix-security",
+      "name": "USENIX Security",
+      "fullName": "USENIX Security Symposium",
+      "aliases": [
+        "USENIX Sec"
+      ],
+      "area": "security",
+      "field": "Security",
+      "kind": "conference",
+      "call": "https://www.usenix.org/",
+      "core": {
+        "status": "ranked",
+        "rank": "A*",
+        "id": 1841,
+        "title": "Usenix Security Symposium",
+        "history": {
+          "CORE2018": "A*",
+          "CORE2020": "A*",
+          "CORE2021": "A*",
+          "CORE2023": "A*",
+          "ICORE2026": "A*"
+        }
+      },
+      "ccf": {
+        "rank": "A",
+        "page": 20
+      }
+    },
+    {
+      "id": "vldb",
+      "name": "VLDB",
+      "fullName": "International Conference on Very Large Data Bases",
+      "aliases": [
+        "PVLDB"
+      ],
+      "area": "data",
+      "field": "Data management",
+      "kind": "conference",
+      "call": "https://vldb.org/pvldb/volumes/19/submission",
+      "core": {
+        "status": "ranked",
+        "rank": "A*",
+        "id": 1261,
+        "title": "International Conference on Very Large Databases",
+        "history": {
+          "CORE2018": "A*",
+          "CORE2020": "A*",
+          "CORE2021": "A*",
+          "CORE2023": "A*",
+          "ICORE2026": "A*"
+        }
+      },
+      "ccf": {
+        "rank": "A",
+        "page": 35
+      }
+    },
+    {
+      "id": "w4a",
+      "name": "W4A",
+      "fullName": "International Web for All Conference",
+      "aliases": [
+        "Web4All",
+        "Web for All"
+      ],
+      "area": "hci",
+      "field": "Web accessibility",
+      "kind": "conference",
+      "call": "https://www.w4a.info/",
+      "core": {
+        "status": "not-listed",
+        "why": "Not in the ICORE 2026 list."
+      },
+      "ccf": {}
+    },
+    {
+      "id": "wacv",
+      "name": "WACV",
+      "fullName": "IEEE/CVF Winter Conference on Applications of Computer Vision",
+      "aliases": [],
+      "area": "vision",
+      "field": "Computer vision",
+      "kind": "conference",
+      "call": "https://wacv.thecvf.com/",
+      "core": {
+        "status": "ranked",
+        "rank": "A",
+        "id": 763,
+        "title": "IEEE Workshop on Applications of Computer Vision",
+        "history": {
+          "CORE2018": "A",
+          "CORE2020": "A",
+          "CORE2021": "A",
+          "CORE2023": "A",
+          "ICORE2026": "A"
+        }
+      },
+      "ccf": {}
+    }
+  ]
+}

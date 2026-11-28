@@ -1,0 +1,21 @@
+{
+  "name": "iros-conference-skills",
+  "version": "0.1.0",
+  "description": "Conference skills for IROS.",
+  "skills": [
+    "./skills/iros-topic-selection",
+    "./skills/iros-workflow",
+    "./skills/iros-writing-style",
+    "./skills/iros-related-work",
+    "./skills/iros-experiments",
+    "./skills/iros-reproducibility",
+    "./skills/iros-supplementary",
+    "./skills/iros-artifact",
+    "./skills/iros-submission",
+    "./skills/iros-review-process",
+    "./skills/iros-author-response",
+    "./skills/iros-camera-ready",
+    "./skills/iros-oral",
+    "./skills/iros-poster"
+  ]
+}

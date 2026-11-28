@@ -1,0 +1,21 @@
+{
+  "name": "asplos-conference-skills",
+  "version": "0.1.0",
+  "description": "Conference skills for ASPLOS.",
+  "skills": [
+    "./skills/asplos-topic-selection",
+    "./skills/asplos-workflow",
+    "./skills/asplos-writing-style",
+    "./skills/asplos-related-work",
+    "./skills/asplos-experiments",
+    "./skills/asplos-reproducibility",
+    "./skills/asplos-supplementary",
+    "./skills/asplos-artifact",
+    "./skills/asplos-submission",
+    "./skills/asplos-review-process",
+    "./skills/asplos-author-response",
+    "./skills/asplos-camera-ready",
+    "./skills/asplos-oral",
+    "./skills/asplos-poster"
+  ]
+}

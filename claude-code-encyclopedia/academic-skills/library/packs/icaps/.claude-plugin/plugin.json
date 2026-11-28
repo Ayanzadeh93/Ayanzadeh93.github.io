@@ -1,0 +1,21 @@
+{
+  "name": "icaps-conference-skills",
+  "version": "0.1.0",
+  "description": "Conference skills for ICAPS.",
+  "skills": [
+    "./skills/icaps-topic-selection",
+    "./skills/icaps-workflow",
+    "./skills/icaps-writing-style",
+    "./skills/icaps-related-work",
+    "./skills/icaps-experiments",
+    "./skills/icaps-reproducibility",
+    "./skills/icaps-supplementary",
+    "./skills/icaps-artifact",
+    "./skills/icaps-submission",
+    "./skills/icaps-review-process",
+    "./skills/icaps-author-response",
+    "./skills/icaps-camera-ready",
+    "./skills/icaps-oral",
+    "./skills/icaps-poster"
+  ]
+}

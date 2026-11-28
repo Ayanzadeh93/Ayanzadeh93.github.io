@@ -1,0 +1,9 @@
+# dac-artifact
+
+Use when preparing a DAC review artifact and a later public release. Keeps identifying URLs out of an anonymous review PDF.
+
+| Agent | Path |
+|---|---|
+| Claude Code | `~/.claude/skills/dac-artifact/` |
+| Codex | `~/.agents/skills/dac-artifact/` |
+| Antigravity | `~/.gemini/config/skills/dac-artifact/` |

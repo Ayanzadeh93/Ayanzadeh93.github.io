@@ -1,0 +1,21 @@
+{
+  "name": "assets-conference-skills",
+  "version": "0.1.0",
+  "description": "Conference skills for ASSETS: submission, response, camera-ready, talk, and poster.",
+  "skills": [
+    "./skills/assets-topic-selection",
+    "./skills/assets-workflow",
+    "./skills/assets-writing-style",
+    "./skills/assets-related-work",
+    "./skills/assets-experiments",
+    "./skills/assets-reproducibility",
+    "./skills/assets-supplementary",
+    "./skills/assets-artifact",
+    "./skills/assets-submission",
+    "./skills/assets-review-process",
+    "./skills/assets-author-response",
+    "./skills/assets-camera-ready",
+    "./skills/assets-oral",
+    "./skills/assets-poster"
+  ]
+}

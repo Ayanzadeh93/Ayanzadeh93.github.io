@@ -1,0 +1,21 @@
+{
+  "name": "miccai-conference-skills",
+  "version": "0.1.0",
+  "description": "Conference skills for MICCAI.",
+  "skills": [
+    "./skills/miccai-topic-selection",
+    "./skills/miccai-workflow",
+    "./skills/miccai-writing-style",
+    "./skills/miccai-related-work",
+    "./skills/miccai-experiments",
+    "./skills/miccai-reproducibility",
+    "./skills/miccai-supplementary",
+    "./skills/miccai-artifact",
+    "./skills/miccai-submission",
+    "./skills/miccai-review-process",
+    "./skills/miccai-author-response",
+    "./skills/miccai-camera-ready",
+    "./skills/miccai-oral",
+    "./skills/miccai-poster"
+  ]
+}

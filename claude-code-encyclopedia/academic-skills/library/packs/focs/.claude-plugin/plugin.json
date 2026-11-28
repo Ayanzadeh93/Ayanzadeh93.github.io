@@ -1,0 +1,21 @@
+{
+  "name": "focs-conference-skills",
+  "version": "0.1.0",
+  "description": "Conference skills for FOCS.",
+  "skills": [
+    "./skills/focs-topic-selection",
+    "./skills/focs-workflow",
+    "./skills/focs-writing-style",
+    "./skills/focs-related-work",
+    "./skills/focs-experiments",
+    "./skills/focs-reproducibility",
+    "./skills/focs-supplementary",
+    "./skills/focs-artifact",
+    "./skills/focs-submission",
+    "./skills/focs-review-process",
+    "./skills/focs-author-response",
+    "./skills/focs-camera-ready",
+    "./skills/focs-oral",
+    "./skills/focs-poster"
+  ]
+}

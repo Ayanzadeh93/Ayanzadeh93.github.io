@@ -1,0 +1,21 @@
+{
+  "name": "micro-conference-skills",
+  "version": "0.1.0",
+  "description": "Conference skills for MICRO.",
+  "skills": [
+    "./skills/micro-topic-selection",
+    "./skills/micro-workflow",
+    "./skills/micro-writing-style",
+    "./skills/micro-related-work",
+    "./skills/micro-experiments",
+    "./skills/micro-reproducibility",
+    "./skills/micro-supplementary",
+    "./skills/micro-artifact",
+    "./skills/micro-submission",
+    "./skills/micro-review-process",
+    "./skills/micro-author-response",
+    "./skills/micro-camera-ready",
+    "./skills/micro-oral",
+    "./skills/micro-poster"
+  ]
+}

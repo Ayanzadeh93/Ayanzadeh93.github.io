@@ -1,0 +1,21 @@
+{
+  "name": "w4a-conference-skills",
+  "version": "0.1.0",
+  "description": "Conference skills for W4A: submission, response, camera-ready, talk, and poster.",
+  "skills": [
+    "./skills/w4a-topic-selection",
+    "./skills/w4a-workflow",
+    "./skills/w4a-writing-style",
+    "./skills/w4a-related-work",
+    "./skills/w4a-experiments",
+    "./skills/w4a-reproducibility",
+    "./skills/w4a-supplementary",
+    "./skills/w4a-artifact",
+    "./skills/w4a-submission",
+    "./skills/w4a-review-process",
+    "./skills/w4a-author-response",
+    "./skills/w4a-camera-ready",
+    "./skills/w4a-oral",
+    "./skills/w4a-poster"
+  ]
+}

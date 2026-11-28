@@ -1,0 +1,21 @@
+{
+  "name": "eccv-conference-skills",
+  "version": "0.1.0",
+  "description": "Conference skills for ECCV: submission, response, camera-ready, talk, and poster.",
+  "skills": [
+    "./skills/eccv-topic-selection",
+    "./skills/eccv-workflow",
+    "./skills/eccv-writing-style",
+    "./skills/eccv-related-work",
+    "./skills/eccv-experiments",
+    "./skills/eccv-reproducibility",
+    "./skills/eccv-supplementary",
+    "./skills/eccv-artifact",
+    "./skills/eccv-submission",
+    "./skills/eccv-review-process",
+    "./skills/eccv-author-response",
+    "./skills/eccv-camera-ready",
+    "./skills/eccv-oral",
+    "./skills/eccv-poster"
+  ]
+}

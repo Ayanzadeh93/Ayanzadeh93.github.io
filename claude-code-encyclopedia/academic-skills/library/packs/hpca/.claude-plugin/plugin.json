@@ -1,0 +1,21 @@
+{
+  "name": "hpca-conference-skills",
+  "version": "0.1.0",
+  "description": "Conference skills for HPCA.",
+  "skills": [
+    "./skills/hpca-topic-selection",
+    "./skills/hpca-workflow",
+    "./skills/hpca-writing-style",
+    "./skills/hpca-related-work",
+    "./skills/hpca-experiments",
+    "./skills/hpca-reproducibility",
+    "./skills/hpca-supplementary",
+    "./skills/hpca-artifact",
+    "./skills/hpca-submission",
+    "./skills/hpca-review-process",
+    "./skills/hpca-author-response",
+    "./skills/hpca-camera-ready",
+    "./skills/hpca-oral",
+    "./skills/hpca-poster"
+  ]
+}

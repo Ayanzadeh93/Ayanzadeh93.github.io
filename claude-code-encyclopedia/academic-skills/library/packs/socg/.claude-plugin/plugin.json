@@ -1,0 +1,21 @@
+{
+  "name": "socg-conference-skills",
+  "version": "0.1.0",
+  "description": "Conference skills for SoCG.",
+  "skills": [
+    "./skills/socg-topic-selection",
+    "./skills/socg-workflow",
+    "./skills/socg-writing-style",
+    "./skills/socg-related-work",
+    "./skills/socg-experiments",
+    "./skills/socg-reproducibility",
+    "./skills/socg-supplementary",
+    "./skills/socg-artifact",
+    "./skills/socg-submission",
+    "./skills/socg-review-process",
+    "./skills/socg-author-response",
+    "./skills/socg-camera-ready",
+    "./skills/socg-oral",
+    "./skills/socg-poster"
+  ]
+}

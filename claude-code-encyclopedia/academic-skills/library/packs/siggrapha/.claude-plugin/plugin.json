@@ -1,0 +1,21 @@
+{
+  "name": "siggrapha-conference-skills",
+  "version": "0.1.0",
+  "description": "Conference skills for SIGGRAPH Asia.",
+  "skills": [
+    "./skills/siggrapha-topic-selection",
+    "./skills/siggrapha-workflow",
+    "./skills/siggrapha-writing-style",
+    "./skills/siggrapha-related-work",
+    "./skills/siggrapha-experiments",
+    "./skills/siggrapha-reproducibility",
+    "./skills/siggrapha-supplementary",
+    "./skills/siggrapha-artifact",
+    "./skills/siggrapha-submission",
+    "./skills/siggrapha-review-process",
+    "./skills/siggrapha-author-response",
+    "./skills/siggrapha-camera-ready",
+    "./skills/siggrapha-oral",
+    "./skills/siggrapha-poster"
+  ]
+}

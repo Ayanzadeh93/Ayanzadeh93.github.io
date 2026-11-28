@@ -1,0 +1,21 @@
+{
+  "name": "iccv-conference-skills",
+  "version": "0.1.0",
+  "description": "Conference skills for ICCV: submission, response, camera-ready, talk, and poster.",
+  "skills": [
+    "./skills/iccv-topic-selection",
+    "./skills/iccv-workflow",
+    "./skills/iccv-writing-style",
+    "./skills/iccv-related-work",
+    "./skills/iccv-experiments",
+    "./skills/iccv-reproducibility",
+    "./skills/iccv-supplementary",
+    "./skills/iccv-artifact",
+    "./skills/iccv-submission",
+    "./skills/iccv-review-process",
+    "./skills/iccv-author-response",
+    "./skills/iccv-camera-ready",
+    "./skills/iccv-oral",
+    "./skills/iccv-poster"
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "name": "dis-conference-skills",
+  "version": "0.1.0",
+  "description": "Conference skills for DIS.",
+  "skills": [
+    "./skills/dis-topic-selection",
+    "./skills/dis-workflow",
+    "./skills/dis-writing-style",
+    "./skills/dis-related-work",
+    "./skills/dis-experiments",
+    "./skills/dis-reproducibility",
+    "./skills/dis-supplementary",
+    "./skills/dis-artifact",
+    "./skills/dis-submission",
+    "./skills/dis-review-process",
+    "./skills/dis-author-response",
+    "./skills/dis-camera-ready",
+    "./skills/dis-oral",
+    "./skills/dis-poster"
+  ]
+}

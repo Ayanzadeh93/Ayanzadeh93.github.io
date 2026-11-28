@@ -1,0 +1,21 @@
+{
+  "name": "icde-conference-skills",
+  "version": "0.1.0",
+  "description": "Conference skills for ICDE.",
+  "skills": [
+    "./skills/icde-topic-selection",
+    "./skills/icde-workflow",
+    "./skills/icde-writing-style",
+    "./skills/icde-related-work",
+    "./skills/icde-experiments",
+    "./skills/icde-reproducibility",
+    "./skills/icde-supplementary",
+    "./skills/icde-artifact",
+    "./skills/icde-submission",
+    "./skills/icde-review-process",
+    "./skills/icde-author-response",
+    "./skills/icde-camera-ready",
+    "./skills/icde-oral",
+    "./skills/icde-poster"
+  ]
+}

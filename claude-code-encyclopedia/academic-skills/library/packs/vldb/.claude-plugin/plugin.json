@@ -1,0 +1,21 @@
+{
+  "name": "vldb-conference-skills",
+  "version": "0.1.0",
+  "description": "Conference skills for VLDB.",
+  "skills": [
+    "./skills/vldb-topic-selection",
+    "./skills/vldb-workflow",
+    "./skills/vldb-writing-style",
+    "./skills/vldb-related-work",
+    "./skills/vldb-experiments",
+    "./skills/vldb-reproducibility",
+    "./skills/vldb-supplementary",
+    "./skills/vldb-artifact",
+    "./skills/vldb-submission",
+    "./skills/vldb-review-process",
+    "./skills/vldb-author-response",
+    "./skills/vldb-camera-ready",
+    "./skills/vldb-oral",
+    "./skills/vldb-poster"
+  ]
+}

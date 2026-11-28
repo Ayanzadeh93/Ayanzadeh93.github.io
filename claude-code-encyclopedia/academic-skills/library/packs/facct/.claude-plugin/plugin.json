@@ -1,0 +1,21 @@
+{
+  "name": "facct-conference-skills",
+  "version": "0.1.0",
+  "description": "Conference skills for FAccT.",
+  "skills": [
+    "./skills/facct-topic-selection",
+    "./skills/facct-workflow",
+    "./skills/facct-writing-style",
+    "./skills/facct-related-work",
+    "./skills/facct-experiments",
+    "./skills/facct-reproducibility",
+    "./skills/facct-supplementary",
+    "./skills/facct-artifact",
+    "./skills/facct-submission",
+    "./skills/facct-review-process",
+    "./skills/facct-author-response",
+    "./skills/facct-camera-ready",
+    "./skills/facct-oral",
+    "./skills/facct-poster"
+  ]
+}

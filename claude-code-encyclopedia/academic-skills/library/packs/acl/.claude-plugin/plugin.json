@@ -1,0 +1,21 @@
+{
+  "name": "acl-conference-skills",
+  "version": "0.1.0",
+  "description": "Conference skills for ACL: submission, response, camera-ready, talk, and poster.",
+  "skills": [
+    "./skills/acl-topic-selection",
+    "./skills/acl-workflow",
+    "./skills/acl-writing-style",
+    "./skills/acl-related-work",
+    "./skills/acl-experiments",
+    "./skills/acl-reproducibility",
+    "./skills/acl-supplementary",
+    "./skills/acl-artifact",
+    "./skills/acl-submission",
+    "./skills/acl-review-process",
+    "./skills/acl-author-response",
+    "./skills/acl-camera-ready",
+    "./skills/acl-oral",
+    "./skills/acl-poster"
+  ]
+}

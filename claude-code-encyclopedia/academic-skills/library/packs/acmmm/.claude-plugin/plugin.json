@@ -1,0 +1,21 @@
+{
+  "name": "acmmm-conference-skills",
+  "version": "0.1.0",
+  "description": "Conference skills for ACM Multimedia.",
+  "skills": [
+    "./skills/acmmm-topic-selection",
+    "./skills/acmmm-workflow",
+    "./skills/acmmm-writing-style",
+    "./skills/acmmm-related-work",
+    "./skills/acmmm-experiments",
+    "./skills/acmmm-reproducibility",
+    "./skills/acmmm-supplementary",
+    "./skills/acmmm-artifact",
+    "./skills/acmmm-submission",
+    "./skills/acmmm-review-process",
+    "./skills/acmmm-author-response",
+    "./skills/acmmm-camera-ready",
+    "./skills/acmmm-oral",
+    "./skills/acmmm-poster"
+  ]
+}

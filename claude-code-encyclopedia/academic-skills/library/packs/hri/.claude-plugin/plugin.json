@@ -1,0 +1,21 @@
+{
+  "name": "hri-conference-skills",
+  "version": "0.1.0",
+  "description": "Conference skills for HRI.",
+  "skills": [
+    "./skills/hri-topic-selection",
+    "./skills/hri-workflow",
+    "./skills/hri-writing-style",
+    "./skills/hri-related-work",
+    "./skills/hri-experiments",
+    "./skills/hri-reproducibility",
+    "./skills/hri-supplementary",
+    "./skills/hri-artifact",
+    "./skills/hri-submission",
+    "./skills/hri-review-process",
+    "./skills/hri-author-response",
+    "./skills/hri-camera-ready",
+    "./skills/hri-oral",
+    "./skills/hri-poster"
+  ]
+}

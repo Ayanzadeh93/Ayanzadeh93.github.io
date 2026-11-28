@@ -1,0 +1,21 @@
+{
+  "name": "kr-conference-skills",
+  "version": "0.1.0",
+  "description": "Conference skills for KR.",
+  "skills": [
+    "./skills/kr-topic-selection",
+    "./skills/kr-workflow",
+    "./skills/kr-writing-style",
+    "./skills/kr-related-work",
+    "./skills/kr-experiments",
+    "./skills/kr-reproducibility",
+    "./skills/kr-supplementary",
+    "./skills/kr-artifact",
+    "./skills/kr-submission",
+    "./skills/kr-review-process",
+    "./skills/kr-author-response",
+    "./skills/kr-camera-ready",
+    "./skills/kr-oral",
+    "./skills/kr-poster"
+  ]
+}

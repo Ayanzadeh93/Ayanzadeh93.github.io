@@ -46,6 +46,37 @@ repeat the same bibliography by hand.
 └── sitemap.xml                 In-scope URLs regenerated; Projects entries kept as written
 ```
 
+### The encyclopedia and its academic skills finder
+
+`claude-code-encyclopedia/` is the live encyclopedia. Under it, `academic-skills/` is a finder for agent skills by
+conference, CORE rank, CCF class, field and paper stage.
+
+```
+claude-code-encyclopedia/academic-skills/
+├── library/                 Byte-for-byte mirror of awesome-academic-skills, same folders. Never edit here.
+├── data/venues.json         Hand-kept: names, aliases, fields, and every rank with its source
+├── data/stages.json         Hand-kept: the paper stages and the words people search for
+├── data/index.json          What the finder loads                         ← generated
+├── data/encyclopedia.json   The short venue list the encyclopedia loads   ← generated
+├── data/SOURCE.json         Upstream commit and checksum of the mirror    ← generated
+├── index.html               The finder (hand-written, with generated regions)
+├── venues/<id>/             One static page per venue                     ← generated
+└── assets/                  core.js (search), markdown.js, ui.js, app.js, finder.css
+```
+
+Edit a skill in [awesome-academic-skills](https://github.com/Ayanzadeh93/awesome-academic-skills), then re-mirror it:
+
+```bash
+python scripts/build_academic_skills.py --import ../awesome-academic-skills --ref main
+python tests/validate_academic_skills.py
+```
+
+A new venue also needs an entry in `data/venues.json`. Take the CORE rank from the
+[CORE portal](https://portal.core.edu.au/conf-ranks/) and the CCF class from the PDF on
+[ccf.org.cn](https://www.ccf.org.cn/Academic_Evaluation/By_category/), not from the category pages there: on
+28 November 2026 those still showed an older edition. The build refuses a pack that is missing from the file, and the
+tests fail when a rank differs from the one in the pack's README.
+
 ### The Projects section is a separate system
 
 `projects/`, `css/style.css`, `css/refresh.css`, `css/project.css`, `css/projects-data.css`, `js/main.js`,
@@ -145,6 +176,7 @@ Principles the code holds to:
 | `python scripts/build_site.py --check` | Generated files match the data |
 | `python tests/validate_content.py` | Projects data and route contracts |
 | `python tests/check_budgets.py` | Byte budgets for pages, styles, scripts, fonts and images |
+| `python tests/validate_academic_skills.py` | Academic skills: ranks, mirror checksum, generated pages, links and, with Node, search and install commands. `validate_content.py` runs it too |
 | `node tests/smoke.js` | Optional, needs Playwright: loads all in-scope pages at two widths, fails on console errors or overflow, and drives the interactive features |
 
 The first five run in GitHub Actions on every pull request and push to `main`.

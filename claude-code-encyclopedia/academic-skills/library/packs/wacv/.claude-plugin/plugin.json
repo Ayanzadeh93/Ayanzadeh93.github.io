@@ -1,0 +1,21 @@
+{
+  "name": "wacv-conference-skills",
+  "version": "0.1.0",
+  "description": "Conference skills for WACV: submission, response, camera-ready, talk, and poster.",
+  "skills": [
+    "./skills/wacv-topic-selection",
+    "./skills/wacv-workflow",
+    "./skills/wacv-writing-style",
+    "./skills/wacv-related-work",
+    "./skills/wacv-experiments",
+    "./skills/wacv-reproducibility",
+    "./skills/wacv-supplementary",
+    "./skills/wacv-artifact",
+    "./skills/wacv-submission",
+    "./skills/wacv-review-process",
+    "./skills/wacv-author-response",
+    "./skills/wacv-camera-ready",
+    "./skills/wacv-oral",
+    "./skills/wacv-poster"
+  ]
+}

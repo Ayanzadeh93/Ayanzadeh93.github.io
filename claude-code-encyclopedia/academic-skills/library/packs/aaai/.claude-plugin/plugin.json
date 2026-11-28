@@ -1,0 +1,21 @@
+{
+  "name": "aaai-conference-skills",
+  "version": "0.1.0",
+  "description": "Conference skills for AAAI.",
+  "skills": [
+    "./skills/aaai-topic-selection",
+    "./skills/aaai-workflow",
+    "./skills/aaai-writing-style",
+    "./skills/aaai-related-work",
+    "./skills/aaai-experiments",
+    "./skills/aaai-reproducibility",
+    "./skills/aaai-supplementary",
+    "./skills/aaai-artifact",
+    "./skills/aaai-submission",
+    "./skills/aaai-review-process",
+    "./skills/aaai-author-response",
+    "./skills/aaai-camera-ready",
+    "./skills/aaai-oral",
+    "./skills/aaai-poster"
+  ]
+}

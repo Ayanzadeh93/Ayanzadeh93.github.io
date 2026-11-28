@@ -1,0 +1,21 @@
+{
+  "name": "isca-conference-skills",
+  "version": "0.1.0",
+  "description": "Conference skills for ISCA.",
+  "skills": [
+    "./skills/isca-topic-selection",
+    "./skills/isca-workflow",
+    "./skills/isca-writing-style",
+    "./skills/isca-related-work",
+    "./skills/isca-experiments",
+    "./skills/isca-reproducibility",
+    "./skills/isca-supplementary",
+    "./skills/isca-artifact",
+    "./skills/isca-submission",
+    "./skills/isca-review-process",
+    "./skills/isca-author-response",
+    "./skills/isca-camera-ready",
+    "./skills/isca-oral",
+    "./skills/isca-poster"
+  ]
+}

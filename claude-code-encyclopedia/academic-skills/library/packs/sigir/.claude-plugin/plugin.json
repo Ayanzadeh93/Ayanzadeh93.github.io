@@ -1,0 +1,21 @@
+{
+  "name": "sigir-conference-skills",
+  "version": "0.1.0",
+  "description": "Conference skills for SIGIR.",
+  "skills": [
+    "./skills/sigir-topic-selection",
+    "./skills/sigir-workflow",
+    "./skills/sigir-writing-style",
+    "./skills/sigir-related-work",
+    "./skills/sigir-experiments",
+    "./skills/sigir-reproducibility",
+    "./skills/sigir-supplementary",
+    "./skills/sigir-artifact",
+    "./skills/sigir-submission",
+    "./skills/sigir-review-process",
+    "./skills/sigir-author-response",
+    "./skills/sigir-camera-ready",
+    "./skills/sigir-oral",
+    "./skills/sigir-poster"
+  ]
+}

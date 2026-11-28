@@ -1,0 +1,21 @@
+{
+  "name": "icdm-conference-skills",
+  "version": "0.1.0",
+  "description": "Conference skills for ICDM.",
+  "skills": [
+    "./skills/icdm-topic-selection",
+    "./skills/icdm-workflow",
+    "./skills/icdm-writing-style",
+    "./skills/icdm-related-work",
+    "./skills/icdm-experiments",
+    "./skills/icdm-reproducibility",
+    "./skills/icdm-supplementary",
+    "./skills/icdm-artifact",
+    "./skills/icdm-submission",
+    "./skills/icdm-review-process",
+    "./skills/icdm-author-response",
+    "./skills/icdm-camera-ready",
+    "./skills/icdm-oral",
+    "./skills/icdm-poster"
+  ]
+}
