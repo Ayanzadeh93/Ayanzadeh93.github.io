@@ -4,9 +4,9 @@
     python tests/validate_academic_skills.py               run every check
     python tests/validate_academic_skills.py --self-test   prove that the checks can fail
 
-tests/validate_content.py runs both, so they are part of CI. Ranks, fields and
-types are compared with tests/fixtures/academic_venues.tsv, which was read from
-the CORE exports and the CCF PDF separately from data/venues.json. The search and
+tests/validate_content.py runs both, so they are part of CI. CORE and CCF values are
+compared with tests/fixtures/academic_venues.tsv, where they were read again from the
+CORE exports and the CCF PDF. Names, fields and types there are frozen copies. The search and
 Markdown tests (tests/academic_skills.test.mjs) run when Node is installed.
 """
 
@@ -41,6 +41,8 @@ BUDGETS = {
 }
 VENUE_PAGE = 24 * KB
 JUNK = {".DS_Store", "Thumbs.db"}
+# Read on 2026-11-29: answers 200, but shows an online-gambling site.
+LOST_HOSTS = {"socg.org"}
 
 
 def fixture() -> dict[str, dict]:
@@ -93,6 +95,9 @@ def rank_errors(data: dict) -> list[str]:
         for key in ("call", "site"):
             if key in venue and not re.match(r"^https?://[^\s\"'<>]+$", venue[key]):
                 errors.append(f"{vid}: {key} is not a web address")
+        host = re.sub(r"^www\.", "", urlsplit(venue.get("site") or venue["call"]).hostname or "")
+        if host in LOST_HOSTS or (venue["call"] and re.sub(r"^www\.", "", urlsplit(venue["call"]).hostname) in LOST_HOSTS and venue.get("lostHost") not in LOST_HOSTS):
+            errors.append(f"{vid}: the link goes to, or does not warn about, a domain the conference lost")
         if venue.get("call") not in text:
             errors.append(f"{vid}: call address is not the one in the pack README")
     areas = {a["id"] for a in data["areas"]}
@@ -163,6 +168,8 @@ def markup_errors(name: str, text: str, skill_keys: set[str], venue_ids: set[str
             parts = urlsplit(attrs[key])
             if parts.scheme not in ("", "http", "https"):
                 errors.append(f"{name}: {attrs[key]} is not a web address")
+            if re.sub(r"^www\.", "", parts.hostname or "") in LOST_HOSTS:
+                errors.append(f"{name}: links to {parts.hostname}, which the conference lost")
             if parts.scheme or parts.netloc:
                 continue
             query = parse_qs(parts.query)
@@ -398,6 +405,8 @@ def self_test() -> list[str]:
         "names swapped": lambda d: at(d, "cvpr").update(name="ICCV"),
         "call address changed": lambda d: at(d, "acl").update(call="https://example.org/"),
         "script in the official address": lambda d: at(d, "rss").update(site="javascript:alert(1)"),
+        "lost domain linked": lambda d: at(d, "socg").pop("site"),
+        "lost domain not called out": lambda d: at(d, "socg").pop("lostHost"),
         "venue dropped": lambda d: d["venues"].pop(),
     }
     missed = []
@@ -439,6 +448,7 @@ def self_test() -> list[str]:
         "wrong CCF sentence": ("Class A in the CCF list", "Class A* in the CCF list"),
         "two headings": ("<h1>", "<h1>x</h1><h1>"),
         "duplicate id": ("<main id=\"main\"", "<p id=\"main\"></p><main id=\"main\""),
+        "lost domain": ("</main>", '<a href="https://www.socg.org/">x</a></main>'),
         "script address": ("</main>", '<a href="javascript:alert(1)">x</a></main>'),
     }
     for label, (old, new) in edits.items():

@@ -139,7 +139,7 @@ export function installBox(skills, title, options) {
   const paint = () => {
     const os = getOS();
     code.textContent = installCommand(skills, { agent: state.agent, scope: state.scope, os });
-    label.textContent = os === "win" ? "PowerShell" : "Terminal";
+    label.textContent = os === "win" ? "PowerShell" : "Terminal (bash, zsh or sh)";
     note.textContent = "Downloads " + (skills.length === 1 ? "this skill" : skills.length + " skills") +
       " from this site and replaces files with the same name. It stops at the first file that does not arrive complete. " +
       "Start a new session, then check with " + AGENTS[state.agent].check + ".";

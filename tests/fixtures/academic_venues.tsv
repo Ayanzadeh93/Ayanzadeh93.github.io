@@ -1,5 +1,6 @@
-# Independent of data/venues.json: ranks read again from the CORE exports (joined on the portal row id)
-# and from the CCF 7th edition PDF. The last column says whether the submission skill stores a length rule.
+# The year columns (CORE exports, joined on the portal row id) and the ccf columns (7th edition PDF) were read
+# again, separately from data/venues.json. Whether a venue has a history at all, its name, area, kind and length
+# columns are frozen copies of the site's own data: they catch an accidental edit, not a mistake made at the start.
 id	name	area	kind	2018	2020	2021	2023	2026	ccf	ccf_page	length
 3dv	3DV	vision	conference	-	-	-	-	-	C	49	live
 aaai	AAAI	ai	conference	A*	A*	A*	A*	A*	A	57	stored

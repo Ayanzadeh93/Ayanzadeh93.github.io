@@ -1,5 +1,5 @@
 /* Search, filters, install commands and the Markdown reader, against the real
-   index and an independent venue list (tests/fixtures/academic_venues.tsv).
+   index and tests/fixtures/academic_venues.tsv (its header says what is independent).
      node --test tests/academic_skills.test.mjs
    The finder in a real browser is tests/academic_skills_smoke.js. */
 import test from "node:test";
@@ -36,7 +36,7 @@ const same = (a, b, message) => assert.deepEqual([...a].sort(), [...b].sort(), m
 const where = test => FIX.filter(test).map(v => v.id);
 
 /* ---------- data ---------- */
-test("the index agrees with the independent venue list", () => {
+test("the index agrees with the venue fixture", () => {
   assert.equal(FIX.length, 82);
   same(lib.venues.map(v => v.id), FIX.map(v => v.id));
   for (const v of lib.venues) {
@@ -414,6 +414,72 @@ test("commands point at the public library and contain only safe characters", ()
     assert.equal(existsSync(join(library, s.path, "README.md")), s.readme, s.path);
   }
   for (const agent of ["constructor", "__proto__", "nosuch", undefined]) assert.equal(core.installCommand(lib.byVenue.get("arr").skills, { agent }), core.installCommand(lib.byVenue.get("arr").skills, { agent: "claude" }));
+});
+
+/* Every address a command downloads from, expanded the way the shell would. */
+function downloads(command) {
+  const out = [];
+  let root = "", from = "", names = [], files = [];
+  for (const line of command.split("\n")) {
+    let m;
+    if ((m = line.match(/^\s*\$?base ?= ?["']([^"']+)["']/))) from = m[1];
+    else if ((m = line.match(/^for s in (.+); do$/))) names = m[1].split(" ");
+    else if ((m = line.match(/^\s*for f in (.+); do$/))) files = m[1].split(" ");
+    else if ((m = line.match(/foreach \(\$s in (.+)\) \{/))) names = m[1].split(", ").map(x => x.slice(1, -1));
+    else if ((m = line.match(/foreach \(\$f in (.+)\) \{/))) files = m[1].split(", ").map(x => x.slice(1, -1));
+    else if ((m = line.match(/(?:curl -fsSL|Invoke-WebRequest -UseBasicParsing) "([^"]+)"/)))
+      for (const n of names) for (const f of files) out.push({ name: n, url: m[1].replace("$base", from).replace("$s", n).replace("$f", f) });
+  }
+  return out;
+}
+test("every download address of every skill is a file in the library", () => {
+  for (const os of ["mac", "win"]) {
+    for (const s of lib.skills) {
+      const list = downloads(core.installCommand([s], { os }));
+      assert.equal(list.length, s.sources ? 2 : 1, s.path);
+      for (const { name, url } of list) {
+        assert.equal(name, s.name);
+        assert.ok(url.startsWith(core.SITE_BASE + s.path + "/"), os + ": " + url);
+        assert.ok(existsSync(join(library, url.slice(core.SITE_BASE.length))), os + ": " + url);
+      }
+    }
+    for (const v of lib.venues) {
+      const list = downloads(core.installCommand(v.skills, { os }));
+      assert.equal(list.length, v.skills.length * 2, v.id);
+      for (const { url } of list) assert.ok(existsSync(join(library, url.slice(core.SITE_BASE.length))), os + ": " + url);
+    }
+    const odd = lib.skills.filter(s => !s.path.endsWith("/" + s.name));
+    assert.equal(odd.length, 16);
+    assert.equal(downloads(core.installCommand(odd, { os })).length, 16);
+  }
+});
+test("a skill whose folder is not its name installs under its name", posix, () => {
+  for (const shell of shells) inTemp(home => {
+    const set = [lib.byKey.get("skills/cv/cvpr"), lib.byKey.get("skills/cv/cvpr/poster"), lib.byKey.get("skills/shared/rebuttal")];
+    execFileSync(shell, ["-c", core.installCommand(set, { os: "mac", base: pathToFileURL(library).href + "/" })], { cwd: home, env: { PATH: process.env.PATH, HOME: home }, stdio: "pipe" });
+    for (const s of set) assert.equal(readFileSync(join(home, ".claude/skills", s.name, "SKILL.md"), "utf8"), readFileSync(join(library, s.path, "SKILL.md"), "utf8"));
+  });
+});
+test("without a home folder the command stops instead of writing to /", posix, () => {
+  for (const shell of shells.filter(x => !x.endsWith("zsh"))) inTemp(home => {
+    const bin = join(home, "bin");
+    mkdirSync(bin);
+    for (const tool of ["curl", "mkdir", "mv"]) { writeFileSync(join(bin, tool), '#!/bin/sh\necho "' + tool + '" >> "' + join(home, "calls") + '"\n'); chmodSync(join(bin, tool), 0o755); }
+    const done = spawnSync(shell, ["-c", core.installCommand(lib.byVenue.get("arr").skills, { os: "mac" })], { cwd: home, env: { PATH: bin }, encoding: "utf8" });
+    assert.notEqual(done.status, 0, shell);
+    assert.ok(!existsSync(join(home, "calls")), shell + " ran a command");
+  });
+});
+
+/* ---------- addresses that no longer belong to a conference ---------- */
+test("a domain the conference lost is never linked", () => {
+  const lost = lib.lostHosts;
+  assert.ok(lost.has("socg.org"));
+  for (const v of lib.venues) assert.ok(!lost.has(new URL(v.site || v.call).host.replace(/^www\./, "")), v.id);
+  for (const href of ["https://socg.org/", "http://socg.org", "https://www.socg.org/x", "HTTPS://SOCG.ORG/", "https://user@socg.org/", "https://socg.org:443/"])
+    assert.equal(core.resolveLink("packs/socg/README.md", href, lost), null, href);
+  for (const href of ["https://notsocg.org/", "https://socg.org.example/", "https://www.computational-geometry.org/"])
+    assert.deepEqual(core.resolveLink("packs/socg/README.md", href, lost), { external: href }, href);
 });
 
 /* ---------- Markdown ---------- */

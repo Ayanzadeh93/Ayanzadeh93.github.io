@@ -92,6 +92,15 @@ const tests = {
         same(await page.text('.rdpath'), 'library/skills/cv/cvpr/poster/SKILL.md', 'a nested folder link');
         await done(page, 'odd links');
     },
+    async 'SoCG: the lost domain is called out and never linked'() {
+        for (const route of ['?skill=socg-submission', '?skill=packs/socg/README.md', 'venues/socg/', '?q=socg']) {
+            const page = await open(HOME + route); await page.waitForSelector(route.startsWith('?skill') ? '.rdbody .prose' : 'main');
+            await page.waitForTimeout(300);
+            same(await page.$$eval('a[href]', (n) => n.map((a) => a.href).filter((x) => /\/\/(www\.)?socg\.org/i.test(x))), [], `${route}: links`);
+            if (!route.startsWith('?q')) ok(await page.isVisible('.warn'), `${route}: warning`);
+            await done(page, route);
+        }
+    },
     async 'reader: selecting past the edge keeps it open, the backdrop closes it'() {
         const page = await open(HOME + '?skill=cvpr-oral'); await page.waitForSelector('.rdbody .prose p');
         const box = await page.$eval('#reader', (r) => r.getBoundingClientRect().toJSON());
@@ -179,12 +188,12 @@ const tests = {
         for (const width of [1440, 360]) for (const route of [HOME + '?skill=cvpr-oral', HOME + 'venues/cvpr/']) {
             const page = await open(route, { viewport: { width, height: 800 } }); await page.waitForSelector('.install code');
             const code = () => page.text('.install code');
-            ok((await code()).includes('root="$HOME/.claude/skills"'), 'Claude Code, all projects');
+            ok((await code()).includes('root="${HOME:?}/.claude/skills"'), 'Claude Code, all projects');
             await page.click('.install [data-os="win"]'); ok((await code()).includes('$root = "$HOME\\.claude\\skills"'), 'Windows');
             await page.click('.install [data-scope="project"]'); ok((await code()).includes('$root = ".claude\\skills"'), 'Windows, this project');
             await page.click('.install [data-os="mac"]'); await page.click('.install [data-agent="codex"]'); ok((await code()).includes('root=".agents/skills"'), 'Codex');
             await page.click('.install [data-scope="user"]'); await page.click('.install [data-agent="antigravity"]');
-            ok((await code()).includes('root="$HOME/.gemini/config/skills"'), 'Antigravity');
+            ok((await code()).includes('root="${HOME:?}/.gemini/config/skills"'), 'Antigravity');
             await done(page, `install ${width} ${route}`);
         }
     },

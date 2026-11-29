@@ -33,6 +33,7 @@ import shutil
 import subprocess
 import sys
 from pathlib import Path
+from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
 BASE = ROOT / "claude-code-encyclopedia" / "academic-skills"
@@ -455,6 +456,10 @@ def render_venue(venue: dict, index: dict, position: int) -> str:
     jsonld = "\n".join(f'<script type="application/ld+json">{script_json(g)}</script>' for g in graph)
     aliases = f'\n  <p class="lead">Search also finds it as {esc(", ".join(venue["aliases"]))}.</p>' if venue["aliases"] else ""
     site = venue.get("site") or venue["call"]
+    warn = ""
+    if venue.get("lostHost"):
+        warn = (f'\n  <p class="warn"><b>Do not open {esc(venue["lostHost"])}.</b> The skill files give it as the {name} address, but it now '
+                f'belongs to someone else and shows gambling. The conference is at <a href="{esc(site)}" rel="noopener noreferrer">{esc(urlsplit(site).hostname)}</a>.</p>')
     call = f'<a class="btn" href="{esc(site)}" rel="noopener noreferrer">Official page</a>'
     return f'''<!doctype html>
 <html lang="en">
@@ -504,7 +509,7 @@ def render_venue(venue: dict, index: dict, position: int) -> str:
   <div class="badges">{"".join(badges)}</div>
   {history_html(venue, editions)}
   <p class="lead">{esc(rank_sentence(venue, index))}</p>
-  <p class="lead">{esc(lead)}</p>{aliases}
+  <p class="lead">{esc(lead)}</p>{aliases}{warn}
   <div class="vtools">{call}<a class="btn" href="../../?view=folders&amp;venue={venue["id"]}">Folder</a><a class="btn" href="../../library/packs/{venue["id"]}/README.md" data-skill="packs/{venue["id"]}/README.md">Pack README</a></div>
   <div id="install" data-title="Install all {len(rows)}"></div>
   <h2>{len(rows)} skills</h2>
