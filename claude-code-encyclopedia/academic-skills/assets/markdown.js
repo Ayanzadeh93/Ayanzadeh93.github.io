@@ -11,10 +11,25 @@ export function splitFrontmatter(text) {
   return end < 0 ? { meta: "", body: src } : { meta: src.slice(4, end), body: src.slice(end + 5) };
 }
 
+/* Files are read in time proportional to their size: no pattern here may retry
+   the same text over and over, and nesting stops at a fixed depth. */
+const MAX_DEPTH = 40;
+
 /* ---------- inline ---------- */
+/* The end of a code span: the next run of exactly n backticks. */
+function closeTicks(text, from, n) {
+  for (let at = text.indexOf("`", from); at >= 0;) {
+    let end = at;
+    while (text[end] === "`") end++;
+    if (end - at === n) return at;
+    at = text.indexOf("`", end);
+  }
+  return -1;
+}
 export function inline(text) {
   const out = [];
-  let buf = "";
+  const openTicks = new Set();
+  let buf = "", noStrong = false;
   const flush = () => { if (buf) { out.push({ t: "text", v: buf }); buf = ""; } };
   let i = 0;
   while (i < text.length) {
@@ -23,14 +38,21 @@ export function inline(text) {
     if (text[i] === "\\" && /[\\`*_{}\[\]()#+\-.!|<>]/.test(text[i + 1] || "")) {
       buf += text[i + 1]; i += 2; continue;
     }
-    if ((m = rest.match(/^(`+)([\s\S]*?[^`])\1(?!`)/))) {
-      flush(); out.push({ t: "code", v: m[2].replace(/^ (.*) $/, "$1") }); i += m[0].length; continue;
+    if (text[i] === "`") {
+      let n = 1;
+      while (text[i + n] === "`") n++;
+      const end = openTicks.has(n) ? -1 : closeTicks(text, i + n, n);
+      if (end < 0) { openTicks.add(n); buf += "`".repeat(n); i += n; continue; }
+      flush(); out.push({ t: "code", v: text.slice(i + n, end).replace(/^ (.*) $/, "$1") }); i = end + n; continue;
     }
     if ((m = rest.match(/^\[([^\[\]]*(?:\[[^\[\]]*\][^\[\]]*)*)\]\(\s*<?([^()\s<>]+(?:\([^()\s]*\)[^()\s<>]*)?)>?(?:\s+"[^"]*")?\s*\)/))) {
       flush(); out.push({ t: "link", href: m[2], c: inline(m[1]) }); i += m[0].length; continue;
     }
-    if ((m = rest.match(/^\*\*(?=\S)([\s\S]*?\S)\*\*/))) {
-      flush(); out.push({ t: "strong", c: inline(m[1]) }); i += m[0].length; continue;
+    if (!noStrong && text.startsWith("**", i) && /\S/.test(text[i + 2] || "")) {
+      let end = text.indexOf("**", i + 3);
+      while (end >= 0 && /\s/.test(text[end - 1])) end = text.indexOf("**", end + 1);
+      if (end >= 0) { flush(); out.push({ t: "strong", c: inline(text.slice(i + 2, end)) }); i = end + 2; continue; }
+      noStrong = true;
     }
     if ((m = rest.match(/^\*(?=[^\s*])([^*]*[^\s*])\*(?!\*)/))) {
       flush(); out.push({ t: "em", c: inline(m[1]) }); i += m[0].length; continue;
@@ -62,14 +84,22 @@ function cells(line) {
   out.push(cur.trim());
   return out;
 }
-const isRule = line => /^\s*\|?\s*:?-{2,}:?\s*(\|\s*:?-{2,}:?\s*)*\|?\s*$/.test(line) && line.includes("-");
+const isRule = line => line.includes("-") &&
+  line.trim().replace(/^\|/, "").replace(/\|$/, "").split("|").every(cell => /^:?-{2,}:?$/.test(cell.trim()));
 const ITEM = /^(\s*)([-*+]|\d{1,3}[.)])\s+(.*)$/;
 
 export function parse(markdown) {
-  return blocks(String(markdown || "").replace(/\r\n?/g, "\n").split("\n"));
+  return blocks(String(markdown || "").replace(/\r\n?/g, "\n").split("\n"), 0);
+}
+/* "## Title ##" loses its closing marks, "C#" keeps its own. */
+function heading(text) {
+  let end = text.length;
+  while (end > 0 && text[end - 1] === "#") end--;
+  return end < text.length && (!end || /\s/.test(text[end - 1])) ? text.slice(0, end).trimEnd() : text;
 }
 
-function blocks(lines) {
+function blocks(lines, depth) {
+  if (depth > MAX_DEPTH) return [{ t: "p", c: [{ t: "text", v: lines.join(" ") }] }];
   const out = [];
   let i = 0;
   const startsBlock = n => {
@@ -92,29 +122,28 @@ function blocks(lines) {
       out.push({ t: "pre", lang: m[2] || "", v: body.join("\n") });
       continue;
     }
-    if ((m = line.match(/^(#{1,6})\s+(.*?)\s*#*\s*$/))) {
-      out.push({ t: "h", n: m[1].length, c: inline(m[2]) }); i++; continue;
+    if ((m = line.trimEnd().match(/^(#{1,6})\s+(.*)$/))) {
+      out.push({ t: "h", n: m[1].length, c: inline(heading(m[2])) }); i++; continue;
     }
     if (/^\s*([-*_])(\s*\1){2,}\s*$/.test(line)) { out.push({ t: "hr" }); i++; continue; }
     if (line.includes("|") && i + 1 < lines.length && isRule(lines[i + 1])) {
       const head = cells(line), rows = [];
       i += 2;
       while (i < lines.length && lines[i].trim() && lines[i].includes("|")) { rows.push(cells(lines[i])); i++; }
-      out.push({ t: "table", head: head.map(inline), rows: rows.map(row => Array.from({ length: Math.max(head.length, row.length) }, (_, n) => inline(row[n] || ""))) });
+      out.push({ t: "table", head: head.map(inline), rows: rows.map(row => row.map(inline)) });
       continue;
     }
     if (line.trim().startsWith("|") && line.trim().length > 1) {
       /* Pipe rows cut off from their header by a paragraph: still a table. */
       const rows = [];
       while (i < lines.length && lines[i].trim().startsWith("|")) { if (!isRule(lines[i])) rows.push(cells(lines[i])); i++; }
-      const width = Math.max(0, ...rows.map(row => row.length));
-      out.push({ t: "table", head: [], rows: rows.map(row => Array.from({ length: width }, (_, n) => inline(row[n] || ""))) });
+      out.push({ t: "table", head: [], rows: rows.map(row => row.map(inline)) });
       continue;
     }
     if (/^\s*>/.test(line)) {
       const body = [];
       while (i < lines.length && /^\s*>/.test(lines[i])) { body.push(lines[i].replace(/^\s*>\s?/, "")); i++; }
-      out.push({ t: "quote", c: blocks(body) });
+      out.push({ t: "quote", c: blocks(body, depth + 1) });
       continue;
     }
     if ((m = line.match(ITEM))) {
@@ -136,7 +165,7 @@ function blocks(lines) {
           if (startsBlock(i)) break;
           body.push(lines[i].trim()); i++;
         }
-        items.push(blocks(body));
+        items.push(blocks(body, depth + 1));
         /* One blank line between items keeps the same list. */
         if (i < lines.length && !lines[i].trim()) {
           const next = (lines[i + 1] || "").match(ITEM);

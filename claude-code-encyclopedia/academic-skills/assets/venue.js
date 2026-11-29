@@ -1,10 +1,11 @@
-/* A venue page: the install box, theme and OS switches. The list of skills is
-   already in the HTML, so the page works without this file. */
+/* A venue page: the install box, the theme switch, and links that open the
+   reader. The list of skills is already in the HTML, linked to the plain files,
+   so the page works without this. */
 import { installBox, wireChrome, wireCopyButtons } from "./ui.js";
 
 const slot = document.getElementById("install");
 const pack = JSON.parse(document.getElementById("pack").textContent);
-const box = installBox(pack, slot.dataset.title, { heading: "h2" });
-slot.replaceChildren(box);
-wireChrome(() => box.repaint());
+slot.replaceChildren(installBox(pack, slot.dataset.title, { heading: "h2" }));
+for (const link of document.querySelectorAll("a[data-skill]")) link.href = "../../?skill=" + encodeURIComponent(link.dataset.skill).replace(/%2F/g, "/");
+wireChrome();
 wireCopyButtons(document);

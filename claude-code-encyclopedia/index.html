@@ -31,7 +31,7 @@
 :root{
   --bg:#F4F6F9; --bg-alt:#EAEEF4; --surface:#FFFFFF; --surface-2:#F7F9FC;
   --border:#DDE3EC; --border-strong:#C4CDDB; --ring:#A8790E;
-  --text:#101720; --text-2:#3D4959; --muted:#66748A;
+  --text:#101720; --text-2:#3D4959; --muted:#596679;
   --accent:#9C5D07; --accent-hi:#B87411; --accent-soft:#FBF1DF; --accent-line:#DFAE5C;
   --codex:#0A6B84; --codex-soft:#E2F2F7; --codex-line:#8DC7D8;
   --gh:#0969DA; --gh-soft:#E8F1FC; --gh-line:#9EC5F2;
@@ -79,7 +79,7 @@ a{color:var(--accent);text-decoration:none}
 a:hover{text-decoration:underline}
 button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
 :focus-visible{outline:2px solid var(--ring);outline-offset:2px;border-radius:4px}
-@media (prefers-reduced-motion: reduce){*{animation-duration:.01ms !important;transition-duration:.01ms !important}}
+@media (prefers-reduced-motion: reduce){*{animation-duration:.01ms !important;transition-duration:0s !important;transition-delay:0s !important}}
 
 /* ---------- top bar ---------- */
 .bar{position:sticky;top:0;z-index:60;height:var(--bar);display:flex;align-items:center;gap:14px;
@@ -160,7 +160,7 @@ main{padding:26px 30px 120px;min-width:0}
 .acad .go{display:inline-flex;align-items:center;min-height:38px;padding:6px 16px;border:1px solid var(--accent);border-radius:9px;background:var(--surface);
   color:var(--accent);font-family:var(--mono);font-size:13px;font-weight:600;white-space:nowrap}
 .acad .go:hover{text-decoration:none;background:var(--accent);color:var(--bg)}
-@media (max-width:720px){.acad{grid-template-columns:minmax(0,1fr);padding:16px 18px}.acad::after{right:8px}}
+@media (max-width:720px){.acad{grid-template-columns:minmax(0,1fr);padding:16px 18px}.acad .go{justify-self:start}.acad::after{right:8px}}
 .famseg button[data-fam="sk"][aria-pressed="true"]{border-color:var(--ok);color:var(--ok);background:var(--ok-soft)}
 .grp.sk .grphead{border-bottom-color:var(--ok)}
 .row.sk .rowname .lbl{border-left-color:var(--ok)}
@@ -215,7 +215,7 @@ section.grp{margin-bottom:34px;scroll-margin-top:calc(var(--bar) + 14px)}
 .tag.v{border-color:var(--ok);color:var(--ok);background:var(--ok-soft)}
 .tag.x{border-color:var(--danger);color:var(--danger);background:var(--danger-soft)}
 .rowR{min-width:0;display:flex;flex-direction:column;gap:10px}
-.desc{margin:0;color:var(--text-2);font-size:14px;max-width:78ch}
+.desc{margin:0;color:var(--text-2);font-size:14px;max-width:78ch;overflow-wrap:anywhere}
 .desc em{color:var(--text);font-style:normal;font-weight:600}
 .alias{font-size:12.5px;color:var(--muted)}
 .alias code{font-family:var(--code);font-size:12px;background:var(--bg-alt);padding:1px 5px;border-radius:4px;color:var(--text-2)}
@@ -284,10 +284,12 @@ footer a{color:var(--text-2)}
 @media (max-width:1080px){
   .shell{grid-template-columns:minmax(0,1fr)}
   #menubtn{display:grid}
-  .rail{position:fixed;top:var(--bar);left:0;width:290px;background:var(--surface);z-index:70;
-    transform:translateX(-102%);transition:transform .2s ease;box-shadow:var(--shadow-lg)}
-  .rail.open{transform:none}
-  .railmask{display:block;position:fixed;inset:var(--bar) 0 0;background:rgba(8,12,17,.4);z-index:65;opacity:0;
+  .rail{position:fixed;top:var(--bar);bottom:0;height:auto;left:0;width:290px;background:var(--surface);z-index:55;
+    transform:translateX(-102%);transition:transform .2s ease,visibility 0s .2s;visibility:hidden;box-shadow:var(--shadow-lg)}
+  /* Visible at once, not after a transition: focus moves into it straight away,
+     and the reduced-motion rule would otherwise turn 0s into a short delay. */
+  .rail.open{transform:none;visibility:visible;transition:transform .2s ease}
+  .railmask{display:block;position:fixed;inset:var(--bar) 0 0;background:rgba(8,12,17,.4);z-index:50;opacity:0;
     pointer-events:none;transition:opacity .2s}
   .railmask.on{opacity:1;pointer-events:auto}
   main{padding:20px 18px 100px}
@@ -1338,7 +1340,8 @@ const st = {
 function readUrl(){
   const p = new URLSearchParams(location.search);
   st.q = limitQuery(p.get("q") || "");
-  st.fam = FAM_FROM_QS[(p.get("family")||"").toLowerCase()] || null;
+  const fam = (p.get("family")||"").toLowerCase();
+  st.fam = Object.hasOwn(FAM_FROM_QS, fam) ? FAM_FROM_QS[fam] : null;
   st.sec = p.get("section") || null;
 }
 function limitQuery(value){
@@ -1400,7 +1403,9 @@ function ingestGithub(catalog){
   const haveId = new Set(D.map(e => e.id));
   ghSections.forEach(sec => {
     if(haveSec.has(sec.id)) return;
-    SECTIONS.push({
+    /* Two lists load side by side; whichever is first, GitHub stays above the venues. */
+    const at = SECTIONS.findIndex(s => s.fam === "sk");
+    SECTIONS.splice(at < 0 ? SECTIONS.length : at, 0, {
       id: sec.id,
       fam: "gh",
       label: esc(sec.label || sec.id),
@@ -1446,27 +1451,69 @@ async function loadGithub(){
   focusHash();
 }
 
-/* Academic skills: one row per venue. The full finder lives in academic-skills/. */
+/* Academic skills: one row per venue. The full finder lives in academic-skills/.
+   These rows are matched by whole words of the name, full name, field and rank,
+   never by substring, so 82 venues do not land under every command search. */
+const skFold = v => String(v || "").normalize("NFKD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+const skWords = v => skFold(v).split(/[^a-z0-9]+/).filter(Boolean);
+const SK_STOP = new Set(["a", "an", "the", "for", "of", "to", "in", "at", "and", "or", "paper", "papers", "skill", "skills"]);
+let skStages = new Set();
+function skQuery(q){
+  const out = { core: "", ccf: "", words: [], whole: skWords(q).join("") };
+  const rest = skFold(q)
+    .replace(/(^|\s)(core|icore|rank|ccf)[\s:_-]*(a\*|[a-z]\+?)(?![a-z0-9*])/g, (m, sp, system, rank) => {
+      out[system === "ccf" ? "ccf" : "core"] = rank.toUpperCase();
+      return " ";
+    })
+    .replace(/(^|\s)a\*(?=\s|$)/g, () => { out.core = out.core || "A*"; return " "; });
+  out.words = skWords(rest).filter(w => !/^(19|20)\d\d$/.test(w));
+  return out;
+}
+function skScore(e, k){
+  if(k.core && e.sk.core !== k.core) return 0;
+  if(k.ccf && e.sk.ccf !== k.ccf) return 0;
+  if(e.sk.names.has(k.whole)) return 100;
+  const words = k.words.slice();
+  let named = false;
+  for(let n = Math.min(4, words.length); n > 0; n--){
+    for(let i = 0; i + n <= words.length; i++){
+      if(e.sk.names.has(words.slice(i, i + n).join(""))){ words.splice(i, n); named = true; i--; }
+    }
+  }
+  const left = words.filter(w => !SK_STOP.has(w));
+  if(!named && !left.length) return k.core || k.ccf ? 12 : 0;
+  /* A stage ("rebuttal") counts next to a venue's name, not on its own. */
+  const ok = left.every(w => e.sk.words.some(x => x === w || (w.length > 1 && x.startsWith(w))) || (named && skStages.has(w)));
+  return ok ? (named ? 60 : 12) : 0;
+}
 function ingestSkills(data){
   const attr = s => esc(s).replace(/"/g, "&quot;");
   const base = "academic-skills/";
-  data.areas.forEach(a => SECTIONS.push({ id: "sk-" + a.id, fam: "sk", label: esc(a.label), title: "Academic skills — " + esc(a.label),
-    blurb: '<a href="' + base + "?area=" + attr(a.id) + '">Open these venues in the finder</a>' }));
+  const areaLabel = {};
+  data.areas.forEach(a => {
+    areaLabel[a.id] = a.label;
+    SECTIONS.push({ id: "sk-" + attr(a.id), fam: "sk", label: esc(a.label), title: "Academic skills — " + esc(a.label),
+      blurb: '<a href="' + base + "?area=" + attr(a.id) + '">Open these venues in the finder</a>' });
+  });
   SECTIONS.push({ id: "sk-shared", fam: "sk", label: "Any venue", title: "Academic skills — any venue", blurb: "Skills that are the same for every conference." });
+  skStages = new Set(data.stageWords);
   data.venues.forEach(v => {
     const page = base + "venues/" + attr(v.id) + "/";
+    const names = new Set([v.name, v.id].concat(v.aliases).map(x => skWords(x).join("")));
     D.push({
-      id: "sk-" + v.id, s: "sk-" + v.area, t: esc(v.core), n: esc(v.name), href: page,
+      id: "sk-" + attr(v.id), s: "sk-" + attr(v.area), t: esc(v.core), n: esc(v.name), href: page,
       bd: (v.ccf ? '<span class="tag">CCF ' + esc(v.ccf) + '</span>' : "") + (v.isNew ? '<span class="tag v">new A* in 2026</span>' : ""),
-      d: "<em>" + esc(v.fullName) + ".</em> " + v.count + " skills. " +
+      d: "<em>" + esc(v.fullName) + ".</em> " + Number(v.count) + " skills. " +
          '<a href="' + page + '">Read and install</a>, or <a href="' + base + "?venue=" + attr(v.id) + '&amp;view=skills">list them in the finder</a>.',
       a: "", x: [],
-      tg: [v.id, v.aliases.join(" "), v.field, v.words, v.kind, "conference venue academic skills", v.core, v.ccf ? "ccf " + v.ccf : "not in ccf", data.stageWords].join(" ")
+      sk: { names, core: v.rank === "other" ? "" : v.rank, ccf: v.ccf,
+        words: skWords([v.name, v.id, v.aliases.join(" "), v.fullName, v.field, areaLabel[v.area], v.kind].join(" ")) }
     });
   });
   data.shared.forEach(k => D.push({
     id: "sk-shared-" + slug(k.name), s: "sk-shared", t: "Any venue", n: esc(k.name), href: base + "?skill=" + attr(k.path),
-    d: mdLite(k.description), a: "", x: [], tg: "academic skills shared conference"
+    d: mdLite(k.description), a: "", x: [],
+    sk: { names: new Set(), core: "", ccf: "", words: skWords(k.name).concat("shared") }
   }));
   const p = $("#acad-p");
   if(p) p.textContent = data.counts.skills.toLocaleString("en") + " agent skills in " + data.counts.venues +
@@ -1482,6 +1529,8 @@ async function loadSkills(){
     if(st.sec && String(st.sec).startsWith("sk-") && !SECTIONS.some(s => s.id === st.sec)) st.sec = null;
   }catch(err){
     skillsFailed = true;
+    if(/^sk-/.test(String(st.sec))) st.sec = null;
+    if(st.fam === "sk") st.fam = null;
     $("#nav-sk").innerHTML = '<p class="railnote">The venue list could not be loaded. The <a href="academic-skills/">finder</a> has its own copy.</p>';
   }
   setFamButtons();
@@ -1547,8 +1596,9 @@ function rowHTML(e){
     '</div></article>';
 }
 
-function score(e, terms){
+function score(e, terms, k){
   if(!terms.length) return 1;
+  if(e.sk) return skScore(e, k);
   const name = strip(dec(e.n)).toLowerCase();
   let sc = 0;
   for(const t of terms){
@@ -1567,7 +1617,8 @@ function render(){
   let shown = 0;
   const counts = {};
 
-  const pool = D.map(e => ({ e, sc: score(e, terms) })).filter(r => r.sc > 0).map(r => r.e)
+  const k = skQuery(st.q);
+  const pool = D.map(e => ({ e, sc: score(e, terms, k) })).filter(r => r.sc > 0).map(r => r.e)
     .filter(e => !st.starsOnly || st.stars.has(e.id))
     .filter(e => !st.fam || famOf(e) === st.fam)
     .filter(e => {
@@ -1580,13 +1631,21 @@ function render(){
 
   pool.forEach(e => counts[e.s] = (counts[e.s]||0) + 1);
 
+  /* A venue asked for by name comes first, wherever its section is. */
+  const named = terms.length && !st.sec ? pool.filter(e => e.sk && score(e, terms, k) >= 60) : [];
+  if(named.length){
+    shown += named.length;
+    out.push('<section class="grp sk" id="sec-sk-named"><div class="grphead"><h2>Academic skills</h2><span class="cnt">' + named.length + '</span>' +
+      '<span class="blurb"><a href="academic-skills/?q=' + encodeURIComponent(st.q.trim()) + '">Open this search in the finder</a></span></div>' +
+      named.map(rowHTML).join("") + '</section>');
+  }
   SECTIONS.forEach(s => {
     if(st.sec && st.sec !== s.id) return;
     if(st.fam && s.fam !== st.fam) return;
-    const items = pool.filter(e => e.s === s.id);
+    const items = pool.filter(e => e.s === s.id && !named.includes(e));
     if(!items.length) return;
     shown += items.length;
-    if(terms.length) items.sort((a,b) => score(b,terms) - score(a,terms));
+    if(terms.length) items.sort((a,b) => score(b,terms,k) - score(a,terms,k));
     out.push('<section class="grp' + (s.fam==="cx"?" cx":s.fam==="gh"?" gh":s.fam==="sk"?" sk":"") + '" id="sec-' + s.id + '">' +
       '<div class="grphead"><h2>' + s.title + '</h2><span class="cnt">' + items.length + '</span>' +
       '<span class="blurb">' + s.blurb + '</span></div>' +
@@ -1600,7 +1659,8 @@ function render(){
     res.innerHTML = '<div class="empty"><b>Loading academic skills</b>Fetching the venue list&hellip;</div>';
   } else {
     res.innerHTML = out.length ? out.join("") :
-      '<div class="empty"><b>Nothing matches that</b>Try a shorter search, or clear the version and starred filters.</div>';
+      '<div class="empty"><b>Nothing matches that</b>Try a shorter search, or clear the version and starred filters.' +
+      (st.q.trim() ? ' Conference skills have <a href="academic-skills/?q=' + encodeURIComponent(st.q.trim()) + '">their own finder</a>.' : '') + '</div>';
   }
 
   $("#shown").textContent = shown;
@@ -1804,6 +1864,8 @@ const menubtn = $("#menubtn"), rail = $("#rail"), mask = $("#railmask");
 function closeRail(){ rail.classList.remove("open"); mask.classList.remove("on"); menubtn.setAttribute("aria-expanded","false"); }
 menubtn.addEventListener("click", () => {
   const open = rail.classList.toggle("open");
+  /* The bar starts below the breadcrumb, so the drawer starts where the bar ends. */
+  rail.style.top = mask.style.top = open ? document.querySelector(".bar").getBoundingClientRect().bottom + "px" : "";
   mask.classList.toggle("on", open);
   menubtn.setAttribute("aria-expanded", String(open));
 });

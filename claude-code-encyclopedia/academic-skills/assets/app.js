@@ -1,11 +1,12 @@
 /* The finder page: filters, three views, reader, address-bar state. */
-import { buildLibrary, search, facetCounts, coreFacet, ccfFacet, suggest, resolveLink, parseQuery,
+import { buildLibrary, search, facetCounts, coreFacet, ccfFacet, kindOf, suggest, resolveLink,
   CORE_FACET, CCF_FACET, SORTS, MAX_QUERY_LENGTH } from "./core.js";
 import { parse, render as renderMarkdown, splitFrontmatter } from "./markdown.js";
-import { h, icon, store, toast, copy, wireCopyButtons, wireChrome, installBox } from "./ui.js";
+import { h, icon, store, toast, placeToast, copy, wireCopyButtons, wireChrome, installBox } from "./ui.js";
 
 const $ = id => document.getElementById(id);
 const PAGE = 40;
+const PLAIN_OVER = 60000;
 const SET_FACETS = ["core", "ccf", "area", "stage", "kind", "tag"];
 const KIND_LABEL = { conference: "Conference", journal: "Journal", process: "Review process",
   subset: "Part of another venue", shared: "Any venue (shared)" };
@@ -15,7 +16,11 @@ const CCF_LABEL = { A: "A", B: "B", C: "C", none: "Not listed" };
 let lib = null;
 const state = { q: "", view: "venues", sort: "best", venue: "", starred: false, skill: "", file: "", limit: PAGE };
 SET_FACETS.forEach(f => { state[f] = new Set(); });
-let stars = new Set(store.get("ac_stars", []));
+function readStars() {
+  const saved = store.get("ac_stars", []);
+  return new Set(Array.isArray(saved) ? saved.filter(key => typeof key === "string") : []);
+}
+let stars = readStars();
 
 const keyOf = skill => skill.key;
 const findSkill = key => lib.byKey.get(key);
@@ -33,7 +38,7 @@ function readUrl() {
   });
   state.venue = lib.byVenue.has(p.get("venue")) ? p.get("venue") : "";
   state.view = ["venues", "skills", "folders"].includes(p.get("view")) ? p.get("view") : "venues";
-  state.sort = SORTS[p.get("sort")] ? p.get("sort") : "best";
+  state.sort = Object.hasOwn(SORTS, p.get("sort") || "") ? p.get("sort") : "best";
   state.starred = p.get("starred") === "1";
   state.skill = p.get("skill") || "";
   state.file = p.get("file") || "";
@@ -53,6 +58,8 @@ function url(extra) {
   return location.pathname + (qs ? "?" + qs : "");
 }
 const skillHref = (skill, file) => url({ skill: keyOf(skill), file: file || "" });
+/* The address without the reader: what the results behind it depend on. */
+const listUrl = () => url({ skill: "", file: "" });
 
 /* ---------- search state ---------- */
 function filters() {
@@ -61,9 +68,23 @@ function filters() {
 }
 function change(patch) {
   Object.assign(state, patch, { limit: PAGE });
-  history.replaceState({ skill: "" }, "", url());
+  history.replaceState({}, "", url());
   renderAll();
 }
+function noFilters() {
+  const patch = { venue: "", starred: false };
+  SET_FACETS.forEach(f => { patch[f] = new Set(); });
+  return patch;
+}
+/* Typing is searched after a short pause; anything that moves on runs it first. */
+let typing = 0;
+function runTyped() {
+  clearTimeout(typing);
+  typing = 0;
+  const q = $("q").value.slice(0, MAX_QUERY_LENGTH);
+  if (q !== state.q) change({ q });
+}
+const flushTyped = () => { if (typing) runTyped(); };
 function toggle(facet, value) {
   const set = new Set(state[facet]);
   if (set.has(value)) set.delete(value); else set.add(value);
@@ -98,12 +119,15 @@ function skillBadges(skill, withVenue) {
   out.push(h("span", { class: "tag" }, skill.words + " words"));
   return h("div", { class: "badges" }, out);
 }
+const SHORT_RANK = { "B (needs review)": "B?", "journal published": "Jnl", Unranked: "Unr." };
 function historyList(venue) {
   if (!venue.core.history) return null;
   return h("ol", { class: "hist", "aria-label": "CORE rank by edition" }, lib.index.editions.map(e => {
     const rank = venue.core.history[e.id];
     return h("li", { class: rank === "A*" ? "s" : rank === "A" ? "a" : null },
-      h("b", {}, rank || "–"), e.year, rank ? null : h("span", { class: "sr" }, " not listed"));
+      SHORT_RANK[rank] ? [h("b", { "aria-hidden": "true", title: rank }, SHORT_RANK[rank]), h("span", { class: "sr" }, rank + " ")]
+        : h("b", {}, rank || "–"),
+      String(e.year), rank ? null : h("span", { class: "sr" }, " not listed"));
   }));
 }
 
@@ -121,15 +145,16 @@ function renderFacets() {
   const opt = (facet, value, label, n, unit) => h("button", {
     type: "button", class: "opt" + (n ? "" : " zero"), "aria-pressed": String(state[facet].has(value)),
     data: { fk: facet + ":" + value }, onclick: () => toggle(facet, value)
-  }, label, h("span", { class: "n" }, String(n)), h("span", { class: "sr" }, " " + unit));
+  }, label, h("span", { class: "n" }, String(n)), h("span", { class: "sr" }, " " + unit + (n === 1 ? "" : "s")));
 
   const core = facetCounts(lib, state.q, f, "core", s => coreFacet(s.venue));
   const ccf = facetCounts(lib, state.q, f, "ccf", s => ccfFacet(s.venue));
   const area = facetCounts(lib, state.q, f, "area", s => s.venue && s.venue.area);
   const stage = facetCounts(lib, state.q, f, "stage", s => s.stage && s.stage.id);
-  const kind = facetCounts(lib, state.q, f, "kind", s => s.venue ? s.venue.kind : "shared");
+  const kind = facetCounts(lib, state.q, f, "kind", kindOf);
   const tag = facetCounts(lib, state.q, f, "tag", s => s.venue && s.venue.tags);
   const phases = Array.from(new Set(lib.stages.map(s => s.phase)));
+  const saved = search(lib, state.q, Object.assign({}, f, { starred: stars })).skills.length;
 
   $("facets").replaceChildren(
     facetBlock("CORE rank", "ICORE 2026. No CORE B venue has a pack yet.",
@@ -138,17 +163,17 @@ function renderFacets() {
       h("div", { class: "chips" }, CCF_FACET.map(v => chip("ccf", v, CCF_LABEL[v], ccf.venues.get(v) || 0)))),
     facetBlock("Paper stage", null, phases.map(phase => [
       h("p", { class: "phase" }, phase),
-      lib.stages.filter(s => s.phase === phase).map(s => opt("stage", s.id, s.label, stage.skills.get(s.id) || 0, "skills"))
+      lib.stages.filter(s => s.phase === phase).map(s => opt("stage", s.id, s.label, stage.skills.get(s.id) || 0, "skill"))
     ])),
-    facetBlock("Field", null, lib.areas.map(a => opt("area", a.id, a.label, area.venues.get(a.id) || 0, "venues"))),
-    facetBlock("More tags", null, Object.entries(lib.index.tags).map(([id, label]) => opt("tag", id, label, tag.venues.get(id) || 0, "venues"))),
+    facetBlock("Field", null, lib.areas.map(a => opt("area", a.id, a.label, area.venues.get(a.id) || 0, "venue"))),
+    facetBlock("More tags", null, Object.entries(lib.index.tags).map(([id, label]) => opt("tag", id, label, tag.venues.get(id) || 0, "venue"))),
     facetBlock("Type", null, Object.entries(KIND_LABEL).map(([id, label]) =>
-      id === "shared" ? opt("kind", id, label, kind.skills.get(id) || 0, "skills")
-        : opt("kind", id, label, kind.venues.get(id) || 0, "venues"))),
+      id === "shared" ? opt("kind", id, label, kind.skills.get(id) || 0, "skill")
+        : opt("kind", id, label, kind.venues.get(id) || 0, "venue"))),
     facetBlock("Saved", "Stars stay in this browser.", h("button", {
       type: "button", class: "opt", "aria-pressed": String(state.starred), data: { fk: "starred" },
       onclick: () => change({ starred: !state.starred })
-    }, "Starred skills", h("span", { class: "n" }, String(stars.size))))
+    }, "Starred skills", h("span", { class: "n" }, String(saved))))
   );
   if (active) {
     const again = $("facets").querySelector('[data-fk="' + CSS.escape(active) + '"]');
@@ -174,10 +199,8 @@ function renderActive() {
   $("active").replaceChildren(...pills);
 }
 function clearAll() {
-  const patch = { q: "", venue: "", starred: false };
-  SET_FACETS.forEach(f => { patch[f] = new Set(); });
   $("q").value = "";
-  change(patch);
+  change(Object.assign(noFilters(), { q: "" }));
   $("results-h").focus({ preventScroll: true });
 }
 
@@ -202,6 +225,7 @@ function renderResults() {
   const heading = plural(groups.length, "venue", "venues") + ", " + plural(skills.length, "skill", "skills");
   $("results-h").textContent = skills.length ? heading : "No matches";
   $("live").textContent = skills.length ? heading : "No matches";
+  renderNote();
 
   const root = $("results");
   if (!skills.length) { root.replaceChildren(emptyState()); return; }
@@ -216,6 +240,29 @@ function renderResults() {
     nodes.push(...extra.slice(0, state.limit).map(s => skillRow(s)));
   }
   root.replaceChildren(...nodes);
+}
+/* What the search did with words it could not use. */
+const quoted = list => list.map(w => "\u201c" + w + "\u201d").join(list.length > 2 ? ", " : " and ");
+function renderNote() {
+  const { ignored, either, skills } = last;
+  const parts = [];
+  if (skills.length && ignored.length) {
+    parts.push("Left out " + quoted(ignored) + ", which matches nothing here. ");
+    const near = suggest(lib, state.q);
+    if (near.length) parts.push(corrections(near));
+  }
+  if (skills.length && either.length) parts.push("No skill covers all of " + quoted(either) + ", so these cover one of them.");
+  $("note").hidden = !parts.length;
+  $("note").replaceChildren(...parts);
+}
+function corrections(near) {
+  return h("span", { class: "chips" }, h("span", {}, "Did you mean"), near.map(s =>
+    h("button", { type: "button", class: "chip", onclick: () => {
+      $("q").value = s.query;
+      change({ q: s.query });
+      $("results-h").focus({ preventScroll: true });
+      $("results-h").scrollIntoView({ block: "start" });
+    } }, s.label)));
 }
 function moreButton(left, unit) {
   return h("div", { class: "more" }, h("button", { type: "button", class: "btn", onclick: () => {
@@ -245,9 +292,9 @@ function venueRow(group) {
           class: "stagelink" + (partial ? (hit.has(s.name) ? " hit" : " miss") : ""), href: skillHref(s), data: { skill: keyOf(s) }
         }, s.stage.label))))),
       h("div", { class: "vtools" },
-        h("button", { type: "button", class: "btn main", onclick: () => openPack(v) }, "Install " + plural(v.skills.length, "skill", "skills")),
+        h("button", { type: "button", class: "btn main", onclick: () => openPack(v, true) }, "Install " + plural(v.skills.length, "skill", "skills")),
         h("a", { class: "btn", href: "venues/" + v.id + "/" }, "Venue page"),
-        v.call ? h("a", { class: "btn", href: v.call, target: "_blank", rel: "noopener noreferrer" }, "Official page") : null)));
+        v.site || v.call ? h("a", { class: "btn", href: v.site || v.call, target: "_blank", rel: "noopener noreferrer" }, "Official page") : null)));
 }
 
 function skillRow(skill) {
@@ -257,12 +304,16 @@ function skillRow(skill) {
   star.addEventListener("click", () => {
     const key = keyOf(skill);
     const on = !stars.has(key);
+    /* Another tab may have saved since: change what is stored, not what was read at load. */
+    stars = readStars();
     if (on) stars.add(key); else stars.delete(key);
     store.set("ac_stars", Array.from(stars));
     star.setAttribute("aria-pressed", String(on));
     star.replaceChildren(icon("star", 15, on));
     toast(on ? "Starred" : "Star removed");
-    renderFacets();
+    if (reader.open) starsMoved = true;
+    else if (state.starred) { renderAll(); $("results-h").focus({ preventScroll: true }); }
+    else renderFacets();
   });
   return h("article", { class: "srow" },
     h("h3", {}, h("a", { href: skillHref(skill), data: { skill: keyOf(skill) } }, skill.name)),
@@ -280,16 +331,30 @@ function skillList(skills) {
 }
 
 function emptyState() {
+  const all = search(lib, state.q, {});
+  const { core, ccf } = all.query;
+  const box = (title, text, ...more) => h("div", { class: "empty" }, h("b", {}, title), h("p", {}, text), more,
+    h("div", { class: "chips" }, h("button", { type: "button", class: "chip", onclick: clearAll }, "Clear all")));
+  if (state.q && all.skills.length) {
+    return box("The filters hide every match", plural(all.skills.length, "skill matches", "skills match") + " this search without them.",
+      h("div", { class: "chips" }, h("button", { type: "button", class: "chip", onclick: () => {
+        change(noFilters());
+        $("results-h").focus({ preventScroll: true });
+      } }, "Keep the search, remove the filters")));
+  }
+  if (state.core.has("B") && state.core.size === 1 || core.has("B") && core.size === 1) {
+    return box("No CORE B venue has a pack yet",
+      "The library covers every ICORE 2026 A* venue and 11 of the A venues. ICORE 2026 lists 249 B venues and none has a pack so far.");
+  }
+  if (core.has("?") || ccf.has("?")) {
+    return box("No pack has that rank", "CORE ranks in this library are A* and A, or no rank. CCF classes are A, B, C, or not listed.");
+  }
+  if (state.q.trim() && !all.query.terms.length && (all.ignored.length || !all.query.read)) {
+    return box("That search could not be read", "The library is in English. Search by conference name or acronym, CORE rank, CCF class, field or paper stage.");
+  }
   const near = state.q ? suggest(lib, state.q) : [];
-  const onlyB = state.core.has("B") && state.core.size === 1 || (parseQuery(state.q).core.has("B") && parseQuery(state.q).core.size === 1);
-  return h("div", { class: "empty" },
-    h("b", {}, onlyB ? "No CORE B venue has a pack yet" : "Nothing matches that"),
-    h("p", {}, onlyB
-      ? "The library covers every ICORE 2026 A* venue and 11 of the A venues. ICORE 2026 lists 249 B venues and none has a pack so far."
-      : "Try a venue name, an acronym or a stage such as rebuttal, or remove a filter."),
-    near.length ? h("div", { class: "chips" }, h("span", {}, "Did you mean"), near.map(v =>
-      h("button", { type: "button", class: "chip", onclick: () => { $("q").value = v.name; change({ q: v.name }); } }, v.name))) : null,
-    h("div", { class: "chips" }, h("button", { type: "button", class: "chip", onclick: clearAll }, "Clear all filters")));
+  return box("Nothing matches that", "Try a venue name, an acronym or a stage such as rebuttal, or remove a filter.",
+    near.length ? corrections(near) : null);
 }
 
 /* ---------- venue table ---------- */
@@ -321,7 +386,9 @@ function folderView(skills) {
     if (s.readme) add(s.path + "/README.md", s);
     if (s.sources) add(s.path + "/references/sources.md", s);
   });
-  if (!filtered) lib.index.files.forEach(path => add(path, null));
+  /* The rest of the repository: everything, or everything in the chosen pack. */
+  const onlyVenue = state.venue && !state.q && !state.starred && SET_FACETS.every(f => !state[f].size);
+  lib.index.files.forEach(path => { if (!filtered || onlyVenue && path.startsWith("packs/" + state.venue + "/")) add(path, null); });
   const count = node => {
     let n = node.files.filter(f => f.name === "SKILL.md").length;
     for (const d of node.dirs.values()) n += count(d);
@@ -335,6 +402,8 @@ function folderView(skills) {
       href: f.leaf ? skillHref(f.leaf, rel === "SKILL.md" ? "" : rel) : url({ skill: f.path, file: "" }),
       data: f.leaf ? { skill: keyOf(f.leaf), file: rel === "SKILL.md" ? "" : rel } : { skill: f.path } }, f.name);
   };
+  /* A short list opens down to the skill folders, so one pack reads at a glance. */
+  const few = count(root) <= 30;
   const dirNode = (name, node, open) => {
     const venue = /^packs\/[^/]+$/.test(node.path) ? lib.byVenue.get(name) : null;
     const n = count(node);
@@ -345,7 +414,7 @@ function folderView(skills) {
     const fill = () => {
       if (filled) return;
       filled = true;
-      Array.from(node.dirs.keys()).sort().forEach(k => box.append(dirNode(k, node.dirs.get(k), false)));
+      Array.from(node.dirs.keys()).sort().forEach(k => box.append(dirNode(k, node.dirs.get(k), few && node.path.split("/").length < 3)));
       node.files.slice().sort((a, b) => (a.name === "SKILL.md" ? -1 : b.name === "SKILL.md" ? 1 : a.name.localeCompare(b.name)))
         .forEach(f => box.append(fileNode(f)));
     };
@@ -354,7 +423,6 @@ function folderView(skills) {
     return box;
   };
   const tree = h("div", { class: "tree" });
-  const few = count(root) <= 30;
   Array.from(root.dirs.keys()).sort().forEach(k => tree.append(dirNode(k, root.dirs.get(k), k === "packs" || few)));
   root.files.forEach(f => tree.append(fileNode(f)));
   return tree;
@@ -362,7 +430,7 @@ function folderView(skills) {
 
 /* ---------- reader ---------- */
 const reader = $("reader");
-let opener = null, ticket = 0, pushed = false;
+let opener = null, ticket = 0, pushed = false, starsMoved = false;
 const cache = new Map();
 async function fetchText(path) {
   if (cache.has(path)) return cache.get(path);
@@ -380,22 +448,28 @@ function showReader() {
   }
 }
 function openSkill(key, file, push) {
+  if (!reader.open) flushTyped();
   const skill = findSkill(key);
+  if (!skill || file === "SKILL.md") file = "";
   const path = skill ? skill.path + "/" + (file || "SKILL.md") : key;
-  const known = skill ? ["", "SKILL.md"].concat(skill.readme ? "README.md" : [], skill.sources ? "references/sources.md" : []).includes(file || "")
+  const known = skill ? ["", skill.readme && "README.md", skill.sources && "references/sources.md"].includes(file || "")
     : lib.index.files.includes(key) && /\.md$/.test(key);
-  if (!known) { toast("That file is not in the library"); closeState(); return; }
+  if (!known) {
+    toast("That file is not in the library");
+    if (!reader.open) closeState();
+    return;
+  }
   state.skill = key; state.file = file || "";
   /* One history entry per reader visit: Back closes it, however many files were read. */
   if (push && !reader.open) { history.pushState({ skill: key }, "", url()); pushed = true; }
-  else if (push) history.replaceState({ skill: key }, "", url());
+  else history.replaceState({ skill: key }, "", url());
   document.title = (skill ? skill.name : path) + " | Academic Skills";
   showReader();
   paintReader(skill, path);
 }
 function closeState() {
   state.skill = ""; state.file = "";
-  history.replaceState({ skill: "" }, "", url());
+  history.replaceState({}, "", url());
 }
 async function paintReader(skill, path) {
   const mine = ++ticket;
@@ -415,7 +489,7 @@ async function paintReader(skill, path) {
       h("button", { type: "button", class: "btn", onclick: () => text && copy(text, "File copied") }, "Copy file"),
       h("a", { class: "btn", href: "library/" + path, target: "_blank", rel: "noopener" }, "Raw")));
   reader.replaceChildren(head, body);
-  reader.appendChild($("toast"));
+  placeToast();
   title.focus({ preventScroll: true });
   try {
     text = await fetchText(path);
@@ -426,9 +500,13 @@ async function paintReader(skill, path) {
     return;
   }
   if (mine !== ticket) return;
-  const { body: md } = splitFrontmatter(text);
   const prose = h("div", { class: "prose" });
-  prose.append(renderMarkdown(parse(md), document, { demote: 1, link: href => linkTarget(path, href), code: codeTarget }));
+  try {
+    if (text.length > PLAIN_OVER) throw new RangeError("shown as plain text");
+    prose.append(renderMarkdown(parse(splitFrontmatter(text).body), document, { demote: 1, link: href => linkTarget(path, href), code: codeTarget }));
+  } catch (e) {
+    prose.replaceChildren(h("div", { class: "cb" }, h("pre", { tabindex: "0" }, h("code", {}, text))));
+  }
   const parts = [];
   if (skill && !state.file) {
     parts.push(installBox([skill], "Install " + skill.name));
@@ -438,7 +516,8 @@ async function paintReader(skill, path) {
       refs.length > 1 ? ". Install them too if you want them at hand." : ". Install it too if you want it at hand."));
   }
   if (/(^|\/)(README|INSTALL)\.md$/.test(path) && /cp -R /.test(text)) parts.push(h("p", { class: "refs" },
-    "The copy commands in this file expect a checkout of the repository. ",
+    /cp -R packs\/\*\//.test(text) ? "The copy commands in this file do not work as written. "
+      : "The copy commands in this file expect a checkout of the repository. ",
     skill ? ["To install from this site, use the box on the ", h("a", { href: skillHref(skill), data: { skill: keyOf(skill) } }, "SKILL.md tab"), "."]
       : "To install from this site, open a skill and use its install box."));
   parts.push(prose);
@@ -470,7 +549,8 @@ function linkTarget(from, href) {
   if (target.external) return { href: target.external, external: true };
   if (target.anchor) return null;
   const path = target.path.replace(/\/$/, "");
-  const inSkill = lib.skills.find(s => path === s.path || path.startsWith(s.path + "/"));
+  /* Folders nest (skills/cv/cvpr and skills/cv/cvpr/poster): the longest path wins. */
+  const inSkill = lib.skills.filter(s => path === s.path || path.startsWith(s.path + "/")).sort((a, b) => b.path.length - a.path.length)[0];
   if (inSkill) {
     const rest = path.slice(inSkill.path.length + 1);
     const file = rest === "SKILL.md" || rest === "" ? "" : rest;
@@ -490,11 +570,13 @@ function nearby(skill) {
   const step = (s, label) => s ? h("a", { class: "btn", href: skillHref(s), data: { skill: keyOf(s) } }, label + ": " + s.stage.label) : null;
   return h("nav", { class: "near", "aria-label": "Related skills" },
     h("div", { class: "vtools" }, step(skill.venue.skills[at - 1], "Previous"), step(skill.venue.skills[at + 1], "Next")),
-    peers.length ? [h("h3", {}, skill.stage.label + " at other " + skill.venue.areaLabel.toLowerCase().replace(/^hci/, "HCI") + " venues"),
+    peers.length ? [h("h3", {}, skill.stage.label + " at other " + skill.venue.areaShort + " venues"),
       h("div", { class: "chips" }, peers.map(s => h("a", { class: "chip", href: skillHref(s), data: { skill: keyOf(s) } }, s.venue.name)))] : null);
 }
-function openPack(venue) {
+function openPack(venue, push) {
+  if (push) flushTyped();
   state.skill = ""; state.file = "";
+  if (push && !reader.open) { history.pushState({ pack: venue.id }, "", url()); pushed = true; }
   showReader();
   ticket++;
   const title = h("h2", { id: "rd-title", tabindex: "-1" }, "Install the " + venue.name + " pack");
@@ -504,21 +586,64 @@ function openPack(venue) {
       h("p", { class: "rdpath" }, "library/packs/" + venue.id + "/"), venueBadges(venue)),
     h("div", { class: "rdbody" }, installBox(venue.skills, plural(venue.skills.length, "skill", "skills")),
       h("div", {}, venue.skills.map(skillRow))));
-  reader.appendChild($("toast"));
+  placeToast();
   title.focus({ preventScroll: true });
 }
 
 /* ---------- events ---------- */
+/* The controls that do not need the library: theme, drawer, folded table. */
+function wireShell() {
+  wireChrome();
+  const rail = $("rail"), mask = $("railmask"), menu = $("menubtn");
+  const behind = [".schema-breadcrumbs", ".scene", "main", "footer"].map(s => document.querySelector(s)).filter(Boolean);
+  const setRail = open => {
+    if (open) {
+      /* The bar starts below the breadcrumb, so the drawer starts where the bar ends. */
+      const top = document.querySelector(".bar").getBoundingClientRect().bottom + "px";
+      rail.style.top = top;
+      mask.style.top = top;
+    }
+    rail.classList.toggle("open", open); mask.classList.toggle("on", open);
+    behind.forEach(node => { node.inert = open; });
+    document.documentElement.style.overflow = open ? "hidden" : "";
+    menu.setAttribute("aria-expanded", String(open));
+    menu.setAttribute("aria-label", open ? "Close filters" : "Open filters");
+  };
+  menu.addEventListener("click", () => {
+    const open = !rail.classList.contains("open");
+    setRail(open);
+    if (open) { const first = rail.querySelector("button"); if (first) first.focus({ preventScroll: true }); }
+  });
+  mask.addEventListener("click", () => { setRail(false); menu.focus(); });
+  matchMedia("(max-width: 1000px)").addEventListener("change", event => {
+    if (event.matches) return;
+    if (rail.classList.contains("open")) setRail(false);
+    rail.style.top = "";
+  });
+  document.addEventListener("keydown", event => {
+    const inField = /^(INPUT|TEXTAREA|SELECT)$/.test(event.target.tagName);
+    if (event.key === "Escape" && rail.classList.contains("open")) { setRail(false); menu.focus(); return; }
+    if (reader.open) return;
+    if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") { event.preventDefault(); $("q").focus(); $("q").select(); return; }
+    if (inField || event.metaKey || event.ctrlKey || event.altKey) return;
+    if (event.key === "/") { event.preventDefault(); $("q").focus(); }
+  });
+  /* Phones start with the table folded, so the results are one screen away.
+     Wider screens have no control to open it, so there it is always open. */
+  const narrow = matchMedia("(max-width: 720px)");
+  const fold = () => { $("ptbox").open = !narrow.matches; };
+  narrow.addEventListener("change", fold);
+  fold();
+}
+
 function wire() {
-  let timer = 0;
   $("q").addEventListener("input", () => {
-    clearTimeout(timer);
-    timer = setTimeout(() => change({ q: $("q").value.slice(0, MAX_QUERY_LENGTH) }), 70);
+    clearTimeout(typing);
+    typing = setTimeout(runTyped, 70);
   });
   $("q").addEventListener("keydown", event => {
     if (event.key === "Enter") {
-      clearTimeout(timer);
-      change({ q: $("q").value.slice(0, MAX_QUERY_LENGTH) });
+      runTyped();
       $("results-h").scrollIntoView({ block: "start" });
     }
   });
@@ -538,8 +663,12 @@ function wire() {
     const el = event.target.closest(".el");
     if (!el || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button) return;
     event.preventDefault();
-    const picking = state.venue !== el.dataset.v;
-    change({ venue: picking ? el.dataset.v : "", view: "venues" });
+    const id = el.dataset.v, picking = state.venue !== id;
+    /* A dimmed tile is outside the current search, so picking it starts over. */
+    if (picking && el.classList.contains("off")) {
+      $("q").value = "";
+      change(Object.assign(noFilters(), { q: "", venue: id, view: "venues" }));
+    } else change({ venue: picking ? id : "", view: "venues" });
     if (picking) { $("results-h").scrollIntoView({ block: "start" }); $("results-h").focus({ preventScroll: true }); }
   });
   /* Skill links anywhere: results, tree, reader, rendered Markdown. */
@@ -552,57 +681,40 @@ function wire() {
   wireCopyButtons(document);
   reader.addEventListener("close", () => {
     document.documentElement.style.overflow = "";
-    document.body.appendChild($("toast"));
+    placeToast();
     ticket++;
-    if (state.skill && pushed) history.back();
-    else if (state.skill) closeState();
-    pushed = false;
     document.title = BASE_TITLE;
-    renderFacets();
-    if (opener && opener.isConnected) opener.focus({ preventScroll: true });
+    if (starsMoved) { starsMoved = false; if (state.starred) renderAll(); else renderFacets(); }
+    const back = opener && opener !== document.body && opener.isConnected ? opener : $("results-h");
     opener = null;
+    back.focus({ preventScroll: true });
+    if (pushed) { pushed = false; history.back(); }
+    else if (state.skill) closeState();
   });
-  reader.addEventListener("click", event => { if (event.target === reader) reader.close(); });
-  window.addEventListener("popstate", () => {
+  /* Close on a press that starts and ends on the backdrop, so that selecting
+     text and letting go outside the reader does not close it. */
+  let down = null;
+  reader.addEventListener("pointerdown", event => { down = event.target; });
+  reader.addEventListener("click", event => { if (event.target === reader && down === reader) reader.close(); });
+  window.addEventListener("popstate", event => {
+    const before = listUrl();
     readUrl();
-    $("q").value = state.q;
-    const wanted = state.skill;
-    pushed = !!wanted;
-    if (!wanted && reader.open) reader.close();
-    renderAll();
-    if (wanted) openSkill(wanted, state.file, false);
-  });
-
-  const rail = $("rail"), mask = $("railmask"), menu = $("menubtn");
-  const setRail = open => {
-    rail.classList.toggle("open", open); mask.classList.toggle("on", open);
-    menu.setAttribute("aria-expanded", String(open));
-    menu.setAttribute("aria-label", open ? "Close filters" : "Open filters");
-  };
-  menu.addEventListener("click", () => {
-    const open = !rail.classList.contains("open");
-    setRail(open);
-    if (open) { const first = rail.querySelector("button"); if (first) first.focus({ preventScroll: true }); }
-  });
-  mask.addEventListener("click", () => setRail(false));
-
-  const chrome = wireChrome(() => reader.querySelectorAll(".install").forEach(box => box.repaint && box.repaint()));
-  document.addEventListener("keydown", event => {
-    const typing = /^(INPUT|TEXTAREA|SELECT)$/.test(event.target.tagName);
-    if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k" && !reader.open) {
-      event.preventDefault(); $("q").focus(); $("q").select(); return;
+    const wanted = state.skill, pack = lib.byVenue.get(event.state && event.state.pack);
+    pushed = !!(wanted || pack);
+    if (!pushed && reader.open) reader.close();
+    /* Going back from the reader leaves the list as it was: focus and open folders stay. */
+    if (listUrl() !== before) {
+      if (!typing) $("q").value = state.q;
+      renderAll();
     }
-    if (event.key === "Escape" && rail.classList.contains("open")) { setRail(false); menu.focus(); return; }
-    if (typing || event.metaKey || event.ctrlKey || event.altKey) return;
-    if (event.key === "/" && !reader.open) { event.preventDefault(); $("q").focus(); }
-    if (event.key.toLowerCase() === "t") chrome.flip();
+    if (wanted) openSkill(wanted, state.file, false);
+    else if (pack) openPack(pack, false);
   });
-  /* Phones start with the table folded, so the results are one screen away.
-     Wider screens have no control to open it, so there it is always open. */
-  const narrow = matchMedia("(max-width: 720px)");
-  const fold = () => { $("ptbox").open = !narrow.matches; };
-  narrow.addEventListener("change", fold);
-  fold();
+  window.addEventListener("storage", event => {
+    if (event.key !== "cce_ac_stars") return;
+    stars = readStars();
+    if (!reader.open) renderAll(); else starsMoved = true;
+  });
   motion();
 }
 
@@ -634,28 +746,46 @@ function motion() {
 /* ---------- start ---------- */
 const BASE_TITLE = document.title;
 async function start() {
+  wireShell();
   try {
     const res = await fetch("data/index.json");
     if (!res.ok) throw new Error("HTTP " + res.status);
     lib = buildLibrary(await res.json());
   } catch (e) {
-    $("results-h").textContent = "The library could not be loaded";
+    const message = "The library could not be loaded";
+    $("results-h").textContent = message;
+    $("live").textContent = message;
+    $("q").value = new URLSearchParams(location.search).get("q") || $("q").value;
+    $("q").disabled = $("menubtn").disabled = true;
+    document.querySelector(".kbdhint").hidden = true;
     $("results").replaceChildren(h("div", { class: "empty" }, h("p", {}, "The skill index did not arrive. The venue table above still links to each venue's page."),
       h("button", { type: "button", class: "btn", onclick: () => location.reload() }, "Reload")));
-    wireChrome();
     return;
   }
+  /* Whatever was typed while the index loaded counts as the search. */
+  const early = $("q").value;
   readUrl();
-  $("q").value = state.q;
+  if (early.trim()) state.q = early.slice(0, MAX_QUERY_LENGTH);
+  if ($("q").value !== state.q) $("q").value = state.q;
   $("views").hidden = false;
-  $("tries").hidden = false;
+  $("tries").classList.add("ready");
   wire();
   renderAll();
-  if (state.skill) {
+  const at = history.state || {};
+  const pack = lib.byVenue.get(at.pack);
+  if (state.skill && at.skill === state.skill) {
+    /* A reload: the closed page is already behind this entry. */
+    pushed = true;
+    openSkill(state.skill, state.file, false);
+  } else if (state.skill) {
     /* Opened from a shared link: put a closed page behind it so Back works. */
     const key = state.skill, file = state.file;
-    history.replaceState({ skill: "" }, "", url({ skill: "", file: "" }));
+    state.skill = state.file = "";
+    history.replaceState({}, "", url());
     openSkill(key, file, true);
-  }
+  } else if (pack) {
+    pushed = true;
+    openPack(pack, false);
+  } else if (early.trim()) history.replaceState({}, "", url());
 }
 start();

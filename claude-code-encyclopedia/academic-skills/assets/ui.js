@@ -48,16 +48,20 @@ export const store = {
   }
 };
 
-export function toast(message) {
-  const node = document.getElementById("toast");
-  if (!node) return;
-  /* A modal dialog makes the rest of the page inert, so show the message inside it. */
+/* Held by reference: replacing a dialog's content must not lose the node. */
+const toastNode = document.getElementById("toast");
+/* A modal dialog makes the rest of the page inert, so the message goes inside it. */
+export function placeToast() {
   const host = document.querySelector("dialog[open]") || document.body;
-  if (node.parentNode !== host) host.appendChild(node);
-  node.textContent = message;
-  node.classList.add("on");
+  if (toastNode && toastNode.parentNode !== host) host.appendChild(toastNode);
+}
+export function toast(message) {
+  if (!toastNode) return;
+  placeToast();
+  toastNode.textContent = message;
+  toastNode.classList.add("on");
   clearTimeout(toast.timer);
-  toast.timer = setTimeout(() => node.classList.remove("on"), 1800);
+  toast.timer = setTimeout(() => toastNode.classList.remove("on"), 1800);
 }
 export async function copy(text, message) {
   try {
@@ -84,14 +88,13 @@ export function wireCopyButtons(root) {
   });
 }
 
-export function getOS() { return store.get("os", "mac") === "win" ? "win" : "mac"; }
-export function wireChrome(onOS) {
-  const paint = () => document.querySelectorAll(".bar .seg button[data-os]").forEach(b =>
-    b.setAttribute("aria-pressed", String(b.dataset.os === getOS())));
-  document.querySelectorAll(".bar .seg button[data-os]").forEach(b => b.addEventListener("click", () => {
-    store.set("os", b.dataset.os); paint(); if (onOS) onOS();
-  }));
-  paint();
+export function getOS() {
+  const saved = store.get("os", null);
+  if (saved === "win" || saved === "mac" || saved === "linux") return saved === "win" ? "win" : "mac";
+  const data = navigator.userAgentData;
+  return /^win/i.test((data && data.platform) || navigator.platform || "") ? "win" : "mac";
+}
+export function wireChrome() {
   const dark = () => {
     const set = document.documentElement.getAttribute("data-theme");
     return set ? set === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
@@ -113,7 +116,8 @@ export function wireChrome(onOS) {
 export function installBox(skills, title, options) {
   const opt = options || {};
   const state = { agent: store.get("ac_agent", "claude"), scope: store.get("ac_scope", "user") };
-  if (!AGENTS[state.agent]) state.agent = "claude";
+  if (!Object.hasOwn(AGENTS, state.agent)) state.agent = "claude";
+  if (state.scope !== "project") state.scope = "user";
   const code = h("code");
   const label = h("span", { class: "lbl" });
   const note = h("p");
@@ -122,9 +126,12 @@ export function installBox(skills, title, options) {
   const scopes = h("div", { class: "seg", role: "group", "aria-label": "Where to install" },
     h("button", { type: "button", data: { scope: "user" } }, "All projects"),
     h("button", { type: "button", data: { scope: "project" } }, "This project"));
+  const systems = h("div", { class: "seg", role: "group", "aria-label": "Operating system" },
+    h("button", { type: "button", data: { os: "mac" } }, "macOS / Linux"),
+    h("button", { type: "button", data: { os: "win" } }, "Windows"));
   const box = h("section", { class: "install", "aria-label": "Install" },
     h(opt.heading || "h3", {}, title),
-    h("div", { class: "row" }, agents, scopes),
+    h("div", { class: "row" }, agents, scopes, systems),
     h("div", { class: "cb" },
       h("div", { class: "cbhead" }, label, h("button", { type: "button", class: "copycode" }, "Copy")),
       h("pre", { tabindex: "0" }, code)),
@@ -134,18 +141,20 @@ export function installBox(skills, title, options) {
     code.textContent = installCommand(skills, { agent: state.agent, scope: state.scope, os });
     label.textContent = os === "win" ? "PowerShell" : "Terminal";
     note.textContent = "Downloads " + (skills.length === 1 ? "this skill" : skills.length + " skills") +
-      " from this site and replaces files with the same name. Start a new session, then check with " + AGENTS[state.agent].check + ".";
+      " from this site and replaces files with the same name. It stops at the first file that does not arrive complete. " +
+      "Start a new session, then check with " + AGENTS[state.agent].check + ".";
+    systems.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.os === os)));
     agents.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.agent === state.agent)));
     scopes.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.scope === state.scope)));
   };
   box.addEventListener("click", event => {
-    const b = event.target.closest("[data-agent],[data-scope]");
+    const b = event.target.closest("[data-agent],[data-scope],[data-os]");
     if (!b) return;
     if (b.dataset.agent) { state.agent = b.dataset.agent; store.set("ac_agent", state.agent); }
+    if (b.dataset.os) store.set("os", b.dataset.os);
     if (b.dataset.scope) { state.scope = b.dataset.scope; store.set("ac_scope", state.scope); }
     paint();
   });
   paint();
-  box.repaint = paint;
   return box;
 }

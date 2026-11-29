@@ -27,13 +27,11 @@ from __future__ import annotations
 import argparse
 import hashlib
 import html
-import io
 import json
 import re
 import shutil
 import subprocess
 import sys
-import tarfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -43,7 +41,10 @@ SITE = "https://www.ayanzadeh.com"
 URL = f"{SITE}/claude-code-encyclopedia/academic-skills/"
 UPSTREAM = "https://github.com/Ayanzadeh93/awesome-academic-skills"
 SKIP_UPSTREAM = (".github/",)
-SAFE_PATH = re.compile(r"^[a-z0-9-]+(?:/[a-z0-9-]+)*$")
+SAFE_ID = re.compile(r"[a-z0-9-]+")
+SAFE_PATH = re.compile(r"[a-z0-9-]+(?:/[a-z0-9-]+)*")
+# Files an operating system leaves behind. Git ignores them, so the mirror does too.
+JUNK = re.compile(r"(?:\.DS_Store|Thumbs\.db|\._.*)")
 
 TAGS = {
     "new-a-star": "New A* in 2026",
@@ -76,7 +77,7 @@ def read_json(name: str):
 # ── Library ────────────────────────────────────────────────────────────────
 
 def library_files() -> list[str]:
-    return sorted(p.relative_to(LIB).as_posix() for p in LIB.rglob("*") if p.is_file())
+    return sorted(p.relative_to(LIB).as_posix() for p in LIB.rglob("*") if p.is_file() and not JUNK.fullmatch(p.name))
 
 
 def checksum(files: list[str]) -> str:
@@ -88,27 +89,48 @@ def checksum(files: list[str]) -> str:
 
 
 def import_library(checkout: Path, ref: str) -> None:
-    """Replace library/ with the committed tree of a skills-repository checkout."""
-    def git(*args: str) -> bytes:
-        return subprocess.run(["git", "-C", str(checkout), *args], check=True, capture_output=True).stdout
+    """Replace library/ with the committed tree of a skills-repository checkout.
 
-    if not (checkout / "packs").is_dir():
-        sys.exit(f"{checkout} does not look like the skills repository (no packs/)")
-    commit = git("rev-parse", ref).decode().strip()
+    Files are read as stored blobs, so no .gitattributes rule can change them. The
+    new tree is written beside the old one and swapped in only when it is complete.
+    """
+    def git(*args: str, data: bytes | None = None) -> bytes:
+        run = subprocess.run(["git", "-C", str(checkout), *args], input=data, capture_output=True)
+        if run.returncode:
+            sys.exit(f"git {args[0]}: {run.stderr.decode(errors='replace').strip()}")
+        return run.stdout
+
+    commit = git("rev-parse", "--verify", "--quiet", "--end-of-options", f"{ref}^{{commit}}").decode().strip()
     date = git("show", "-s", "--format=%cs", commit).decode().strip()
-    archive = git("archive", "--format=tar", commit)
+    if not re.fullmatch(r"[0-9a-f]{40,64}", commit) or not re.fullmatch(r"\d{4}-\d\d-\d\d", date):
+        sys.exit(f"{ref}: could not read the commit")
+    wanted = []
+    for record in filter(None, git("ls-tree", "-r", "-z", "--full-tree", commit).split(b"\0")):
+        meta, raw = record.split(b"\t", 1)
+        mode, kind, sha = meta.decode().split()
+        name = raw.decode("utf-8")
+        if name.startswith(SKIP_UPSTREAM):
+            continue
+        if kind != "blob" or mode == "120000" or ".." in name.split("/") or not name.isprintable():
+            sys.exit(f"refusing to mirror {name!r} ({kind}, mode {mode})")
+        wanted.append((name, sha))
+    if not any(name.startswith("packs/") for name, _ in wanted):
+        sys.exit(f"{checkout} at {ref} does not look like the skills repository (no packs/)")
+    blobs, at = git("cat-file", "--batch", data="".join(f"{sha}\n" for _, sha in wanted).encode()), 0
+    fresh = LIB.with_name("library.new")
+    shutil.rmtree(fresh, ignore_errors=True)
+    for name, sha in wanted:
+        end = blobs.index(b"\n", at)
+        found, kind, size = blobs[at:end].decode().split()
+        if found != sha or kind != "blob":
+            sys.exit(f"{name}: git returned {found} instead of {sha}")
+        target = fresh / name
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_bytes(blobs[end + 1:end + 1 + int(size)])
+        at = end + 2 + int(size)
     if LIB.exists():
         shutil.rmtree(LIB)
-    LIB.mkdir(parents=True)
-    with tarfile.open(fileobj=io.BytesIO(archive)) as tar:
-        for member in tar.getmembers():
-            if member.name.startswith(SKIP_UPSTREAM) or not member.isfile():
-                continue
-            target = (LIB / member.name).resolve()
-            if LIB.resolve() not in target.parents:
-                sys.exit(f"refusing to write outside the library: {member.name}")
-            target.parent.mkdir(parents=True, exist_ok=True)
-            target.write_bytes(tar.extractfile(member).read())
+    fresh.rename(LIB)
     files = library_files()
     source = {"repository": UPSTREAM, "commit": commit, "committed": date,
               "files": len(files), "sha256": checksum(files)}
@@ -168,6 +190,9 @@ def load() -> dict:
     editions, stages = data["systems"]["core"]["editions"], stage_data["stages"]
     stage_at = {s["id"]: i for i, s in enumerate(stages)}
     venue_at = {v["id"]: i for i, v in enumerate(data["venues"])}
+    for item in [*data["areas"], *data["venues"], *stages]:
+        if not SAFE_ID.fullmatch(item["id"]):
+            sys.exit(f"{item['id']!r}: an id may hold lower-case letters, digits and hyphens only")
     files = library_files()
     present = set(files)
     skills, used = [], set()
@@ -221,15 +246,13 @@ def load() -> dict:
 
     for row in skills:
         path = row[5] if len(row) > 5 and row[5] else f"packs/{data['venues'][row[1]]['id']}/skills/{row[0]}"
-        if not SAFE_PATH.match(path) or not re.fullmatch(r"[a-z0-9-]+", row[0]):
+        if not SAFE_PATH.fullmatch(path) or not SAFE_ID.fullmatch(row[0]):
             sys.exit(f"{path}: only lower-case letters, digits and hyphens may appear in an install command")
     pack_names = [r[0] for r in skills if len(r) < 7 or not r[6]]
     if len(pack_names) != len(set(pack_names)):
         sys.exit("two packs use the same skill name")
 
     source = read_json("SOURCE.json")
-    order = [v["id"] for v in data["venues"]]
-    assert order == sorted(order, key=order.index)
     return {
         "version": 1, "asOf": data["asOf"], "source": source, "systems": data["systems"], "editions": editions,
         "areas": data["areas"], "tags": TAGS, "stages": stages, "venues": data["venues"], "skills": skills,
@@ -248,11 +271,19 @@ def core_label(venue: dict) -> str:
     return f"CORE {rank}" if rank in ("A*", "A", "B", "C") else venue["core"]["short"]
 
 
+def pack_skills(index: dict) -> int:
+    return sum(v["count"] for v in index["venues"])
+
+
+def in_collection(index: dict, name: str) -> int:
+    return sum(1 for r in index["skills"] if len(r) > 6 and r[6] == name)
+
+
 def render_jsonld(index: dict) -> str:
-    n = len(index["skills"])
+    n = pack_skills(index)
     graph = [
         {"@context": "https://schema.org", "@type": "CollectionPage", "name": "Academic skills by venue and rank",
-         "url": URL, "description": f"{n:,} agent skills for {len(index['venues'])} computer science venue packs, "
+         "url": URL, "description": f"{n:,} agent skills in {len(index['venues'])} computer science venue packs, "
          "searchable by conference name, CORE rank, CCF class, field and paper stage.",
          "isPartOf": {"@type": "WebApplication", "name": "Claude Code Encyclopedia", "url": f"{SITE}/claude-code-encyclopedia/"},
          "author": {"@id": f"{SITE}/#person"}, "isAccessibleForFree": True, "license": "https://opensource.org/license/mit"},
@@ -278,9 +309,9 @@ def render_hero(index: dict) -> str:
     return (
         f'    <p class="eyebrow">Academic skills, ranks checked {esc(index["asOf"])}</p>\n'
         f'    <h1 id="hero-h">{spans}</h1>\n'
-        f'    <p class="lead"><b>{len(index["skills"]):,}</b> agent skills, from choosing the venue to standing at the poster, '
-        f'in <b>{len(index["venues"])}</b> packs. Every CORE A* conference has one (<b>{len(ranked)}</b>), with <b>{len(ranked_a)}</b> '
-        "more ranked A. Search by name, rank, field or paper stage, or pick a tile.</p>"
+        f'    <p class="lead"><b>{pack_skills(index):,}</b> agent skills in <b>{len(index["venues"])}</b> venue packs, from choosing the venue to '
+        f'standing at the poster, plus <b>{in_collection(index, "shared")}</b> for any venue. Every CORE A* conference has a pack '
+        f'(<b>{len(ranked)}</b>), with <b>{len(ranked_a)}</b> more ranked A. Search by name, rank, field or paper stage, or pick a tile.</p>'
     )
 
 
@@ -290,17 +321,17 @@ def render_table(index: dict) -> str:
         members = [v for v in index["venues"] if v["area"] == area["id"]]
         wide = " wide" if len(members) > 8 else ""
         out.append(f'        <section class="ptcol{wide}" style="--n:{n}" aria-labelledby="col-{area["id"]}">')
-        out.append(f'          <h3 id="col-{area["id"]}">{esc(area["short"])}</h3>')
+        out.append(f'          <h2 id="col-{area["id"]}">{esc(area["short"])}</h2>')
         rank = {"A*": 0, "A": 1, "B": 2, "other": 3}
         for v in sorted(members, key=lambda v: (rank[facet(v)], v["ccf"].get("rank") or "Z", v["name"].lower())):
             mark = v["core"]["rank"] if facet(v) != "other" else "–"
             ccf = v["ccf"].get("rank") or "–"
             label = f'{v["name"]}, {core_label(v)}, ' + (f'CCF {v["ccf"]["rank"]}' if v["ccf"].get("rank") else "not in CCF")
-            cls = "el long" if max(len(w) for w in v["name"].split()) > 8 else "el"
+            tile = v.get("tile", v["name"])
             out.append(
-                f'          <a class="{cls}" data-v="{v["id"]}" data-core="{facet(v)}" href="venues/{v["id"]}/" '
+                f'          <a class="el" style="--c:{max(len(w) for w in tile.split())}" data-v="{v["id"]}" data-core="{facet(v)}" href="venues/{v["id"]}/" '
                 f'aria-label="{esc(label)}"><span class="el-top" aria-hidden="true"><i>{mark}</i><i>{ccf}</i></span>'
-                f'<b aria-hidden="true">{esc(v["name"])}</b></a>')
+                f'<b aria-hidden="true">{esc(tile)}</b></a>')
         out.append("        </section>")
     out.append("      </div>")
     return "\n".join(out)
@@ -309,8 +340,8 @@ def render_table(index: dict) -> str:
 def render_about(index: dict) -> str:
     core, ccf, src = index["systems"]["core"], index["systems"]["ccf"], index["source"]
     unranked = [v for v in index["venues"] if not v["core"].get("rank")]
-    drafts = sum(1 for r in index["skills"] if len(r) > 6 and r[6] == "draft")
-    shared = sum(1 for r in index["skills"] if len(r) > 6 and r[6] == "shared")
+    drafts, shared = in_collection(index, "draft"), in_collection(index, "shared")
+    commit, day = esc(src["commit"]), esc(src["committed"])
     return f'''    <section class="about" aria-label="About these skills and ranks">
       <div>
         <h2>CORE ranks</h2>
@@ -323,10 +354,13 @@ def render_about(index: dict) -> str:
       </div>
       <div>
         <h2>The library</h2>
-        <p>The folders are the same as in the <a href="{UPSTREAM}">skills repository</a>, mirrored from commit <a href="{UPSTREAM}/commit/{src["commit"]}">{src["commit"][:7]}</a> of {src["committed"]}. Besides the packs there are {shared} skills for any venue and {drafts} earlier one-page drafts. The packs are the current versions.</p>
+        <p>The folders are the same as in the <a href="{UPSTREAM}">skills repository</a>, mirrored from commit <a href="{UPSTREAM}/commit/{commit}">{commit[:7]}</a> of {day}. Besides the packs there are {shared} skills for any venue and {drafts} earlier one-page drafts. The packs are the current versions.</p>
         <p>A rank is a label, and the numbers inside a skill are snapshots. Read the venue's live call before you submit.</p>
       </div>
     </section>'''
+
+
+SHORT_RANK = {"B (needs review)": "B?", "journal published": "Jnl", "Unranked": "Unr."}
 
 
 def history_html(venue: dict, editions: list[dict]) -> str:
@@ -337,13 +371,19 @@ def history_html(venue: dict, editions: list[dict]) -> str:
     for e in editions:
         rank = history.get(e["id"])
         cls = {"A*": ' class="s"', "A": ' class="a"'}.get(rank, "")
-        shown = esc(rank) if rank else '–'
-        cells.append(f'<li{cls}><b>{shown}</b>{e["year"]}' + ("" if rank else '<span class="sr"> not listed</span>') + "</li>")
+        if rank in SHORT_RANK:
+            shown = f'<b aria-hidden="true" title="{esc(rank)}">{SHORT_RANK[rank]}</b><span class="sr">{esc(rank)} </span>'
+        else:
+            shown = f"<b>{esc(rank) if rank else '–'}</b>"
+        cells.append(f'<li{cls}>{shown}{e["year"]}' + ("" if rank else '<span class="sr"> not listed</span>') + "</li>")
     return f'<ol class="hist" aria-label="CORE rank by edition">{"".join(cells)}</ol>'
 
 
 def pack_lead(venue: dict) -> str:
-    """The pack README's own sentence on what makes the venue different."""
+    """The pack README's own sentence on what makes the venue different, unless
+    venues.json words it for this page."""
+    if venue.get("lead"):
+        return venue["lead"]
     text = (LIB / "packs" / venue["id"] / "README.md").read_text(encoding="utf-8")
     match = re.search(r"^## What is different about .*?\n+(.+?)(?:\n\n|\n#)", text, re.S | re.M)
     if match:
@@ -366,7 +406,8 @@ def rank_sentence(venue: dict, index: dict) -> str:
     if core.get("rank"):
         first = f'Ranked {core["rank"]} in ICORE 2026'
         if core.get("title"):
-            first += f' (listed as “{core["title"]}”)'
+            # CORE keeps notes to itself in brackets after some titles.
+            first += f' (listed as “{core["title"].split(" (")[0]}”)'
         first += "."
     else:
         first = core["why"]
@@ -397,7 +438,7 @@ def render_venue(venue: dict, index: dict, position: int) -> str:
         if not items:
             continue
         groups.append(f"    <h3>{esc(phase)}</h3>\n    <ul class=\"slist\">\n" + "\n".join(
-            f'      <li><a href="../../?skill={r[0]}">{r[0]}</a><p>{esc(r[4])}</p></li>' for r in items) + "\n    </ul>")
+            f'      <li><a href="../../library/packs/{venue["id"]}/skills/{r[0]}/SKILL.md" data-skill="{r[0]}">{r[0]}</a><p>{esc(r[4])}</p></li>' for r in items) + "\n    </ul>")
     badges = [f'<span class="tag{" core-s" if venue["core"].get("rank") == "A*" else " core-a" if venue["core"].get("rank") == "A" else ""}">{esc(core_label(venue))}</span>',
               f'<span class="tag ccf">CCF {venue["ccf"]["rank"]}</span>' if venue["ccf"].get("rank") else '<span class="tag">Not in CCF</span>']
     if "new-a-star" in venue["tags"]:
@@ -412,8 +453,9 @@ def render_venue(venue: dict, index: dict, position: int) -> str:
                     ("Academic skills", URL), (venue["name"], url)]),
     ]
     jsonld = "\n".join(f'<script type="application/ld+json">{script_json(g)}</script>' for g in graph)
-    aliases = f'\n    <p class="lead">Also known as {esc(", ".join(venue["aliases"]))}.</p>' if venue["aliases"] else ""
-    call = f'<a class="btn" href="{esc(venue["call"])}" rel="noopener noreferrer">Official page</a>' if venue.get("call") else ""
+    aliases = f'\n  <p class="lead">Search also finds it as {esc(", ".join(venue["aliases"]))}.</p>' if venue["aliases"] else ""
+    site = venue.get("site") or venue["call"]
+    call = f'<a class="btn" href="{esc(site)}" rel="noopener noreferrer">Official page</a>'
     return f'''<!doctype html>
 <html lang="en">
 <head>
@@ -450,13 +492,9 @@ def render_venue(venue: dict, index: dict, position: int) -> str:
   </ol>
 </nav>
 <header class="bar">
-  <a class="brand" href="../../"><span class="glyph" aria-hidden="true">&gt;_</span><b>Academic skills</b></a>
+  <a class="brand" href="../../" aria-label="Academic skills, all venues"><span class="glyph" aria-hidden="true">&gt;_</span><b>Academic skills</b></a>
   <div class="barctl">
     <a class="btn" href="../../">Search all venues</a>
-    <div class="seg" role="group" aria-label="Install commands for">
-      <button type="button" data-os="mac" aria-pressed="true">macOS / Linux</button>
-      <button type="button" data-os="win" aria-pressed="false">Windows</button>
-    </div>
     <button type="button" id="themebtn" class="iconbtn" aria-label="Switch colour theme"></button>
   </div>
 </header>
@@ -467,7 +505,7 @@ def render_venue(venue: dict, index: dict, position: int) -> str:
   {history_html(venue, editions)}
   <p class="lead">{esc(rank_sentence(venue, index))}</p>
   <p class="lead">{esc(lead)}</p>{aliases}
-  <div class="vtools">{call}<a class="btn" href="../../?view=folders&amp;venue={venue["id"]}">Folder</a><a class="btn" href="../../?skill=packs/{venue["id"]}/README.md">Pack README</a></div>
+  <div class="vtools">{call}<a class="btn" href="../../?view=folders&amp;venue={venue["id"]}">Folder</a><a class="btn" href="../../library/packs/{venue["id"]}/README.md" data-skill="packs/{venue["id"]}/README.md">Pack README</a></div>
   <div id="install" data-title="Install all {len(rows)}"></div>
   <h2>{len(rows)} skills</h2>
 {chr(10).join(groups)}
@@ -488,16 +526,15 @@ def render_venue(venue: dict, index: dict, position: int) -> str:
 
 def render_encyclopedia(index: dict) -> dict:
     """The short list the main encyclopedia page searches."""
-    areas = {a["id"]: a for a in index["areas"]}
+    stage_words = {w for s in index["stages"] for text in [s["label"], *s["words"]] for w in re.findall(r"[a-z0-9]+", text.lower())}
     return {
-        "counts": {"skills": len(index["skills"]), "venues": len(index["venues"])},
+        "counts": {"skills": pack_skills(index), "venues": len(index["venues"]), "shared": in_collection(index, "shared")},
         "areas": [{"id": a["id"], "label": a["label"]} for a in index["areas"]],
-        "stageWords": " ".join(sorted({w for s in index["stages"] for w in [s["label"].lower(), *s["words"]]})),
+        "stageWords": sorted(stage_words),
         "venues": [{
             "id": v["id"], "name": v["name"], "fullName": v["fullName"], "aliases": v["aliases"], "area": v["area"],
             "field": v["field"], "kind": v["kind"], "core": core_label(v), "rank": facet(v),
             "ccf": v["ccf"].get("rank") or "", "count": v["count"], "isNew": "new-a-star" in v["tags"],
-            "words": " ".join(areas[v["area"]]["words"]),
         } for v in index["venues"]],
         "shared": [{"name": r[0], "path": r[5], "description": r[4]} for r in index["skills"] if len(r) > 6 and r[6] == "shared"],
     }
@@ -566,12 +603,11 @@ def main() -> int:
             print(f"STALE {path.relative_to(ROOT)}")
         print(f"academic skills: {'FAIL, run scripts/build_academic_skills.py' if stale or extra else 'up to date'}")
         return 1 if stale or extra else 0
-    for path in extra:
-        path.unlink()
-        path.parent.rmdir()
     for path in stale:
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(wanted[path], encoding="utf-8", newline="\n")
+    for path in extra:
+        shutil.rmtree(path.parent)
     print(f"academic skills: {len(stale)} written, {len(extra)} removed, {len(wanted)} total")
     return 0
 

@@ -6,7 +6,7 @@
       "label": "CORE",
       "edition": "ICORE 2026",
       "url": "https://portal.core.edu.au/conf-ranks/?search=&by=all&source=ICORE2026&sort=atitle&page=1",
-      "note": "Ranks come from the ICORE 2026 export of the CORE portal, matched on the portal's row id. The history strip reads the 2018, 2020, 2021 and 2023 editions the same way. A dash means the edition does not list the venue, and TBR means to be reviewed.",
+      "note": "Ranks come from the ICORE 2026 export of the CORE portal, matched on the portal's row id. The history strip reads the 2018, 2020, 2021 and 2023 editions the same way. A dash means the edition does not list the venue, TBR means to be reviewed, B? is B with a review pending, and Jnl means the venue was published as a journal.",
       "editions": [
         {
           "id": "CORE2018",
@@ -215,6 +215,7 @@
       "field": "Computer vision",
       "kind": "conference",
       "call": "https://3dv.org/",
+      "site": "https://3dvconf.github.io/2026/",
       "core": {
         "status": "not-listed",
         "why": "Not in the ICORE 2026 list."
@@ -314,7 +315,6 @@
       "name": "ARR",
       "fullName": "ACL Rolling Review",
       "aliases": [
-        "ACL Rolling Review",
         "Rolling Review"
       ],
       "area": "nlp",
@@ -394,8 +394,14 @@
       ],
       "area": "hci",
       "field": "Accessibility",
+      "words": [
+        "a11y",
+        "accessibility",
+        "accessible"
+      ],
       "kind": "conference",
       "call": "https://www.sigaccess.org/",
+      "site": "https://assets27.sigaccess.org/",
       "core": {
         "status": "ranked",
         "rank": "A",
@@ -421,6 +427,7 @@
       "field": "Computer vision",
       "kind": "conference",
       "call": "https://bmva.org/",
+      "site": "https://bmvc2026.bmva.org/",
       "core": {
         "status": "ranked",
         "rank": "A",
@@ -474,6 +481,7 @@
       "field": "Security",
       "kind": "conference",
       "call": "https://www.sigsac.org/",
+      "site": "https://www.sigsac.org/ccs/CCS2026/",
       "core": {
         "status": "ranked",
         "rank": "A*",
@@ -525,12 +533,18 @@
     {
       "id": "chi-access",
       "name": "CHI accessibility",
+      "tile": "CHI access",
       "fullName": "CHI accessibility subcommittee",
       "aliases": [
         "CHI access"
       ],
       "area": "hci",
       "field": "Accessibility at CHI",
+      "words": [
+        "a11y",
+        "accessibility",
+        "accessible"
+      ],
       "kind": "subset",
       "call": "https://chi.acm.org/",
       "core": {
@@ -622,7 +636,10 @@
       "id": "cscw",
       "name": "CSCW",
       "fullName": "ACM SIGCHI Conference on Computer-Supported Cooperative Work & Social Computing",
-      "aliases": [],
+      "aliases": [
+        "PACM HCI",
+        "PACMHCI"
+      ],
       "area": "hci",
       "field": "Human-computer interaction",
       "kind": "conference",
@@ -733,6 +750,7 @@
       "field": "Natural language processing",
       "kind": "conference",
       "call": "https://aclrollingreview.org/cfp",
+      "lead": "EACL is a commitment target: a paper is reviewed through ACL Rolling Review and then committed to EACL. The upload checks for the review itself are in the ARR pack.",
       "core": {
         "status": "ranked",
         "rank": "A",
@@ -1076,6 +1094,7 @@
       "field": "Data engineering",
       "kind": "conference",
       "call": "https://www.computer.org/",
+      "site": "https://icde2026.github.io/",
       "core": {
         "status": "ranked",
         "rank": "A*",
@@ -1103,6 +1122,7 @@
       "field": "Data mining",
       "kind": "conference",
       "call": "https://www.ieee.org/",
+      "site": "https://icdm2026.neu.edu.cn/",
       "core": {
         "status": "ranked",
         "rank": "A*",
@@ -1241,6 +1261,7 @@
       "field": "Security",
       "kind": "conference",
       "call": "https://www.ieee-security.org/",
+      "lead": "Write the contribution as a security or privacy result. A cryptographic proof with no system belongs at CRYPTO or Eurocrypt. Do not reuse a USENIX Security page cap.",
       "core": {
         "status": "ranked",
         "rank": "A*",
@@ -1336,6 +1357,8 @@
       "field": "Artificial intelligence",
       "kind": "conference",
       "call": "https://proceedings.ijcai.org/info",
+      "lead": "Write the contribution as an AI result for the main track. The camera-ready table on proceedings.ijcai.org allows 7 content pages plus 2 pages for acknowledgements, ethics, contributions or references only. That is not the submission cap, which this pack does not store.",
+      "site": "https://www.ijcai.org/",
       "core": {
         "status": "ranked",
         "rank": "A*",
@@ -1936,6 +1959,7 @@
       "field": "Robotics",
       "kind": "conference",
       "call": "https://roboticsconference.org/information/authorinfo",
+      "site": "https://roboticsconference.org/information/cfp/",
       "core": {
         "status": "not-listed",
         "why": "Not in the ICORE 2026 list. CORE 2018 ranked it A*, and CORE 2023 listed it as “TBR” (to be reviewed).",
@@ -2006,7 +2030,8 @@
       "name": "SIGGRAPH Asia",
       "fullName": "ACM SIGGRAPH Conference and Exhibition on Computer Graphics and Interactive Techniques in Asia",
       "aliases": [
-        "SIGGRAPHA"
+        "SIGGRAPHA",
+        "SIGA"
       ],
       "area": "graphics",
       "field": "Computer graphics",
@@ -2230,6 +2255,11 @@
       "aliases": [],
       "area": "hci",
       "field": "Accessible computing",
+      "words": [
+        "a11y",
+        "accessibility",
+        "accessible"
+      ],
       "kind": "journal",
       "call": "https://dl.acm.org/journal/taccess",
       "core": {
@@ -2307,6 +2337,7 @@
       "field": "Security",
       "kind": "conference",
       "call": "https://www.usenix.org/",
+      "site": "https://www.usenix.org/conference/usenixsecurity27",
       "core": {
         "status": "ranked",
         "rank": "A*",
@@ -2364,6 +2395,11 @@
       ],
       "area": "hci",
       "field": "Web accessibility",
+      "words": [
+        "a11y",
+        "accessibility",
+        "accessible"
+      ],
       "kind": "conference",
       "call": "https://www.w4a.info/",
       "core": {

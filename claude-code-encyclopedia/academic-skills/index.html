@@ -24,7 +24,7 @@
 <link rel="stylesheet" href="assets/finder.css">
 <link rel="modulepreload" href="assets/core.js">
 <!-- build:jsonld -->
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"Academic skills by venue and rank","url":"https://www.ayanzadeh.com/claude-code-encyclopedia/academic-skills/","description":"1,167 agent skills for 82 computer science venue packs, searchable by conference name, CORE rank, CCF class, field and paper stage.","isPartOf":{"@type":"WebApplication","name":"Claude Code Encyclopedia","url":"https://www.ayanzadeh.com/claude-code-encyclopedia/"},"author":{"@id":"https://www.ayanzadeh.com/#person"},"isAccessibleForFree":true,"license":"https://opensource.org/license/mit"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"Academic skills by venue and rank","url":"https://www.ayanzadeh.com/claude-code-encyclopedia/academic-skills/","description":"1,140 agent skills in 82 computer science venue packs, searchable by conference name, CORE rank, CCF class, field and paper stage.","isPartOf":{"@type":"WebApplication","name":"Claude Code Encyclopedia","url":"https://www.ayanzadeh.com/claude-code-encyclopedia/"},"author":{"@id":"https://www.ayanzadeh.com/#person"},"isAccessibleForFree":true,"license":"https://opensource.org/license/mit"}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.ayanzadeh.com/"},{"@type":"ListItem","position":2,"name":"Claude Code Encyclopedia","item":"https://www.ayanzadeh.com/claude-code-encyclopedia/"},{"@type":"ListItem","position":3,"name":"Academic skills","item":"https://www.ayanzadeh.com/claude-code-encyclopedia/academic-skills/"}]}</script>
 <!-- /build:jsonld -->
 </head>
@@ -42,7 +42,7 @@
   <button type="button" id="menubtn" class="iconbtn" aria-label="Open filters" aria-expanded="false" aria-controls="rail">
     <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M7 12h10M10.5 18h3"/></svg>
   </button>
-  <a class="brand" href="../" aria-label="Claude Code Encyclopedia">
+  <a class="brand" href="../" aria-label="Academic skills, back to the Claude Code Encyclopedia">
     <span class="glyph" aria-hidden="true">&gt;_</span><b>Academic skills</b>
   </a>
   <div class="searchwrap" role="search">
@@ -51,11 +51,7 @@
     <span class="kbdhint" aria-hidden="true"><kbd>/</kbd><kbd>&#8984;K</kbd></span>
   </div>
   <div class="barctl">
-    <div class="seg" role="group" aria-label="Install commands for">
-      <button type="button" data-os="mac" aria-pressed="true">macOS / Linux</button>
-      <button type="button" data-os="win" aria-pressed="false">Windows</button>
-    </div>
-    <button type="button" id="themebtn" class="iconbtn" aria-label="Switch colour theme" title="Switch colour theme (T)">
+    <button type="button" id="themebtn" class="iconbtn" aria-label="Switch colour theme">
       <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
     </button>
   </div>
@@ -69,9 +65,9 @@
 <!-- build:hero -->
     <p class="eyebrow">Academic skills, ranks checked 2026-11-28</p>
     <h1 id="hero-h"><span style="--w:0">Find</span> <span style="--w:1">the</span> <span style="--w:2">skill</span> <span style="--w:3">for</span> <span style="--w:4">your</span> <span style="--w:5">venue</span></h1>
-    <p class="lead"><b>1,167</b> agent skills, from choosing the venue to standing at the poster, in <b>82</b> packs. Every CORE A* conference has one (<b>62</b>), with <b>11</b> more ranked A. Search by name, rank, field or paper stage, or pick a tile.</p>
+    <p class="lead"><b>1,140</b> agent skills in <b>82</b> venue packs, from choosing the venue to standing at the poster, plus <b>9</b> for any venue. Every CORE A* conference has a pack (<b>62</b>), with <b>11</b> more ranked A. Search by name, rank, field or paper stage, or pick a tile.</p>
 <!-- /build:hero -->
-    <div class="tries" id="tries" hidden>
+    <div class="tries" id="tries">
       <span>Try</span>
       <button type="button" class="try" data-q="cvpr rebuttal">cvpr rebuttal</button>
       <button type="button" class="try" data-q="A* security">A* security</button>
@@ -85,125 +81,125 @@
 <!-- build:table -->
       <div class="ptable">
         <section class="ptcol" style="--n:0" aria-labelledby="col-vision">
-          <h3 id="col-vision">Vision</h3>
-          <a class="el long" data-v="acmmm" data-core="A*" href="venues/acmmm/" aria-label="ACM Multimedia, CORE A*, CCF A"><span class="el-top" aria-hidden="true"><i>A*</i><i>A</i></span><b aria-hidden="true">ACM Multimedia</b></a>
-          <a class="el" data-v="cvpr" data-core="A*" href="venues/cvpr/" aria-label="CVPR, CORE A*, CCF A"><span class="el-top" aria-hidden="true"><i>A*</i><i>A</i></span><b aria-hidden="true">CVPR</b></a>
-          <a class="el" data-v="iccv" data-core="A*" href="venues/iccv/" aria-label="ICCV, CORE A*, CCF A"><span class="el-top" aria-hidden="true"><i>A*</i><i>A</i></span><b aria-hidden="true">ICCV</b></a>
-          <a class="el" data-v="eccv" data-core="A*" href="venues/eccv/" aria-label="ECCV, CORE A*, CCF B"><span class="el-top" aria-hidden="true"><i>A*</i><i>B</i></span><b aria-hidden="true">ECCV</b></a>
-          <a class="el" data-v="miccai" data-core="A" href="venues/miccai/" aria-label="MICCAI, CORE A, CCF B"><span class="el-top" aria-hidden="true"><i>A</i><i>B</i></span><b aria-hidden="true">MICCAI</b></a>
-          <a class="el" data-v="bmvc" data-core="A" href="venues/bmvc/" aria-label="BMVC, CORE A, CCF C"><span class="el-top" aria-hidden="true"><i>A</i><i>C</i></span><b aria-hidden="true">BMVC</b></a>
-          <a class="el" data-v="wacv" data-core="A" href="venues/wacv/" aria-label="WACV, CORE A, not in CCF"><span class="el-top" aria-hidden="true"><i>A</i><i>–</i></span><b aria-hidden="true">WACV</b></a>
-          <a class="el" data-v="3dv" data-core="other" href="venues/3dv/" aria-label="3DV, Not in ICORE 2026, CCF C"><span class="el-top" aria-hidden="true"><i>–</i><i>C</i></span><b aria-hidden="true">3DV</b></a>
+          <h2 id="col-vision">Vision</h2>
+          <a class="el" style="--c:10" data-v="acmmm" data-core="A*" href="venues/acmmm/" aria-label="ACM Multimedia, CORE A*, CCF A"><span class="el-top" aria-hidden="true"><i>A*</i><i>A</i></span><b aria-hidden="true">ACM Multimedia</b></a>
+          <a class="el" style="--c:4" data-v="cvpr" data-core="A*" href="venues/cvpr/" aria-label="CVPR, CORE A*, CCF A"><span class="el-top" aria-hidden="true"><i>A*</i><i>A</i></span><b aria-hidden="true">CVPR</b></a>
+          <a class="el" style="--c:4" data-v="iccv" data-core="A*" href="venues/iccv/" aria-label="ICCV, CORE A*, CCF A"><span class="el-top" aria-hidden="true"><i>A*</i><i>A</i></span><b aria-hidden="true">ICCV</b></a>
+          <a class="el" style="--c:4" data-v="eccv" data-core="A*" href="venues/eccv/" aria-label="ECCV, CORE A*, CCF B"><span class="el-top" aria-hidden="true"><i>A*</i><i>B</i></span><b aria-hidden="true">ECCV</b></a>
+          <a class="el" style="--c:6" data-v="miccai" data-core="A" href="venues/miccai/" aria-label="MICCAI, CORE A, CCF B"><span class="el-top" aria-hidden="true"><i>A</i><i>B</i></span><b aria-hidden="true">MICCAI</b></a>
+          <a class="el" style="--c:4" data-v="bmvc" data-core="A" href="venues/bmvc/" aria-label="BMVC, CORE A, CCF C"><span class="el-top" aria-hidden="true"><i>A</i><i>C</i></span><b aria-hidden="true">BMVC</b></a>
+          <a class="el" style="--c:4" data-v="wacv" data-core="A" href="venues/wacv/" aria-label="WACV, CORE A, not in CCF"><span class="el-top" aria-hidden="true"><i>A</i><i>–</i></span><b aria-hidden="true">WACV</b></a>
+          <a class="el" style="--c:3" data-v="3dv" data-core="other" href="venues/3dv/" aria-label="3DV, Not in ICORE 2026, CCF C"><span class="el-top" aria-hidden="true"><i>–</i><i>C</i></span><b aria-hidden="true">3DV</b></a>
         </section>
         <section class="ptcol" style="--n:1" aria-labelledby="col-ml">
-          <h3 id="col-ml">ML</h3>
-          <a class="el" data-v="iclr" data-core="A*" href="venues/iclr/" aria-label="ICLR, CORE A*, CCF A"><span class="el-top" aria-hidden="true"><i>A*</i><i>A</i></span><b aria-hidden="true">ICLR</b></a>
-          <a class="el" data-v="icml" data-core="A*" href="venues/icml/" aria-label="ICML, CORE A*, CCF A"><span class="el-top" aria-hidden="true"><i>A*</i><i>A</i></span><b aria-hidden="true">ICML</b></a>
-          <a class="el" data-v="neurips" data-core="A*" href="venues/neurips/" aria-label="NeurIPS, CORE A*, CCF A"><span class="el-top" aria-hidden="true"><i>A*</i><i>A</i></span><b aria-hidden="true">NeurIPS</b></a>
-          <a class="el" data-v="colt" data-core="A*" href="venues/colt/" aria-label="COLT, CORE A*, CCF B"><span class="el-top" aria-hidden="true"><i>A*</i><i>B</i></span><b aria-hidden="true">COLT</b></a>
+          <h2 id="col-ml">ML</h2>
+          <a class="el" style="--c:4" data-v="iclr" data-core="A*" href="venues/iclr/" aria-label="ICLR, CORE A*, CCF A"><span class="el-top" aria-hidden="true"><i>A*</i><i>A</i></span><b aria-hidden="true">ICLR</b></a>
+          <a class="el" style="--c:4" data-v="icml" data-core="A*" href="venues/icml/" aria-label="ICML, CORE A*, CCF A"><span class="el-top" aria-hidden="true"><i>A*</i><i>A</i></span><b aria-hidden="true">ICML</b></a>
+          <a class="el" style="--c:7" data-v="neurips" data-core="A*" href="venues/neurips/" aria-label="NeurIPS, CORE A*, CCF A"><span class="el-top" aria-hidden="true"><i>A*</i><i>A</i></span><b aria-hidden="true">NeurIPS</b></a>
+          <a class="el" style="--c:4" data-v="colt" data-core="A*" href="venues/colt/" aria-label="COLT, CORE A*, CCF B"><span class="el-top" aria-hidden="true"><i>A*</i><i>B</i></span><b aria-hidden="true">COLT</b></a>
         </section>
         <section class="ptcol" style="--n:2" aria-labelledby="col-nlp">
-          <h3 id="col-nlp">NLP</h3>
-          <a class="el" data-v="acl" data-core="A*" href="venues/acl/" aria-label="ACL, CORE A*, CCF A"><span class="el-top" aria-hidden="true"><i>A*</i><i>A</i></span><b aria-hidden="true">ACL</b></a>
-          <a class="el" data-v="emnlp" data-core="A*" href="venues/emnlp/" aria-label="EMNLP, CORE A*, CCF B"><span class="el-top" aria-hidden="true"><i>A*</i><i>B</i></span><b aria-hidden="true">EMNLP</b></a>
-          <a class="el" data-v="naacl" data-core="A" href="venues/naacl/" aria-label="NAACL, CORE A, CCF B"><span class="el-top" aria-hidden="true"><i>A</i><i>B</i></span><b aria-hidden="true">NAACL</b></a>
-          <a class="el" data-v="eacl" data-core="A" href="venues/eacl/" aria-label="EACL, CORE A, not in CCF"><span class="el-top" aria-hidden="true"><i>A</i><i>–</i></span><b aria-hidden="true">EACL</b></a>
-          <a class="el" data-v="arr" data-core="other" href="venues/arr/" aria-label="ARR, Not a ranked venue, not in CCF"><span class="el-top" aria-hidden="true"><i>–</i><i>–</i></span><b aria-hidden="true">ARR</b></a>
+          <h2 id="col-nlp">NLP</h2>
+          <a class="el" style="--c:3" data-v="acl" data-core="A*" href="venues/acl/" aria-label="ACL, CORE A*, CCF A"><span class="el-top" aria-hidden="true"><i>A*</i><i>A</i></span><b aria-hidden="true">ACL</b></a>
+          <a class="el" style="--c:5" data-v="emnlp" data-core="A*" href="venues/emnlp/" aria-label="EMNLP, CORE A*, CCF B"><span class="el-top" aria-hidden="true"><i>A*</i><i>B</i></span><b aria-hidden="true">EMNLP</b></a>
+          <a class="el" style="--c:5" data-v="naacl" data-core="A" href="venues/naacl/" aria-label="NAACL, CORE A, CCF B"><span class="el-top" aria-hidden="true"><i>A</i><i>B</i></span><b aria-hidden="true">NAACL</b></a>
+          <a class="el" style="--c:4" data-v="eacl" data-core="A" href="venues/eacl/" aria-label="EACL, CORE A, not in CCF"><span class="el-top" aria-hidden="true"><i>A</i><i>–</i></span><b aria-hidden="true">EACL</b></a>
+          <a class="el" style="--c:3" data-v="arr" data-core="other" href="venues/arr/" aria-label="ARR, Not a ranked venue, not in CCF"><span class="el-top" aria-hidden="true"><i>–</i><i>–</i></span><b aria-hidden="true">ARR</b></a>
         </section>
         <section class="ptcol" style="--n:3" aria-labelledby="col-ai">
-          <h3 id="col-ai">AI</h3>
-          <a class="el" data-v="aaai" data-core="A*" href="venues/aaai/" aria-label="AAAI, CORE A*, CCF A"><span class="el-top" aria-hidden="true"><i>A*</i><i>A</i></span><b aria-hidden="true">AAAI</b></a>
-          <a class="el" data-v="icaps" data-core="A*" href="venues/icaps/" aria-label="ICAPS, CORE A*, CCF B"><span class="el-top" aria-hidden="true"><i>A*</i><i>B</i></span><b aria-hidden="true">ICAPS</b></a>
-          <a class="el" data-v="ijcai" data-core="A*" href="venues/ijcai/" aria-label="IJCAI, CORE A*, CCF B"><span class="el-top" aria-hidden="true"><i>A*</i><i>B</i></span><b aria-hidden="true">IJCAI</b></a>
-          <a class="el" data-v="kr" data-core="A*" href="venues/kr/" aria-label="KR, CORE A*, CCF B"><span class="el-top" aria-hidden="true"><i>A*</i><i>B</i></span><b aria-hidden="true">KR</b></a>
+          <h2 id="col-ai">AI</h2>
+          <a class="el" style="--c:4" data-v="aaai" data-core="A*" href="venues/aaai/" aria-label="AAAI, CORE A*, CCF A"><span class="el-top" aria-hidden="true"><i>A*</i><i>A</i></span><b aria-hidden="true">AAAI</b></a>
+          <a class="el" style="--c:5" data-v="icaps" data-core="A*" href="venues/icaps/" aria-label="ICAPS, CORE A*, CCF B"><span class="el-top" aria-hidden="true"><i>A*</i><i>B</i></span><b aria-hidden="true">ICAPS</b></a>
+          <a class="el" style="--c:5" data-v="ijcai" data-core="A*" href="venues/ijcai/" aria-label="IJCAI, CORE A*, CCF B"><span class="el-top" aria-hidden="true"><i>A*</i><i>B</i></span><b aria-hidden="true">IJCAI</b></a>
+          <a class="el" style="--c:2" data-v="kr" data-core="A*" href="venues/kr/" aria-label="KR, CORE A*, CCF B"><span class="el-top" aria-hidden="true"><i>A*</i><i>B</i></span><b aria-hidden="true">KR</b></a>
         </section>
         <section class="ptcol" style="--n:4" aria-labelledby="col-robotics">
-          <h3 id="col-robotics">Robotics</h3>
-          <a class="el" data-v="icra" data-core="A*" href="venues/icra/" aria-label="ICRA, CORE A*, CCF B"><span class="el-top" aria-hidden="true"><i>A*</i><i>B</i></span><b aria-hidden="true">ICRA</b></a>
-          <a class="el" data-v="hri" data-core="A*" href="venues/hri/" aria-label="HRI, CORE A*, not in CCF"><span class="el-top" aria-hidden="true"><i>A*</i><i>–</i></span><b aria-hidden="true">HRI</b></a>
-          <a class="el" data-v="iros" data-core="A" href="venues/iros/" aria-label="IROS, CORE A, CCF C"><span class="el-top" aria-hidden="true"><i>A</i><i>C</i></span><b aria-hidden="true">IROS</b></a>
-          <a class="el" data-v="corl" data-core="other" href="venues/corl/" aria-label="CoRL, CORE unranked, not in CCF"><span class="el-top" aria-hidden="true"><i>–</i><i>–</i></span><b aria-hidden="true">CoRL</b></a>
-          <a class="el" data-v="rss" data-core="other" href="venues/rss/" aria-label="RSS, Not in ICORE 2026, not in CCF"><span class="el-top" aria-hidden="true"><i>–</i><i>–</i></span><b aria-hidden="true">RSS</b></a>
+          <h2 id="col-robotics">Robotics</h2>
+          <a class="el" style="--c:4" data-v="icra" data-core="A*" href="venues/icra/" aria-label="ICRA, CORE A*, CCF B"><span class="el-top" aria-hidden="true"><i>A*</i><i>B</i></span><b aria-hidden="true">ICRA</b></a>
+          <a class="el" style="--c:3" data-v="hri" data-core="A*" href="venues/hri/" aria-label="HRI, CORE A*, not in CCF"><span class="el-top" aria-hidden="true"><i>A*</i><i>–</i></span><b aria-hidden="true">HRI</b></a>
+          <a class="el" style="--c:4" data-v="iros" data-core="A" href="venues/iros/" aria-label="IROS, CORE A, CCF C"><span class="el-top" aria-hidden="true"><i>A</i><i>C</i></span><b aria-hidden="true">IROS</b></a>
+          <a class="el" style="--c:4" data-v="corl" data-core="other" href="venues/corl/" aria-label="CoRL, CORE unranked, not in CCF"><span class="el-top" aria-hidden="true"><i>–</i><i>–</i></span><b aria-hidden="true">CoRL</b></a>
+          <a class="el" style="--c:3" data-v="rss" data-core="other" href="venues/rss/" aria-label="RSS, Not in ICORE 2026, not in CCF"><span class="el-top" aria-hidden="true"><i>–</i><i>–</i></span><b aria-hidden="true">RSS</b></a>
         </section>
         <section class="ptcol wide" style="--n:5" aria-labelledby="col-hci">
-          <h3 id="col-hci">HCI</h3>
-          <a class="el" data-v="chi" data-core="A*" href="venues/chi/" aria-label="CHI, CORE A*, CCF A"><span class="el-top" aria-hidden="true"><i>A*</i><i>A</i></span><b aria-hidden="true">CHI</b></a>
-          <a class="el" data-v="uist" data-core="A*" href="venues/uist/" aria-label="UIST, CORE A*, CCF A"><span class="el-top" aria-hidden="true"><i>A*</i><i>A</i></span><b aria-hidden="true">UIST</b></a>
-          <a class="el" data-v="cscw" data-core="A" href="venues/cscw/" aria-label="CSCW, CORE A, CCF A"><span class="el-top" aria-hidden="true"><i>A</i><i>A</i></span><b aria-hidden="true">CSCW</b></a>
-          <a class="el" data-v="iui" data-core="A" href="venues/iui/" aria-label="IUI, CORE A, CCF B"><span class="el-top" aria-hidden="true"><i>A</i><i>B</i></span><b aria-hidden="true">IUI</b></a>
-          <a class="el" data-v="assets" data-core="A" href="venues/assets/" aria-label="ASSETS, CORE A, CCF C"><span class="el-top" aria-hidden="true"><i>A</i><i>C</i></span><b aria-hidden="true">ASSETS</b></a>
-          <a class="el" data-v="dis" data-core="A" href="venues/dis/" aria-label="DIS, CORE A, CCF C"><span class="el-top" aria-hidden="true"><i>A</i><i>C</i></span><b aria-hidden="true">DIS</b></a>
-          <a class="el long" data-v="chi-access" data-core="other" href="venues/chi-access/" aria-label="CHI accessibility, Ranked with CHI (A*), not in CCF"><span class="el-top" aria-hidden="true"><i>–</i><i>–</i></span><b aria-hidden="true">CHI accessibility</b></a>
-          <a class="el" data-v="facct" data-core="other" href="venues/facct/" aria-label="FAccT, Not in ICORE 2026, not in CCF"><span class="el-top" aria-hidden="true"><i>–</i><i>–</i></span><b aria-hidden="true">FAccT</b></a>
-          <a class="el" data-v="imwut" data-core="other" href="venues/imwut/" aria-label="IMWUT, Journal, no CORE rank, not in CCF"><span class="el-top" aria-hidden="true"><i>–</i><i>–</i></span><b aria-hidden="true">IMWUT</b></a>
-          <a class="el" data-v="taccess" data-core="other" href="venues/taccess/" aria-label="TACCESS, Journal, no CORE rank, not in CCF"><span class="el-top" aria-hidden="true"><i>–</i><i>–</i></span><b aria-hidden="true">TACCESS</b></a>
-          <a class="el" data-v="w4a" data-core="other" href="venues/w4a/" aria-label="W4A, Not in ICORE 2026, not in CCF"><span class="el-top" aria-hidden="true"><i>–</i><i>–</i></span><b aria-hidden="true">W4A</b></a>
+          <h2 id="col-hci">HCI</h2>
+          <a class="el" style="--c:3" data-v="chi" data-core="A*" href="venues/chi/" aria-label="CHI, CORE A*, CCF A"><span class="el-top" aria-hidden="true"><i>A*</i><i>A</i></span><b aria-hidden="true">CHI</b></a>
+          <a class="el" style="--c:4" data-v="uist" data-core="A*" href="venues/uist/" aria-label="UIST, CORE A*, CCF A"><span class="el-top" aria-hidden="true"><i>A*</i><i>A</i></span><b aria-hidden="true">UIST</b></a>
+          <a class="el" style="--c:4" data-v="cscw" data-core="A" href="venues/cscw/" aria-label="CSCW, CORE A, CCF A"><span class="el-top" aria-hidden="true"><i>A</i><i>A</i></span><b aria-hidden="true">CSCW</b></a>
+          <a class="el" style="--c:3" data-v="iui" data-core="A" href="venues/iui/" aria-label="IUI, CORE A, CCF B"><span class="el-top" aria-hidden="true"><i>A</i><i>B</i></span><b aria-hidden="true">IUI</b></a>
+          <a class="el" style="--c:6" data-v="assets" data-core="A" href="venues/assets/" aria-label="ASSETS, CORE A, CCF C"><span class="el-top" aria-hidden="true"><i>A</i><i>C</i></span><b aria-hidden="true">ASSETS</b></a>
+          <a class="el" style="--c:3" data-v="dis" data-core="A" href="venues/dis/" aria-label="DIS, CORE A, CCF C"><span class="el-top" aria-hidden="true"><i>A</i><i>C</i></span><b aria-hidden="true">DIS</b></a>
+          <a class="el" style="--c:6" data-v="chi-access" data-core="other" href="venues/chi-access/" aria-label="CHI accessibility, Ranked with CHI (A*), not in CCF"><span class="el-top" aria-hidden="true"><i>–</i><i>–</i></span><b aria-hidden="true">CHI access</b></a>
+          <a class="el" style="--c:5" data-v="facct" data-core="other" href="venues/facct/" aria-label="FAccT, Not in ICORE 2026, not in CCF"><span class="el-top" aria-hidden="true"><i>–</i><i>–</i></span><b aria-hidden="true">FAccT</b></a>
+          <a class="el" style="--c:5" data-v="imwut" data-core="other" href="venues/imwut/" aria-label="IMWUT, Journal, no CORE rank, not in CCF"><span class="el-top" aria-hidden="true"><i>–</i><i>–</i></span><b aria-hidden="true">IMWUT</b></a>
+          <a class="el" style="--c:7" data-v="taccess" data-core="other" href="venues/taccess/" aria-label="TACCESS, Journal, no CORE rank, not in CCF"><span class="el-top" aria-hidden="true"><i>–</i><i>–</i></span><b aria-hidden="true">TACCESS</b></a>
+          <a class="el" style="--c:3" data-v="w4a" data-core="other" href="venues/w4a/" aria-label="W4A, Not in ICORE 2026, not in CCF"><span class="el-top" aria-hidden="true"><i>–</i><i>–</i></span><b aria-hidden="true">W4A</b></a>
         </section>
         <section class="ptcol" style="--n:6" aria-labelledby="col-graphics">
-          <h3 id="col-graphics">Graphics</h3>
-          <a class="el" data-v="vr" data-core="A*" href="venues/vr/" aria-label="IEEE VR, CORE A*, CCF A"><span class="el-top" aria-hidden="true"><i>A*</i><i>A</i></span><b aria-hidden="true">IEEE VR</b></a>
-          <a class="el" data-v="siggraph" data-core="A*" href="venues/siggraph/" aria-label="SIGGRAPH, CORE A*, CCF A"><span class="el-top" aria-hidden="true"><i>A*</i><i>A</i></span><b aria-hidden="true">SIGGRAPH</b></a>
-          <a class="el" data-v="ismar" data-core="A*" href="venues/ismar/" aria-label="ISMAR, CORE A*, CCF B"><span class="el-top" aria-hidden="true"><i>A*</i><i>B</i></span><b aria-hidden="true">ISMAR</b></a>
-          <a class="el" data-v="siggrapha" data-core="A*" href="venues/siggrapha/" aria-label="SIGGRAPH Asia, CORE A*, not in CCF"><span class="el-top" aria-hidden="true"><i>A*</i><i>–</i></span><b aria-hidden="true">SIGGRAPH Asia</b></a>
-          <a class="el" data-v="vis" data-core="A" href="venues/vis/" aria-label="IEEE VIS, CORE A, CCF A"><span class="el-top" aria-hidden="true"><i>A</i><i>A</i></span><b aria-hidden="true">IEEE VIS</b></a>
+          <h2 id="col-graphics">Graphics</h2>
+          <a class="el" style="--c:4" data-v="vr" data-core="A*" href="venues/vr/" aria-label="IEEE VR, CORE A*, CCF A"><span class="el-top" aria-hidden="true"><i>A*</i><i>A</i></span><b aria-hidden="true">IEEE VR</b></a>
+          <a class="el" style="--c:8" data-v="siggraph" data-core="A*" href="venues/siggraph/" aria-label="SIGGRAPH, CORE A*, CCF A"><span class="el-top" aria-hidden="true"><i>A*</i><i>A</i></span><b aria-hidden="true">SIGGRAPH</b></a>
+          <a class="el" style="--c:5" data-v="ismar" data-core="A*" href="venues/ismar/" aria-label="ISMAR, CORE A*, CCF B"><span class="el-top" aria-hidden="true"><i>A*</i><i>B</i></span><b aria-hidden="true">ISMAR</b></a>
+          <a class="el" style="--c:8" data-v="siggrapha" data-core="A*" href="venues/siggrapha/" aria-label="SIGGRAPH Asia, CORE A*, not in CCF"><span class="el-top" aria-hidden="true"><i>A*</i><i>–</i></span><b aria-hidden="true">SIGGRAPH Asia</b></a>
+          <a class="el" style="--c:4" data-v="vis" data-core="A" href="venues/vis/" aria-label="IEEE VIS, CORE A, CCF A"><span class="el-top" aria-hidden="true"><i>A</i><i>A</i></span><b aria-hidden="true">IEEE VIS</b></a>
         </section>
         <section class="ptcol" style="--n:7" aria-labelledby="col-security">
-          <h3 id="col-security">Security</h3>
-          <a class="el" data-v="ccs" data-core="A*" href="venues/ccs/" aria-label="CCS, CORE A*, CCF A"><span class="el-top" aria-hidden="true"><i>A*</i><i>A</i></span><b aria-hidden="true">CCS</b></a>
-          <a class="el" data-v="crypto" data-core="A*" href="venues/crypto/" aria-label="CRYPTO, CORE A*, CCF A"><span class="el-top" aria-hidden="true"><i>A*</i><i>A</i></span><b aria-hidden="true">CRYPTO</b></a>
-          <a class="el long" data-v="eurocrypt" data-core="A*" href="venues/eurocrypt/" aria-label="Eurocrypt, CORE A*, CCF A"><span class="el-top" aria-hidden="true"><i>A*</i><i>A</i></span><b aria-hidden="true">Eurocrypt</b></a>
-          <a class="el" data-v="sp" data-core="A*" href="venues/sp/" aria-label="IEEE S&amp;P, CORE A*, CCF A"><span class="el-top" aria-hidden="true"><i>A*</i><i>A</i></span><b aria-hidden="true">IEEE S&amp;P</b></a>
-          <a class="el" data-v="ndss" data-core="A*" href="venues/ndss/" aria-label="NDSS, CORE A*, CCF A"><span class="el-top" aria-hidden="true"><i>A*</i><i>A</i></span><b aria-hidden="true">NDSS</b></a>
-          <a class="el" data-v="usenix-security" data-core="A*" href="venues/usenix-security/" aria-label="USENIX Security, CORE A*, CCF A"><span class="el-top" aria-hidden="true"><i>A*</i><i>A</i></span><b aria-hidden="true">USENIX Security</b></a>
+          <h2 id="col-security">Security</h2>
+          <a class="el" style="--c:3" data-v="ccs" data-core="A*" href="venues/ccs/" aria-label="CCS, CORE A*, CCF A"><span class="el-top" aria-hidden="true"><i>A*</i><i>A</i></span><b aria-hidden="true">CCS</b></a>
+          <a class="el" style="--c:6" data-v="crypto" data-core="A*" href="venues/crypto/" aria-label="CRYPTO, CORE A*, CCF A"><span class="el-top" aria-hidden="true"><i>A*</i><i>A</i></span><b aria-hidden="true">CRYPTO</b></a>
+          <a class="el" style="--c:9" data-v="eurocrypt" data-core="A*" href="venues/eurocrypt/" aria-label="Eurocrypt, CORE A*, CCF A"><span class="el-top" aria-hidden="true"><i>A*</i><i>A</i></span><b aria-hidden="true">Eurocrypt</b></a>
+          <a class="el" style="--c:4" data-v="sp" data-core="A*" href="venues/sp/" aria-label="IEEE S&amp;P, CORE A*, CCF A"><span class="el-top" aria-hidden="true"><i>A*</i><i>A</i></span><b aria-hidden="true">IEEE S&amp;P</b></a>
+          <a class="el" style="--c:4" data-v="ndss" data-core="A*" href="venues/ndss/" aria-label="NDSS, CORE A*, CCF A"><span class="el-top" aria-hidden="true"><i>A*</i><i>A</i></span><b aria-hidden="true">NDSS</b></a>
+          <a class="el" style="--c:8" data-v="usenix-security" data-core="A*" href="venues/usenix-security/" aria-label="USENIX Security, CORE A*, CCF A"><span class="el-top" aria-hidden="true"><i>A*</i><i>A</i></span><b aria-hidden="true">USENIX Security</b></a>
         </section>
         <section class="ptcol" style="--n:8" aria-labelledby="col-systems">
-          <h3 id="col-systems">Systems</h3>
-          <a class="el" data-v="asplos" data-core="A*" href="venues/asplos/" aria-label="ASPLOS, CORE A*, CCF A"><span class="el-top" aria-hidden="true"><i>A*</i><i>A</i></span><b aria-hidden="true">ASPLOS</b></a>
-          <a class="el" data-v="dac" data-core="A*" href="venues/dac/" aria-label="DAC, CORE A*, CCF A"><span class="el-top" aria-hidden="true"><i>A*</i><i>A</i></span><b aria-hidden="true">DAC</b></a>
-          <a class="el" data-v="hpca" data-core="A*" href="venues/hpca/" aria-label="HPCA, CORE A*, CCF A"><span class="el-top" aria-hidden="true"><i>A*</i><i>A</i></span><b aria-hidden="true">HPCA</b></a>
-          <a class="el" data-v="isca" data-core="A*" href="venues/isca/" aria-label="ISCA, CORE A*, CCF A"><span class="el-top" aria-hidden="true"><i>A*</i><i>A</i></span><b aria-hidden="true">ISCA</b></a>
-          <a class="el" data-v="micro" data-core="A*" href="venues/micro/" aria-label="MICRO, CORE A*, CCF A"><span class="el-top" aria-hidden="true"><i>A*</i><i>A</i></span><b aria-hidden="true">MICRO</b></a>
-          <a class="el" data-v="osdi" data-core="A*" href="venues/osdi/" aria-label="OSDI, CORE A*, CCF A"><span class="el-top" aria-hidden="true"><i>A*</i><i>A</i></span><b aria-hidden="true">OSDI</b></a>
-          <a class="el" data-v="sosp" data-core="A*" href="venues/sosp/" aria-label="SOSP, CORE A*, CCF A"><span class="el-top" aria-hidden="true"><i>A*</i><i>A</i></span><b aria-hidden="true">SOSP</b></a>
-          <a class="el long" data-v="sigmetrics" data-core="A*" href="venues/sigmetrics/" aria-label="SIGMETRICS, CORE A*, CCF B"><span class="el-top" aria-hidden="true"><i>A*</i><i>B</i></span><b aria-hidden="true">SIGMETRICS</b></a>
+          <h2 id="col-systems">Systems</h2>
+          <a class="el" style="--c:6" data-v="asplos" data-core="A*" href="venues/asplos/" aria-label="ASPLOS, CORE A*, CCF A"><span class="el-top" aria-hidden="true"><i>A*</i><i>A</i></span><b aria-hidden="true">ASPLOS</b></a>
+          <a class="el" style="--c:3" data-v="dac" data-core="A*" href="venues/dac/" aria-label="DAC, CORE A*, CCF A"><span class="el-top" aria-hidden="true"><i>A*</i><i>A</i></span><b aria-hidden="true">DAC</b></a>
+          <a class="el" style="--c:4" data-v="hpca" data-core="A*" href="venues/hpca/" aria-label="HPCA, CORE A*, CCF A"><span class="el-top" aria-hidden="true"><i>A*</i><i>A</i></span><b aria-hidden="true">HPCA</b></a>
+          <a class="el" style="--c:4" data-v="isca" data-core="A*" href="venues/isca/" aria-label="ISCA, CORE A*, CCF A"><span class="el-top" aria-hidden="true"><i>A*</i><i>A</i></span><b aria-hidden="true">ISCA</b></a>
+          <a class="el" style="--c:5" data-v="micro" data-core="A*" href="venues/micro/" aria-label="MICRO, CORE A*, CCF A"><span class="el-top" aria-hidden="true"><i>A*</i><i>A</i></span><b aria-hidden="true">MICRO</b></a>
+          <a class="el" style="--c:4" data-v="osdi" data-core="A*" href="venues/osdi/" aria-label="OSDI, CORE A*, CCF A"><span class="el-top" aria-hidden="true"><i>A*</i><i>A</i></span><b aria-hidden="true">OSDI</b></a>
+          <a class="el" style="--c:4" data-v="sosp" data-core="A*" href="venues/sosp/" aria-label="SOSP, CORE A*, CCF A"><span class="el-top" aria-hidden="true"><i>A*</i><i>A</i></span><b aria-hidden="true">SOSP</b></a>
+          <a class="el" style="--c:10" data-v="sigmetrics" data-core="A*" href="venues/sigmetrics/" aria-label="SIGMETRICS, CORE A*, CCF B"><span class="el-top" aria-hidden="true"><i>A*</i><i>B</i></span><b aria-hidden="true">SIGMETRICS</b></a>
         </section>
         <section class="ptcol" style="--n:9" aria-labelledby="col-networks">
-          <h3 id="col-networks">Networks</h3>
-          <a class="el" data-v="infocom" data-core="A*" href="venues/infocom/" aria-label="INFOCOM, CORE A*, CCF A"><span class="el-top" aria-hidden="true"><i>A*</i><i>A</i></span><b aria-hidden="true">INFOCOM</b></a>
-          <a class="el" data-v="mobicom" data-core="A*" href="venues/mobicom/" aria-label="MobiCom, CORE A*, CCF A"><span class="el-top" aria-hidden="true"><i>A*</i><i>A</i></span><b aria-hidden="true">MobiCom</b></a>
-          <a class="el" data-v="sigcomm" data-core="A*" href="venues/sigcomm/" aria-label="SIGCOMM, CORE A*, CCF A"><span class="el-top" aria-hidden="true"><i>A*</i><i>A</i></span><b aria-hidden="true">SIGCOMM</b></a>
-          <a class="el" data-v="percom" data-core="A*" href="venues/percom/" aria-label="PerCom, CORE A*, CCF B"><span class="el-top" aria-hidden="true"><i>A*</i><i>B</i></span><b aria-hidden="true">PerCom</b></a>
+          <h2 id="col-networks">Networks</h2>
+          <a class="el" style="--c:7" data-v="infocom" data-core="A*" href="venues/infocom/" aria-label="INFOCOM, CORE A*, CCF A"><span class="el-top" aria-hidden="true"><i>A*</i><i>A</i></span><b aria-hidden="true">INFOCOM</b></a>
+          <a class="el" style="--c:7" data-v="mobicom" data-core="A*" href="venues/mobicom/" aria-label="MobiCom, CORE A*, CCF A"><span class="el-top" aria-hidden="true"><i>A*</i><i>A</i></span><b aria-hidden="true">MobiCom</b></a>
+          <a class="el" style="--c:7" data-v="sigcomm" data-core="A*" href="venues/sigcomm/" aria-label="SIGCOMM, CORE A*, CCF A"><span class="el-top" aria-hidden="true"><i>A*</i><i>A</i></span><b aria-hidden="true">SIGCOMM</b></a>
+          <a class="el" style="--c:6" data-v="percom" data-core="A*" href="venues/percom/" aria-label="PerCom, CORE A*, CCF B"><span class="el-top" aria-hidden="true"><i>A*</i><i>B</i></span><b aria-hidden="true">PerCom</b></a>
         </section>
         <section class="ptcol" style="--n:10" aria-labelledby="col-data">
-          <h3 id="col-data">Data &amp; IR</h3>
-          <a class="el" data-v="icde" data-core="A*" href="venues/icde/" aria-label="ICDE, CORE A*, CCF A"><span class="el-top" aria-hidden="true"><i>A*</i><i>A</i></span><b aria-hidden="true">ICDE</b></a>
-          <a class="el" data-v="kdd" data-core="A*" href="venues/kdd/" aria-label="KDD, CORE A*, CCF A"><span class="el-top" aria-hidden="true"><i>A*</i><i>A</i></span><b aria-hidden="true">KDD</b></a>
-          <a class="el" data-v="sigir" data-core="A*" href="venues/sigir/" aria-label="SIGIR, CORE A*, CCF A"><span class="el-top" aria-hidden="true"><i>A*</i><i>A</i></span><b aria-hidden="true">SIGIR</b></a>
-          <a class="el" data-v="sigmod" data-core="A*" href="venues/sigmod/" aria-label="SIGMOD, CORE A*, CCF A"><span class="el-top" aria-hidden="true"><i>A*</i><i>A</i></span><b aria-hidden="true">SIGMOD</b></a>
-          <a class="el long" data-v="www" data-core="A*" href="venues/www/" aria-label="The Web Conference, CORE A*, CCF A"><span class="el-top" aria-hidden="true"><i>A*</i><i>A</i></span><b aria-hidden="true">The Web Conference</b></a>
-          <a class="el" data-v="vldb" data-core="A*" href="venues/vldb/" aria-label="VLDB, CORE A*, CCF A"><span class="el-top" aria-hidden="true"><i>A*</i><i>A</i></span><b aria-hidden="true">VLDB</b></a>
-          <a class="el" data-v="icdm" data-core="A*" href="venues/icdm/" aria-label="ICDM, CORE A*, CCF B"><span class="el-top" aria-hidden="true"><i>A*</i><i>B</i></span><b aria-hidden="true">ICDM</b></a>
-          <a class="el" data-v="pods" data-core="A*" href="venues/pods/" aria-label="PODS, CORE A*, CCF B"><span class="el-top" aria-hidden="true"><i>A*</i><i>B</i></span><b aria-hidden="true">PODS</b></a>
+          <h2 id="col-data">Data &amp; IR</h2>
+          <a class="el" style="--c:4" data-v="icde" data-core="A*" href="venues/icde/" aria-label="ICDE, CORE A*, CCF A"><span class="el-top" aria-hidden="true"><i>A*</i><i>A</i></span><b aria-hidden="true">ICDE</b></a>
+          <a class="el" style="--c:3" data-v="kdd" data-core="A*" href="venues/kdd/" aria-label="KDD, CORE A*, CCF A"><span class="el-top" aria-hidden="true"><i>A*</i><i>A</i></span><b aria-hidden="true">KDD</b></a>
+          <a class="el" style="--c:5" data-v="sigir" data-core="A*" href="venues/sigir/" aria-label="SIGIR, CORE A*, CCF A"><span class="el-top" aria-hidden="true"><i>A*</i><i>A</i></span><b aria-hidden="true">SIGIR</b></a>
+          <a class="el" style="--c:6" data-v="sigmod" data-core="A*" href="venues/sigmod/" aria-label="SIGMOD, CORE A*, CCF A"><span class="el-top" aria-hidden="true"><i>A*</i><i>A</i></span><b aria-hidden="true">SIGMOD</b></a>
+          <a class="el" style="--c:10" data-v="www" data-core="A*" href="venues/www/" aria-label="The Web Conference, CORE A*, CCF A"><span class="el-top" aria-hidden="true"><i>A*</i><i>A</i></span><b aria-hidden="true">The Web Conference</b></a>
+          <a class="el" style="--c:4" data-v="vldb" data-core="A*" href="venues/vldb/" aria-label="VLDB, CORE A*, CCF A"><span class="el-top" aria-hidden="true"><i>A*</i><i>A</i></span><b aria-hidden="true">VLDB</b></a>
+          <a class="el" style="--c:4" data-v="icdm" data-core="A*" href="venues/icdm/" aria-label="ICDM, CORE A*, CCF B"><span class="el-top" aria-hidden="true"><i>A*</i><i>B</i></span><b aria-hidden="true">ICDM</b></a>
+          <a class="el" style="--c:4" data-v="pods" data-core="A*" href="venues/pods/" aria-label="PODS, CORE A*, CCF B"><span class="el-top" aria-hidden="true"><i>A*</i><i>B</i></span><b aria-hidden="true">PODS</b></a>
         </section>
         <section class="ptcol" style="--n:11" aria-labelledby="col-theory">
-          <h3 id="col-theory">Theory</h3>
-          <a class="el" data-v="focs" data-core="A*" href="venues/focs/" aria-label="FOCS, CORE A*, CCF A"><span class="el-top" aria-hidden="true"><i>A*</i><i>A</i></span><b aria-hidden="true">FOCS</b></a>
-          <a class="el" data-v="lics" data-core="A*" href="venues/lics/" aria-label="LICS, CORE A*, CCF A"><span class="el-top" aria-hidden="true"><i>A*</i><i>A</i></span><b aria-hidden="true">LICS</b></a>
-          <a class="el" data-v="soda" data-core="A*" href="venues/soda/" aria-label="SODA, CORE A*, CCF A"><span class="el-top" aria-hidden="true"><i>A*</i><i>A</i></span><b aria-hidden="true">SODA</b></a>
-          <a class="el" data-v="stoc" data-core="A*" href="venues/stoc/" aria-label="STOC, CORE A*, CCF A"><span class="el-top" aria-hidden="true"><i>A*</i><i>A</i></span><b aria-hidden="true">STOC</b></a>
-          <a class="el" data-v="icalp" data-core="A*" href="venues/icalp/" aria-label="ICALP, CORE A*, CCF B"><span class="el-top" aria-hidden="true"><i>A*</i><i>B</i></span><b aria-hidden="true">ICALP</b></a>
-          <a class="el" data-v="podc" data-core="A*" href="venues/podc/" aria-label="PODC, CORE A*, CCF B"><span class="el-top" aria-hidden="true"><i>A*</i><i>B</i></span><b aria-hidden="true">PODC</b></a>
-          <a class="el" data-v="socg" data-core="A*" href="venues/socg/" aria-label="SoCG, CORE A*, CCF B"><span class="el-top" aria-hidden="true"><i>A*</i><i>B</i></span><b aria-hidden="true">SoCG</b></a>
-          <a class="el" data-v="ec" data-core="A*" href="venues/ec/" aria-label="EC, CORE A*, not in CCF"><span class="el-top" aria-hidden="true"><i>A*</i><i>–</i></span><b aria-hidden="true">EC</b></a>
+          <h2 id="col-theory">Theory</h2>
+          <a class="el" style="--c:4" data-v="focs" data-core="A*" href="venues/focs/" aria-label="FOCS, CORE A*, CCF A"><span class="el-top" aria-hidden="true"><i>A*</i><i>A</i></span><b aria-hidden="true">FOCS</b></a>
+          <a class="el" style="--c:4" data-v="lics" data-core="A*" href="venues/lics/" aria-label="LICS, CORE A*, CCF A"><span class="el-top" aria-hidden="true"><i>A*</i><i>A</i></span><b aria-hidden="true">LICS</b></a>
+          <a class="el" style="--c:4" data-v="soda" data-core="A*" href="venues/soda/" aria-label="SODA, CORE A*, CCF A"><span class="el-top" aria-hidden="true"><i>A*</i><i>A</i></span><b aria-hidden="true">SODA</b></a>
+          <a class="el" style="--c:4" data-v="stoc" data-core="A*" href="venues/stoc/" aria-label="STOC, CORE A*, CCF A"><span class="el-top" aria-hidden="true"><i>A*</i><i>A</i></span><b aria-hidden="true">STOC</b></a>
+          <a class="el" style="--c:5" data-v="icalp" data-core="A*" href="venues/icalp/" aria-label="ICALP, CORE A*, CCF B"><span class="el-top" aria-hidden="true"><i>A*</i><i>B</i></span><b aria-hidden="true">ICALP</b></a>
+          <a class="el" style="--c:4" data-v="podc" data-core="A*" href="venues/podc/" aria-label="PODC, CORE A*, CCF B"><span class="el-top" aria-hidden="true"><i>A*</i><i>B</i></span><b aria-hidden="true">PODC</b></a>
+          <a class="el" style="--c:4" data-v="socg" data-core="A*" href="venues/socg/" aria-label="SoCG, CORE A*, CCF B"><span class="el-top" aria-hidden="true"><i>A*</i><i>B</i></span><b aria-hidden="true">SoCG</b></a>
+          <a class="el" style="--c:2" data-v="ec" data-core="A*" href="venues/ec/" aria-label="EC, CORE A*, not in CCF"><span class="el-top" aria-hidden="true"><i>A*</i><i>–</i></span><b aria-hidden="true">EC</b></a>
         </section>
         <section class="ptcol" style="--n:12" aria-labelledby="col-plse">
-          <h3 id="col-plse">PL &amp; SE</h3>
-          <a class="el" data-v="ase" data-core="A*" href="venues/ase/" aria-label="ASE, CORE A*, CCF A"><span class="el-top" aria-hidden="true"><i>A*</i><i>A</i></span><b aria-hidden="true">ASE</b></a>
-          <a class="el" data-v="cav" data-core="A*" href="venues/cav/" aria-label="CAV, CORE A*, CCF A"><span class="el-top" aria-hidden="true"><i>A*</i><i>A</i></span><b aria-hidden="true">CAV</b></a>
-          <a class="el" data-v="fse" data-core="A*" href="venues/fse/" aria-label="FSE, CORE A*, CCF A"><span class="el-top" aria-hidden="true"><i>A*</i><i>A</i></span><b aria-hidden="true">FSE</b></a>
-          <a class="el" data-v="icse" data-core="A*" href="venues/icse/" aria-label="ICSE, CORE A*, CCF A"><span class="el-top" aria-hidden="true"><i>A*</i><i>A</i></span><b aria-hidden="true">ICSE</b></a>
-          <a class="el" data-v="pldi" data-core="A*" href="venues/pldi/" aria-label="PLDI, CORE A*, CCF A"><span class="el-top" aria-hidden="true"><i>A*</i><i>A</i></span><b aria-hidden="true">PLDI</b></a>
-          <a class="el" data-v="popl" data-core="A*" href="venues/popl/" aria-label="POPL, CORE A*, CCF A"><span class="el-top" aria-hidden="true"><i>A*</i><i>A</i></span><b aria-hidden="true">POPL</b></a>
+          <h2 id="col-plse">PL &amp; SE</h2>
+          <a class="el" style="--c:3" data-v="ase" data-core="A*" href="venues/ase/" aria-label="ASE, CORE A*, CCF A"><span class="el-top" aria-hidden="true"><i>A*</i><i>A</i></span><b aria-hidden="true">ASE</b></a>
+          <a class="el" style="--c:3" data-v="cav" data-core="A*" href="venues/cav/" aria-label="CAV, CORE A*, CCF A"><span class="el-top" aria-hidden="true"><i>A*</i><i>A</i></span><b aria-hidden="true">CAV</b></a>
+          <a class="el" style="--c:3" data-v="fse" data-core="A*" href="venues/fse/" aria-label="FSE, CORE A*, CCF A"><span class="el-top" aria-hidden="true"><i>A*</i><i>A</i></span><b aria-hidden="true">FSE</b></a>
+          <a class="el" style="--c:4" data-v="icse" data-core="A*" href="venues/icse/" aria-label="ICSE, CORE A*, CCF A"><span class="el-top" aria-hidden="true"><i>A*</i><i>A</i></span><b aria-hidden="true">ICSE</b></a>
+          <a class="el" style="--c:4" data-v="pldi" data-core="A*" href="venues/pldi/" aria-label="PLDI, CORE A*, CCF A"><span class="el-top" aria-hidden="true"><i>A*</i><i>A</i></span><b aria-hidden="true">PLDI</b></a>
+          <a class="el" style="--c:4" data-v="popl" data-core="A*" href="venues/popl/" aria-label="POPL, CORE A*, CCF A"><span class="el-top" aria-hidden="true"><i>A*</i><i>A</i></span><b aria-hidden="true">POPL</b></a>
         </section>
       </div>
 <!-- /build:table -->
@@ -245,13 +241,14 @@
     </div>
     <p class="sr" id="live" role="status" aria-live="polite"></p>
     <div class="active" id="active"></div>
+    <div class="note" id="note" hidden></div>
     <div id="results"></div>
 
 <!-- build:about -->
     <section class="about" aria-label="About these skills and ranks">
       <div>
         <h2>CORE ranks</h2>
-        <p>Ranks come from the ICORE 2026 export of the CORE portal, matched on the portal&#x27;s row id. The history strip reads the 2018, 2020, 2021 and 2023 editions the same way. A dash means the edition does not list the venue, and TBR means to be reviewed. <a href="https://portal.core.edu.au/conf-ranks/?search=&amp;by=all&amp;source=ICORE2026&amp;sort=atitle&amp;page=1">CORE portal</a>.</p>
+        <p>Ranks come from the ICORE 2026 export of the CORE portal, matched on the portal&#x27;s row id. The history strip reads the 2018, 2020, 2021 and 2023 editions the same way. A dash means the edition does not list the venue, TBR means to be reviewed, B? is B with a review pending, and Jnl means the venue was published as a journal. <a href="https://portal.core.edu.au/conf-ranks/?search=&amp;by=all&amp;source=ICORE2026&amp;sort=atitle&amp;page=1">CORE portal</a>.</p>
         <p>9 packs carry no CORE rank. Each one says why: not in the list, unranked, a journal, a review process, or part of another venue.</p>
       </div>
       <div>
