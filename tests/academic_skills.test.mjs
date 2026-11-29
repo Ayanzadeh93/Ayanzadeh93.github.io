@@ -328,6 +328,172 @@ test("each sort is in the order it names", () => {
   assert.deepEqual(Object.keys(core.SORTS), ["best", "core", "ccf", "name"]);
 });
 
+/* ---------- from the recheck of the live site ---------- */
+const cores = (...r) => where(v => r.includes(v.core)), ccfs = (...r) => where(v => r.includes(v.ccf));
+test("an edition year, n/a and unreadable values never widen a rank", () => {
+  for (const q of ["core 2026 a", "icore 2026 a", "core 2023 a", "ICORE2026 A", "CORE2026 A", "icore-2026 a", "ICORE 2026: A"]) same(venues(q), cores("A"), q);
+  for (const q of ["CORE2026 A*", "ICORE2026 A*", "core 2026 a*"]) same(venues(q), cores("A*"), q);
+  same(venues("ccf 2026 a"), ccfs("A")); same(venues("CCF 2026 B"), ccfs("B"));
+  same(venues("core n/a"), cores("other")); same(venues("ccf n/a"), ccfs("none"));
+  for (const q of ["core A**", "core a/x", "core:a,z", "ccf a/z"]) same(venues(q), [], q);
+});
+test("a negated rank is everything else", () => {
+  for (const q of ["not core a*", "not ranked a*", "not A*", "not core:a*", "no core a*"]) same(venues(q), cores("A", "other"), q);
+  same(venues("not ccf a"), ccfs("B", "C", "none")); same(venues("not ccf a or b"), ccfs("C", "none"));
+  same(venues("not in ccf"), ccfs("none")); same(venues("not ranked"), cores("other"));
+});
+test("the article after a rank is not a rank", () => {
+  for (const q of ["A* and a rebuttal", "A* or a poster", "core a* and a rebuttal"]) same(venues(q), venues(q.replace(/(and|or) a /, "")), q);
+  for (const q of ["A* or A", "core a* or a", "A* and A rebuttal"]) same(venues(q), q.endsWith("rebuttal") ? venues("core:a*,a rebuttal") : cores("A*", "A"), q);
+});
+test("a named venue is never replaced by another", () => {
+  for (const v of lib.venues) for (const n of [v.name, v.id, ...v.aliases]) {
+    if (lib.names.get(core.squash(n)).size > 1) continue;
+    for (const w of ["theory", "systems", "network", "data", "language", "security", "vision"]) assert.ok(run(n + " " + w).skills.some(s => s.venue === v), n + " " + w);
+  }
+});
+test("glued years and glued names", () => {
+  for (const q of ["venue:cvpr2026", "venue:cvpr'26", "venue:cvpr26", "venue:cvpr-2026"]) same(venues(q), ["cvpr"], q);
+  for (const q of ["SIGGRAPH Asia26", "SIGGRAPH Asia-26"]) same(venues(q), ["siggrapha"], q);
+  same(venues("CHI accessibility26"), ["chi-access"]);
+  const multi = lib.venues.filter(v => /\s/.test(v.name));
+  for (const a of multi) for (const sep of ["&", "-"]) for (const q of [a.name + sep + "ICSE", "ICSE" + sep + a.name])
+    for (const id of [a.id, "icse"]) assert.ok(venues(q).includes(id), q + ": " + venues(q));
+});
+test("a field lists its own venues first", () => {
+  for (const [q, area] of [["systems", "systems"], ["theory", "theory"], ["mobile", "networks"], ["network", "networks"], ["security", "security"]]) {
+    const all = venues(q), n = where(v => v.area === area).length;
+    assert.ok(all.slice(0, n).every(id => fixture.get(id).area === area), q + ": " + all);
+  }
+});
+test("a correction replaces that word only", () => {
+  const offers = q => core.suggest(lib, q).map(s => s.query);
+  assert.ok(offers("neurips eurips").includes("neurips NeurIPS"));
+  assert.ok(offers("iclr icl rebuttal").every(q => q.startsWith("iclr ")));
+  assert.ok(offers("\ufb01nal nuerips rebuttal").some(q => /NeurIPS rebuttal/.test(q)));
+  assert.ok(core.unsure(lib, "neuripss") && offers("neuripss").includes("NeurIPS"));
+  for (const q of ["neuri", "cvpr rebuttals", "reviewing", "poster", "A* vision"]) assert.ok(!core.unsure(lib, q), q);
+});
+test("Markdown: a table too big to lay out stays text", () => {
+  const cellsOf = nodes => nodes.flatMap(n => n.t === "table" ? [n.rows.concat([n.head])] : []);
+  for (const s of ["a|".repeat(7500) + "\n|--|\n" + "|\n".repeat(7500), "|" + "a|".repeat(14000) + "\n" + "|a\n".repeat(10000), "|a|b|c|\n".repeat(6000)]) {
+    for (const rows of cellsOf(md.parse(s))) assert.ok(Math.max(...rows.map(r => r.length)) * rows.length <= 10000);
+    assert.ok(md.parse(s).some(n => n.t === "pre"));
+  }
+});
+
+/* ---------- app.js, running ---------- */
+const { browser } = await import(pathToFileURL(join(here, "mini_dom.mjs")).href);
+let copies = 0;
+async function boot(query, prepare) {
+  const b = browser(readFileSync(join(base, "index.html"), "utf8"), "/f/" + query, u => u === "data/index.json" ? JSON.stringify(index)
+    : u.startsWith("library/") && existsSync(join(base, u)) ? readFileSync(join(base, u), "utf8") : null);
+  if (prepare) prepare(b);
+  for (const k of ["document", "location", "history", "localStorage", "window", "matchMedia", "CSS", "navigator", "fetch"]) Object.defineProperty(globalThis, k, { value: b[k], configurable: true, writable: true });
+  const url = t => "data:text/javascript;base64," + Buffer.from(t + "\n//" + copies).toString("base64");
+  copies++;
+  const c = url(asset("core.js")), m = url(asset("markdown.js")), u = url(asset("ui.js").replace("./core.js", c));
+  await import(url(asset("app.js").replace("./core.js", c).replace("./markdown.js", m).replace("./ui.js", u)));
+  const tick = () => new Promise(r => setTimeout(r, 5));
+  await tick();
+  return Object.assign(b, { tick, $: s => b.document.querySelector(s), $$: s => b.document.querySelectorAll(s), heading: () => b.document.getElementById("results-h").textContent });
+}
+test("app: it starts, and each row shows its own ranks", async () => {
+  const b = await boot("");
+  assert.equal(b.heading(), "82 venues, 1,167 skills");
+  for (const id of ["cvpr", "bmvc", "eccv", "corl"]) {
+    const x = await boot("?venue=" + id), tags = x.$$("#results .vrow .tag").map(t => t.textContent), f = fixture.get(id);
+    assert.equal(tags[0], f.core === "other" ? lib.byVenue.get(id).core.short : "CORE " + f.core, id);
+    assert.equal(tags[1], f.ccf === "none" ? "Not in CCF" : "CCF " + f.ccf, id);
+  }
+});
+test("app: each chip writes its own part of the address", async () => {
+  for (const [fk, want] of [["core:A", "?core=A"], ["ccf:B", "?ccf=B"], ["stage:poster", "?stage=poster"], ["area:hci", "?area=hci"], ["kind:journal", "?kind=journal"], ["tag:new-a-star", "?tag=new-a-star"]]) {
+    const b = await boot(""), n = b.$(`[data-fk="${fk}"]`).querySelector(".n").textContent;
+    b.$(`[data-fk="${fk}"]`).click();
+    assert.equal(b.location.search, want);
+    assert.ok(b.heading().replace(",", "").match(/\d+/g).includes(n), fk + ": " + b.heading());
+  }
+});
+test("app: sorting, matches and the pack dialog", async () => {
+  for (const how of Object.keys(core.SORTS)) {
+    const b = await boot("?sort=" + how);
+    assert.equal(b.$("#results .vrow h3").textContent, run("").groups.sort(core.SORTS[how])[0].venue.name, how);
+  }
+  const b = await boot("?q=cvpr rebuttal");
+  assert.deepEqual(b.$$(".stagelink.hit").map(a => a.textContent), ["Author response"]);
+  b.$("#results .btn.main").click();
+  assert.equal(b.$$("#reader .srow").length, 14);
+});
+test("app: the reader opens files in turn, without frontmatter, and closes", async () => {
+  const b = await boot("?q=cvpr&view=skills");
+  b.$('a[data-skill="cvpr-poster"]').click(); await b.tick();
+  const body = () => b.$(".rdbody").textContent;
+  assert.ok(body().includes("Install cvpr-poster") && !body().includes("name: cvpr-poster"));
+  for (const tab of [1, 2, 0]) { b.$$(".rdtabs .seg button")[tab].click(); await b.tick(); assert.ok(!body().startsWith("Loading"), "tab " + tab); }
+  b.$(".rdtop .iconbtn").click();
+  assert.equal(b.location.search, "?q=cvpr&view=skills");
+  assert.equal(b.document.title, "Academic Skills by Venue and Rank | Claude Code Encyclopedia");
+  b.$$("#results button").find(x => x.attrs["aria-label"] === "Copy link to " + lib.byKey.get("skills/cv/cvpr").name).click(); await b.tick();
+  assert.equal(b.stored.get("clip"), "http://x/f/?skill=skills%2Fcv%2Fcvpr");
+});
+test("app: a second tile keeps the search, a tile outside it starts over", async () => {
+  let b = await boot("?q=rebuttal");
+  b.$('.el[data-v="cvpr"]').click(); b.$('.el[data-v="neurips"]').click();
+  assert.equal(b.location.search, "?q=rebuttal&venue=neurips");
+  b = await boot("?area=security"); b.$('.el[data-v="cvpr"]').click();
+  assert.equal(b.location.search, "?venue=cvpr");
+});
+test("app: a search still being typed is kept when a skill opens", async () => {
+  const b = await boot("?q=cvpr&view=skills");
+  b.$("#q").value = "neurips"; b.$("#q").fire("input");
+  b.$('a[data-skill="cvpr-poster"]').click(); await b.tick();
+  b.$(".rdtop .iconbtn").click();
+  assert.equal(b.location.search, "?q=neurips&view=skills");
+});
+test("app: typed while loading behind an open reader is kept on close", async () => {
+  const b = await boot("?q=cvpr&view=skills&skill=cvpr-poster", x => {
+    x.history.replaceState({}, "", "/f/?q=cvpr&view=skills"); x.history.pushState({ skill: "cvpr-poster" }, "", "/f/?q=cvpr&view=skills&skill=cvpr-poster");
+    x.document.getElementById("q").value = "neurips";
+  });
+  b.$(".rdtop .iconbtn").click();
+  assert.equal(b.location.search, "?q=neurips&view=skills");
+});
+test("app: stars survive blocked or full storage, another tab, and nonsense", async () => {
+  for (const broken of [{ setItem() { throw new Error("full"); } }, { setItem() { throw new Error("x"); }, getItem() { throw new Error("x"); } }]) {
+    const b = await boot("?q=cvpr&view=skills", x => Object.assign(x.localStorage, broken));
+    for (const i of [0, 1, 2]) b.$$("#results [data-star]")[i].click();
+    b.$('[data-fk="starred"]').click();
+    assert.equal(b.heading(), "1 venue, 3 skills");
+  }
+  const b = await boot("?q=cvpr&view=skills");
+  b.localStorage.setItem("cce_ac_stars", '["acl-oral"]');
+  b.$$("#results [data-star]")[0].click();
+  assert.equal(JSON.parse(b.stored.get("cce_ac_stars")).length, 2);
+  const row = b.$("#results .srow"); row.focus();
+  b.localStorage.setItem("cce_ac_stars", "[]"); b.emit("storage", { key: "cce_ac_stars" });
+  assert.equal(b.$("#results .srow"), row);
+  assert.equal(b.$$('#results [data-star][aria-pressed="true"]').length, 0);
+  for (const bad of ["5", "{}", "true"]) assert.equal((await boot("", x => x.localStorage.setItem("cce_ac_stars", bad))).heading(), "82 venues, 1,167 skills");
+});
+test("app: a failed index closes the drawer and is announced", async () => {
+  const b = await boot("", x => { const real = x.fetch; x.fetch = async u => { await new Promise(r => setTimeout(r, 1)); x.document.getElementById("menubtn").click(); return { ok: false, status: 500 }; }; });
+  assert.ok(!b.$("#rail").classList.contains("open") && !b.$("main").inert);
+  assert.equal(b.$("#live").textContent, "The library could not be loaded");
+  assert.ok(!b.$("main").contains(b.$("#live")));
+});
+test("app: one-key search only from the page itself", async () => {
+  const b = await boot("");
+  const chip = b.$("#facets .chip"); chip.focus(); chip.fire("keydown", { key: "/" });
+  assert.equal(b.document.activeElement, chip);
+  b.document.body.fire("keydown", { key: "/" });
+  assert.equal(b.document.activeElement.id, "q");
+});
+test("app: an ignored word shows, and a likely slip is questioned", async () => {
+  assert.ok((await boot("?q=neuripss")).$("#note").textContent.includes("NeurIPS"));
+  assert.ok((await boot("?q=cvpr qwertyzxcv")).$("#note").textContent.includes("qwertyzxcv"));
+});
+
 /* ---------- install commands ---------- */
 const FOLDERS = {
   claude: { user: ".claude/skills", project: ".claude/skills" },

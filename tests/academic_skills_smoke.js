@@ -253,6 +253,57 @@ const tests = {
             await done(page, `${width} ${route}`);
         }
     },
+    async 'recheck: tilt, zoom, notes, drawer, forced colours, hostile table'() {
+        let page = await open(HOME + '?area=security', { reducedMotion: 'no-preference' }); await page.ready(); await page.waitForTimeout(1500);
+        const dead = await page.evaluate(async () => {
+            const wrap = document.querySelector('#ptwrap'); wrap.querySelector('.ptable').style.transition = 'none'; let bad = 0;
+            for (const el of wrap.querySelectorAll('.el.off')) for (const [x, y] of [[-2.5, -2], [2.5, 2], [-2.5, 2], [2.5, -2]]) {
+                wrap.style.setProperty('--ry', x); wrap.style.setProperty('--rx', y); el.scrollIntoView({ block: 'center' });
+                const r = el.getBoundingClientRect(), at = document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2);
+                if (!at || !el.contains(at)) bad += 1;
+            }
+            return bad;
+        });
+        same(dead, 0, 'dimmed tiles under a tilted table'); await done(page, 'tilt');
+        page = await open(HOME + '?skill=cvpr-submission', { viewport: { width: 320, height: 256 } }); await page.waitForSelector('.rdbody .prose');
+        await page.$eval('#reader', (r) => { r.scrollTop = 900; }); await page.$eval('.near .btn', (b) => b.click()); await page.waitForTimeout(500);
+        same(await page.$eval('#reader', (r) => r.scrollTop), 0, 'the next file opens at its top'); await done(page, 'zoom');
+        page = await open(HOME + '?q=neurips%20' + 'a1'.repeat(60), { viewport: { width: 320, height: 700 } }); await page.ready();
+        ok(await page.$eval('#note', (n) => n.scrollWidth <= n.clientWidth), 'a long ignored word wraps'); await done(page, 'note');
+        page = await open(HOME, { viewport: { width: 375, height: 700 } }); await page.ready(); await page.click('#menubtn');
+        await page.click('[data-fk="core:A*"]');
+        ok(await page.$eval('#live', (n) => !n.closest('[inert]') && /62 venues/.test(n.textContent)), 'the count is announced with the drawer open');
+        await page.setViewportSize({ width: 360, height: 500 }); await page.waitForTimeout(100);
+        ok(await page.evaluate(() => Math.abs(document.querySelector('#rail').getBoundingClientRect().top - document.querySelector('.bar').getBoundingClientRect().bottom) < 1), 'the drawer follows the bar');
+        await page.fill('#q', 'cvpr'); await page.keyboard.press('Enter');
+        ok(!(await page.$eval('#rail', (r) => r.classList.contains('open'))), 'Enter closes the drawer'); await done(page, 'drawer');
+        page = await open(HOME, { viewport: { width: 375, height: 700 } }, (p) => p.route('**/assets/app.js', async (r) => { await new Promise((f) => setTimeout(f, 700)); await r.continue(); }).then(() => p.addInitScript(() => { window.cls = 0; new PerformanceObserver((l) => l.getEntries().forEach((e) => { window.cls += e.value; })).observe({ type: 'layout-shift', buffered: true }); })));
+        await page.ready(); ok(await page.evaluate(() => window.cls) < 0.1, 'phones do not fold the table after painting it'); await done(page, 'fold');
+        for (const colorScheme of ['light', 'dark']) {
+            page = await open(HOME + '?q=cvpr', { colorScheme }); await page.ready();
+            const low = await page.evaluate(() => {
+                const ctx = document.createElement('canvas').getContext('2d', { willReadFrequently: true });
+                const rgb = (c) => { ctx.clearRect(0, 0, 1, 1); ctx.fillStyle = c; ctx.fillRect(0, 0, 1, 1); return [...ctx.getImageData(0, 0, 1, 1).data]; };
+                const lum = (c) => { const [r, g, b] = rgb(c).map((x) => { x /= 255; return x <= 0.03928 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4; }); return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
+                document.querySelectorAll('.el').forEach((e) => { e.style.transition = 'none'; e.classList.remove('off'); });
+                const bg = lum(getComputedStyle(document.body).backgroundColor);
+                return [...document.querySelectorAll('.el, .pill')].filter((e) => { const l = lum(getComputedStyle(e).borderTopColor); return (Math.max(l, bg) + 0.05) / (Math.min(l, bg) + 0.05) < 3; }).map((e) => e.dataset.v || e.textContent);
+            });
+            same(low, [], `${colorScheme}: tile borders under 3:1`); await done(page, `contrast ${colorScheme}`);
+        }
+        page = await open(HOME + '?area=security', { forcedColors: 'active' }); await page.ready();
+        const look = (s) => page.$eval(s, (n) => { const c = getComputedStyle(n); return [c.borderTopStyle, c.borderTopWidth, c.borderTopColor, c.color].join(); });
+        ok(await look('.el[data-v="ccs"]') !== await look('.el[data-v="cvpr"]'), 'forced colours: a dimmed tile differs');
+        ok(await look('.ptkey .k1 i') !== await look('.ptkey .k2 i'), 'forced colours: the key differs'); await done(page, 'forced colours');
+        for (const body of ['a|'.repeat(14400) + '\n|--|\n' + '|\n'.repeat(14400), '|' + 'a|'.repeat(14000) + '\n' + '|a\n'.repeat(10000)]) {
+            page = await open(HOME + '?skill=cvpr-oral', {}, (p) => p.route('**/cvpr-oral/SKILL.md', (r) => r.fulfill({ body: '---\nname: x\n---\n' + body })));
+            await page.waitForSelector('.rdbody .prose pre', { timeout: 8000 }); await done(page, 'hostile table');
+        }
+        page = await open(HOME, { javaScriptEnabled: false });
+        ok(!(await page.isVisible('.skip')), 'no skip link to a hidden heading'); await page.goto(BASE + HOME + 'venues/icra/');
+        ok(!(await page.isVisible('a:text-is("Folder")')), 'no Folder button without JavaScript');
+        ok(await page.$eval('.skip', (n) => getComputedStyle(n).display !== 'none'), 'venue pages keep their skip link'); await page.context().close();
+    },
     async 'small screens and zoom: the reader can be read'() {
         const page = await open(HOME + '?skill=cvpr-submission', { viewport: { width: 320, height: 256 } }); await page.waitForSelector('.rdbody .prose');
         await page.$eval('.rdbody .prose', (n) => n.scrollIntoView());
@@ -276,6 +327,11 @@ const tests = {
     async 'encyclopedia: venues are found and do not swamp commands'() {
         const page = await open('/claude-code-encyclopedia/'); await page.waitForFunction(() => !document.querySelector('[data-fam="sk"]').disabled && !document.querySelector('[data-fam="gh"]').disabled);
         const rows = async (q) => { await page.fill('#q', q); await page.waitForTimeout(160); return page.$$eval('#results .row', (n) => n.map((x) => x.id)); };
+        const ven = async (q) => (await rows(q)).filter((id) => id.startsWith('sk-') && !id.startsWith('sk-shared'));
+        for (const [q, n] of [['nlp', 5], ['ml', 4], ['deep learning', 4], ['a11y', 11], ['se', 6], ['ir', 8], ['ai', 4], ['ccf a or ccf b', 64], ['A* or A', 73], ['core a* or a', 73], ['core a or b', 11], ['ccf a or b', 64], ['not in ccf', 13], ['core 2026 a*', 62], ['cvpr iccv', 2], ['cvpr, eccv', 2], ['chi or uist', 3]])
+            same((await ven(q)).length, n, `encyclopedia: ${q}`);
+        for (const [q, id] of [['ACL Rolling Review', 'arr'], ['chi-access', 'chi-access'], ['CHI accessibility', 'chi-access'], ['International Conference on Machine Learning', 'icml'], ['IEEE/ACM International Conference on Software Engineering', 'icse'], ['ACM Symposium on Theory of Computing', 'stoc']])
+            same((await ven(q))[0], 'sk-' + id, `encyclopedia first: ${q}`);
         for (const q of ['review', 'plan', 'commit', 'workflow', 'submit', 'template', 'release', 'auth', 'format', 'checklist', 'schedule', 'artifact', 'search', 'text', 'gh pr'])
             ok((await rows(q)).filter((id) => id.startsWith('sk-') && !id.startsWith('sk-shared')).length <= 4, `${q}: venues stay out of it`);
         for (const [q, id] of [['cvpr', 'sk-cvpr'], ['CHI', 'sk-chi'], ['micro', 'sk-micro'], ['acl', 'sk-acl'], ['ieee s&p', 'sk-sp'], ['nips', 'sk-neurips'], ['cvpr rebuttal', 'sk-cvpr'], ['the web conference', 'sk-www'], ['cvpr 2026', 'sk-cvpr']])
@@ -310,6 +366,19 @@ const tests = {
         ok(await phone.evaluate(() => { const r = document.querySelector('#menubtn').getBoundingClientRect(); return document.elementFromPoint(r.x + 5, r.y + 5).closest('#menubtn'); }), 'the open drawer leaves its button reachable');
         await phone.click('#menubtn');
         await done(phone, 'encyclopedia phone');
+        const drawer = await open('/claude-code-encyclopedia/', { viewport: { width: 834, height: 1194 } });
+        await drawer.waitForTimeout(400);
+        await drawer.click('#menubtn'); await drawer.focus('#rail button'); await drawer.keyboard.press('Escape');
+        same(await drawer.focusId(), 'menubtn', 'Escape in the drawer returns focus');
+        await drawer.setViewportSize({ width: 1194, height: 834 });
+        same(await drawer.$eval('#rail', (n) => n.style.top), '', 'a closed drawer leaves no position behind');
+        await done(drawer, 'encyclopedia drawer');
+        for (const bad of ['{}', '5', 'true']) {
+            const broken = await open('/claude-code-encyclopedia/', {}, (p) => p.addInitScript((v) => localStorage.setItem('cce_stars', v), bad));
+            await broken.waitForTimeout(300);
+            ok(Number(await broken.text('#shown')) > 100, `stars ${bad}`);
+            await done(broken, `stars ${bad}`);
+        }
     },
 };
 

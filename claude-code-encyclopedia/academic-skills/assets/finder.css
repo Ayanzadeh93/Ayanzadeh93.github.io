@@ -134,21 +134,21 @@ kbd{font-family:var(--mono);font-size:10.5px;line-height:1;padding:4px 5px;borde
 .ptcol.wide{grid-column:span 2;grid-template-columns:repeat(2,minmax(0,1fr));align-content:start}
 .ptcol.wide h2{grid-column:1/-1}
 .ptcol h2{margin:0 0 2px;font:600 10.5px/1.25 var(--mono);letter-spacing:.02em;color:var(--muted);min-height:27px;display:flex;align-items:flex-end}
-.el{--z:0px;position:relative;display:grid;align-content:space-between;min-height:54px;padding:5px 7px 6px;border-radius:8px;
-  border:1px solid var(--border-strong);background:var(--surface);color:var(--text);overflow:hidden;container-type:inline-size;
+.el{--z:1px;position:relative;display:grid;align-content:space-between;min-height:54px;padding:5px 7px 6px;border-radius:8px;
+  border:1px solid var(--control);background:var(--surface);color:var(--text);overflow:hidden;container-type:inline-size;
   transform:translateZ(var(--z));transition:transform .28s cubic-bezier(.2,.8,.2,1),border-color .15s,background-color .15s}
 .el:hover{text-decoration:none;border-color:var(--accent);transform:translateZ(calc(var(--z) + 10px))}
 .el-top{display:flex;justify-content:space-between;gap:3px;font:500 9.5px/1.2 var(--mono);color:var(--muted);white-space:nowrap}
 .el-top i{font-style:normal}
 /* --c is the longest word's length, so no name breaks inside a word. */
 .el b{font:600 13px/1.12 var(--mono);font-size:min(13px,calc(100cqi / (var(--c,8) * .585)));letter-spacing:-.035em;overflow-wrap:anywhere}
-.el[data-core="A*"]{--z:9px;background:var(--accent-soft);border-color:var(--accent-line)}
+.el[data-core="A*"]{--z:9px;background:var(--accent-soft);border-color:color-mix(in srgb,var(--accent) 78%,var(--bg))}
 .el[data-core="A*"] .el-top i:first-child{color:var(--accent);font-weight:600}
-.el[data-core="A"]{--z:4px;background:var(--codex-soft);border-color:var(--codex-line)}
+.el[data-core="A"]{--z:4px;background:var(--codex-soft);border-color:color-mix(in srgb,var(--codex) 80%,var(--bg))}
 .el[data-core="A"] .el-top i:first-child{color:var(--codex);font-weight:600}
 .el[data-core="other"]{border-style:dashed}
 /* Outside the current search: flat and quiet, still readable and still a link. */
-.el.off{background:none;border-color:var(--border);transform:none}
+.el.off{background:none;border-color:var(--border-strong);transform:translateZ(1px)}
 .el.off b,.el.off .el-top i,.el.off .el-top i:first-child{color:var(--muted);font-weight:500}
 .el.off:hover{border-color:var(--accent);transform:translateZ(10px)}
 .el.pick{outline:2px solid var(--accent);outline-offset:1px}
@@ -197,9 +197,9 @@ main{padding:22px 30px 100px;min-width:0}
 select{height:34px;padding:0 8px;border:1px solid var(--control);border-radius:8px;background:var(--surface);color:var(--text);font:500 12.5px var(--mono)}
 .active{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}
 .active:empty{display:none}
-.note{margin:0 0 14px;font-size:13.5px;color:var(--text-2)}
+.note{overflow-wrap:anywhere;margin:0 0 14px;font-size:13.5px;color:var(--text-2)}
 .note .chips{display:inline-flex;align-items:center;vertical-align:middle;margin:2px 8px}
-.pill{display:inline-flex;align-items:center;gap:7px;min-height:30px;padding:3px 10px;border:1px solid var(--accent-line);border-radius:99px;
+.pill{display:inline-flex;align-items:center;gap:7px;min-height:30px;padding:3px 10px;border:1px solid var(--accent);border-radius:99px;
   background:var(--accent-soft);color:var(--accent);font:500 12px var(--mono)}
 .pill:hover{border-color:var(--accent)}
 .pill.clear{background:none;border-color:var(--control);color:var(--text-2)}
@@ -248,7 +248,7 @@ select{height:34px;padding:0 8px;border:1px solid var(--control);border-radius:8
 .srow .rowtools{grid-row:1 / span 3;grid-column:2;display:flex;gap:6px;position:relative;z-index:1;align-self:start}
 .minibtn{width:34px;height:34px;display:grid;place-items:center;border:1px solid var(--control);border-radius:8px;background:var(--surface);color:var(--muted)}
 .minibtn:hover{color:var(--accent);border-color:var(--accent)}
-.minibtn[aria-pressed="true"]{color:var(--accent);border-color:var(--accent-line);background:var(--accent-soft)}
+.minibtn[aria-pressed="true"]{color:var(--accent);border-color:var(--accent);background:var(--accent-soft)}
 .more{display:flex;justify-content:center;padding:22px 0}
 mark{background:var(--accent-soft);color:inherit;border-radius:3px;box-shadow:0 0 0 1px var(--accent-line)}
 
@@ -345,7 +345,7 @@ footer a{color:var(--text-2)}
 
 @media (max-height:480px){#reader[open]{display:block;overflow-y:auto}.rdbody{overflow:visible}}
 /* Without JavaScript: show only what works. */
-html:not(.js) :is(#menubtn,.searchwrap,#themebtn,.tries,.status,#install){display:none}
+html:not(.js) :is(.skip[href="#results-h"],.needsjs,#menubtn,.searchwrap,#themebtn,.tries,.status,#install){display:none}
 
 @media (max-width:1180px){
   .ptable{display:block;transform:none!important}
@@ -368,6 +368,8 @@ html:not(.js) :is(#menubtn,.searchwrap,#themebtn,.tries,.status,#install){displa
   main{padding:20px 18px 90px}
   .scene-in{padding:26px 18px 22px}
 }
+/* Phones: folded from the first paint, before the script can do it. */
+@media (max-width:720px){html.js #ptbox:not(.wired)>:not(summary){display:none}}
 @media (max-width:720px){
   .ptbox>summary{display:flex;align-items:center;justify-content:space-between;min-height:48px;padding:8px 14px;border:1px solid var(--control);
     border-radius:10px;background:var(--surface);font:600 14px var(--mono);cursor:pointer;list-style:none}
@@ -404,5 +406,11 @@ html:not(.js) :is(#menubtn,.searchwrap,#themebtn,.tries,.status,#install){displa
     forced-color-adjust:none;background:Highlight;color:HighlightText}
   .chip[aria-pressed="true"] .n,.opt[aria-pressed="true"] .n{color:HighlightText}
   .ptkey i,.el{border-width:2px}
+  .ptkey .k1 i{border-width:4px}
+  .ptkey .k2 i{border-style:double;border-width:4px}
+  .el[data-core="A*"]{border-width:4px}
+  .el[data-core="A"]{border-style:double;border-width:4px}
+  .el.off{border:1px solid GrayText}
+  .el.off b,.el.off .el-top i,.el.off .el-top i:first-child{color:GrayText;font-weight:400}
 }
 @media print{.bar,.rail,.layer,.toast,.vtools,.rowtools{display:none!important}.shell{display:block}}

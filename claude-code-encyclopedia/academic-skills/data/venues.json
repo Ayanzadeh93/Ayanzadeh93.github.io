@@ -1201,6 +1201,7 @@
       "field": "Robotics",
       "kind": "conference",
       "call": "https://www.ieee-ras.org/",
+      "site": "https://2027.ieee-icra.org/",
       "core": {
         "status": "ranked",
         "rank": "A*",
@@ -1977,6 +1978,7 @@
       "field": "Computer networks",
       "kind": "conference",
       "call": "https://www.sigcomm.org/",
+      "site": "https://conferences.sigcomm.org/sigcomm/2027/",
       "core": {
         "status": "ranked",
         "rank": "A*",
@@ -2058,6 +2060,7 @@
       "field": "Information retrieval",
       "kind": "conference",
       "call": "https://sigir.org/",
+      "site": "https://sigir2027.org/",
       "core": {
         "status": "ranked",
         "rank": "A*",
@@ -2087,6 +2090,7 @@
       "field": "Performance",
       "kind": "conference",
       "call": "https://www.sigmetrics.org/",
+      "site": "https://www.sigmetrics.org/sigmetrics2027/",
       "core": {
         "status": "ranked",
         "rank": "A*",
@@ -2200,6 +2204,7 @@
       "field": "Operating systems",
       "kind": "conference",
       "call": "https://sigops.org/",
+      "site": "https://sigops.org/s/conferences/sosp/2026/",
       "core": {
         "status": "ranked",
         "rank": "A*",

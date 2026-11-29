@@ -15,6 +15,12 @@ export function splitFrontmatter(text) {
    the same text over and over, and nesting stops at a fixed depth. */
 const MAX_DEPTH = 40;
 
+/* Laying out a huge table can take the tab down, so it is shown as it was typed. */
+const tooBig = rows => {
+  const widest = rows.reduce((n, row) => Math.max(n, row.length), 0);
+  return widest > 64 || widest * rows.length > 10000;
+};
+
 /* ---------- inline ---------- */
 /* The end of a code span: the next run of exactly n backticks. */
 function closeTicks(text, from, n) {
@@ -126,10 +132,13 @@ function blocks(lines, depth) {
       out.push({ t: "h", n: m[1].length, c: inline(heading(m[2])) }); i++; continue;
     }
     if (/^\s*([-*_])(\s*\1){2,}\s*$/.test(line)) { out.push({ t: "hr" }); i++; continue; }
+    const from = i;
+    const asTyped = () => out.push({ t: "pre", lang: "", v: lines.slice(from, i).join("\n") });
     if (line.includes("|") && i + 1 < lines.length && isRule(lines[i + 1])) {
       const head = cells(line), rows = [];
       i += 2;
       while (i < lines.length && lines[i].trim() && lines[i].includes("|")) { rows.push(cells(lines[i])); i++; }
+      if (tooBig([head].concat(rows))) { asTyped(); continue; }
       out.push({ t: "table", head: head.map(inline), rows: rows.map(row => row.map(inline)) });
       continue;
     }
@@ -137,6 +146,7 @@ function blocks(lines, depth) {
       /* Pipe rows cut off from their header by a paragraph: still a table. */
       const rows = [];
       while (i < lines.length && lines[i].trim().startsWith("|")) { if (!isRule(lines[i])) rows.push(cells(lines[i])); i++; }
+      if (tooBig(rows)) { asTyped(); continue; }
       out.push({ t: "table", head: [], rows: rows.map(row => row.map(inline)) });
       continue;
     }

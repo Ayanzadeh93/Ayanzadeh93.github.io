@@ -1,86 +1,86 @@
 # The year columns (CORE exports, joined on the portal row id) and the ccf columns (7th edition PDF) were read
-# again, separately from data/venues.json. Whether a venue has a history at all, its name, area, kind and length
-# columns are frozen copies of the site's own data: they catch an accidental edit, not a mistake made at the start.
-id	name	area	kind	2018	2020	2021	2023	2026	ccf	ccf_page	length
-3dv	3DV	vision	conference	-	-	-	-	-	C	49	live
-aaai	AAAI	ai	conference	A*	A*	A*	A*	A*	A	57	stored
-acl	ACL	nlp	conference	A*	A*	A*	A*	A*	A	57	stored
-acmmm	ACM Multimedia	vision	conference	A*	A*	A*	A*	A*	A	47	stored
-arr	ARR	nlp	process	-	-	-	-	-	-	-	stored
-ase	ASE	plse	conference	A	A	A*	A*	A*	A	27	stored
-asplos	ASPLOS	systems	conference	A*	A*	A*	A*	A*	A	5	stored
-assets	ASSETS	hci	conference	-	-	A	A	A	C	66	stored
-bmvc	BMVC	vision	conference	-	-	-	A	A	C	59	live
-cav	CAV	plse	conference	A*	A*	A*	A*	A*	A	41	stored
-ccs	CCS	security	conference	A*	A*	A*	A*	A*	A	20	live
-chi	CHI	hci	conference	A*	A*	A*	A*	A*	A	64	stored
-chi-access	CHI accessibility	hci	subset	-	-	-	-	-	-	-	live
-colt	COLT	ml	conference	A*	A*	A*	A*	A*	B	58	stored
-corl	CoRL	robotics	conference	-	-	-	Unranked	Unranked	-	-	stored
-crypto	CRYPTO	security	conference	A*	A*	A*	A*	A*	A	20	live
-cscw	CSCW	hci	conference	A	A	A	A	A	A	64	live
-cvpr	CVPR	vision	conference	A*	A*	A*	A*	A*	A	57	stored
-dac	DAC	systems	conference	A	-	-	TBR	A*	A	5	live
-dis	DIS	hci	conference	B	B	A	A	A	C	66	live
-eacl	EACL	nlp	conference	A	A	A	A	A	-	-	stored
-ec	EC	theory	conference	A*	A*	A*	A*	A*	-	-	stored
-eccv	ECCV	vision	conference	A	A	A*	A*	A*	B	58	stored
-emnlp	EMNLP	nlp	conference	A	A	A	A*	A*	B	58	stored
-eurocrypt	Eurocrypt	security	conference	A*	A*	A*	A*	A*	A	20	stored
-facct	FAccT	hci	conference	-	-	-	-	-	-	-	stored
-focs	FOCS	theory	conference	A*	A*	A*	A*	A*	A	41	stored
-fse	FSE	plse	conference	A*	A*	A*	A*	A*	A	27	live
-hpca	HPCA	systems	conference	A*	A*	A*	A*	A*	A	5	stored
-hri	HRI	robotics	conference	-	-	-	A	A*	-	-	stored
-icalp	ICALP	theory	conference	A	A	A	A	A*	B	42	stored
-icaps	ICAPS	ai	conference	A*	A*	A*	A*	A*	B	58	stored
-iccv	ICCV	vision	conference	A*	A*	A*	A*	A*	A	57	stored
-icde	ICDE	data	conference	A*	A*	A*	A*	A*	A	35	live
-icdm	ICDM	data	conference	A*	A*	A*	A*	A*	B	36	live
-iclr	ICLR	ml	conference	-	-	A*	A*	A*	A	57	stored
-icml	ICML	ml	conference	A*	A*	A*	A*	A*	A	57	stored
-icra	ICRA	robotics	conference	B	B	B (needs review)	A*	A*	B	58	live
-icse	ICSE	plse	conference	A*	A*	A*	A*	A*	A	27	stored
-ijcai	IJCAI	ai	conference	A*	A*	A*	A*	A*	B	58	live
-imwut	IMWUT	hci	journal	-	-	-	-	-	-	-	stored
-infocom	INFOCOM	networks	conference	A*	A*	A*	A*	A*	A	13	live
-iros	IROS	robotics	conference	A	A	A	A	A	C	59	stored
-isca	ISCA	systems	conference	A*	A*	A*	A*	A*	A	5	stored
-ismar	ISMAR	graphics	conference	A*	A*	A*	A*	A*	B	48	live
-iui	IUI	hci	conference	A	A	A	A	A	B	65	live
-kdd	KDD	data	conference	A*	A*	A*	A*	A*	A	35	stored
-kr	KR	ai	conference	A*	A*	A*	A*	A*	B	58	live
-lics	LICS	theory	conference	A*	A*	A*	A*	A*	A	41	live
-miccai	MICCAI	vision	conference	A	A	A	A	A	B	71	stored
-micro	MICRO	systems	conference	A	-	-	TBR	A*	A	5	live
-mobicom	MobiCom	networks	conference	A*	A*	A*	A*	A*	A	13	live
-naacl	NAACL	nlp	conference	A	A	A	A	A	B	58	stored
-ndss	NDSS	security	conference	A*	A*	A*	A*	A*	A	20	live
-neurips	NeurIPS	ml	conference	A*	A*	A*	A*	A*	A	57	stored
-osdi	OSDI	systems	conference	A*	A*	A*	A*	A*	A	27	stored
-percom	PerCom	networks	conference	A*	A*	A*	A*	A*	B	65	live
-pldi	PLDI	plse	conference	A*	A*	A*	A*	A*	A	27	live
-podc	PODC	theory	conference	A*	A*	A*	A*	A*	B	6	live
-pods	PODS	data	conference	A*	A*	A*	A*	A*	B	36	live
-popl	POPL	plse	conference	A*	A*	A*	A*	A*	A	27	live
-rss	RSS	robotics	conference	A*	-	-	TBR	-	-	-	stored
-sigcomm	SIGCOMM	networks	conference	A*	A*	A*	A*	A*	A	13	live
-siggraph	SIGGRAPH	graphics	conference	A*	A*	A*	A*	A*	A	47	stored
-siggrapha	SIGGRAPH Asia	graphics	conference	journal published	journal published	journal published	journal published	A*	-	-	live
-sigir	SIGIR	data	conference	A*	A*	A*	A*	A*	A	35	live
-sigmetrics	SIGMETRICS	systems	conference	A*	A*	A*	A*	A*	B	7	live
-sigmod	SIGMOD	data	conference	A*	A*	A*	A*	A*	A	35	stored
-socg	SoCG	theory	conference	A	A	A	A	A*	B	42	live
-soda	SODA	theory	conference	A*	A*	A*	A*	A*	A	41	live
-sosp	SOSP	systems	conference	A*	A*	A*	A*	A*	A	27	live
-sp	IEEE S&P	security	conference	A*	A*	A*	A*	A*	A	20	live
-stoc	STOC	theory	conference	A*	A*	A*	A*	A*	A	41	live
-taccess	TACCESS	hci	journal	-	-	-	-	-	-	-	live
-uist	UIST	hci	conference	A	A	A*	A*	A*	A	64	live
-usenix-security	USENIX Security	security	conference	A*	A*	A*	A*	A*	A	20	live
-vis	IEEE VIS	graphics	conference	A	A	A	A	A	A	47	stored
-vldb	VLDB	data	conference	A*	A*	A*	A*	A*	A	35	stored
-vr	IEEE VR	graphics	conference	A	A	A*	A*	A*	A	47	live
-w4a	W4A	hci	conference	-	-	-	-	-	-	-	live
-wacv	WACV	vision	conference	A	A	A	A	A	-	-	live
-www	The Web Conference	data	conference	A*	A*	A*	A*	A*	A	70	live
+# again, separately from data/venues.json. Whether a venue has a history at all, its name, area, kind, length
+# and every column after it are frozen copies of the site's own data: they catch an accidental edit, not a mistake made at the start.
+id	name	area	kind	2018	2020	2021	2023	2026	ccf	ccf_page	length	full_name	field	core_title	page
+3dv	3DV	vision	conference	-	-	-	-	-	C	49	live	International Conference on 3D Vision	Computer vision	-	https://3dvconf.github.io/2026/
+aaai	AAAI	ai	conference	A*	A*	A*	A*	A*	A	57	stored	AAAI Conference on Artificial Intelligence	Artificial intelligence	National Conference of the American Association for Artificial Intelligence	https://aaai.org/conference/aaai/aaai-27/submission-instructions/
+acl	ACL	nlp	conference	A*	A*	A*	A*	A*	A	57	stored	Annual Meeting of the Association for Computational Linguistics	Natural language processing	Association for Computational Linguistics	https://2026.aclweb.org/calls/main_conference_papers/
+acmmm	ACM Multimedia	vision	conference	A*	A*	A*	A*	A*	A	47	stored	ACM International Conference on Multimedia	Multimedia	ACM Multimedia	https://2026.acmmm.org/site/author-instructions.html
+arr	ARR	nlp	process	-	-	-	-	-	-	-	stored	ACL Rolling Review	NLP review process	-	https://aclrollingreview.org/cfp
+ase	ASE	plse	conference	A	A	A*	A*	A*	A	27	stored	IEEE/ACM International Conference on Automated Software Engineering	Software engineering	Automated Software Engineering Conference	https://conf.researchr.org/track/ase-2026/ase-2026-submission-instructions-and-policies
+asplos	ASPLOS	systems	conference	A*	A*	A*	A*	A*	A	5	stored	ACM International Conference on Architectural Support for Programming Languages and Operating Systems	Computer systems	Architectural Support for Programming Languages and Operating Systems	https://www.asplos-conference.org/asplos2026/cfp/
+assets	ASSETS	hci	conference	-	-	A	A	A	C	66	stored	International ACM SIGACCESS Conference on Computers and Accessibility	Accessibility	International ACM SIGACCESS Conference on Computers and Accessibility	https://assets27.sigaccess.org/
+bmvc	BMVC	vision	conference	-	-	-	A	A	C	59	live	British Machine Vision Conference	Computer vision	British Machine Vision Conference	https://bmvc2026.bmva.org/
+cav	CAV	plse	conference	A*	A*	A*	A*	A*	A	41	stored	International Conference on Computer Aided Verification	Formal verification	Computer Aided Verification	http://conferences.i-cav.org/2026/cfp/
+ccs	CCS	security	conference	A*	A*	A*	A*	A*	A	20	live	ACM SIGSAC Conference on Computer and Communications Security	Security	ACM Conference on Computer and Communications Security	https://www.sigsac.org/ccs/CCS2026/
+chi	CHI	hci	conference	A*	A*	A*	A*	A*	A	64	stored	ACM CHI Conference on Human Factors in Computing Systems	Human-computer interaction	International Conference on Human Factors in Computing Systems	https://chi.acm.org/
+chi-access	CHI accessibility	hci	subset	-	-	-	-	-	-	-	live	CHI accessibility subcommittee	Accessibility at CHI	-	https://chi.acm.org/
+colt	COLT	ml	conference	A*	A*	A*	A*	A*	B	58	stored	Conference on Learning Theory	Learning theory	Conference on Learning Theory	https://learningtheory.org/colt2026/cfp.html
+corl	CoRL	robotics	conference	-	-	-	Unranked	Unranked	-	-	stored	Conference on Robot Learning	Robot learning	-	https://sites.google.com/corl.org/corl2026/contributions/instruction-for-authors
+crypto	CRYPTO	security	conference	A*	A*	A*	A*	A*	A	20	live	Annual International Cryptology Conference	Cryptography	Advances in Cryptology	https://crypto.iacr.org/
+cscw	CSCW	hci	conference	A	A	A	A	A	A	64	live	ACM SIGCHI Conference on Computer-Supported Cooperative Work & Social Computing	Human-computer interaction	ACM Conference on Computer Supported Cooperative Work	https://cscw.acm.org/
+cvpr	CVPR	vision	conference	A*	A*	A*	A*	A*	A	57	stored	IEEE/CVF Conference on Computer Vision and Pattern Recognition	Computer vision	IEEE Conference on Computer Vision and Pattern Recognition	https://cvpr.thecvf.com/Conferences/2026/AuthorGuidelines
+dac	DAC	systems	conference	A	-	-	TBR	A*	A	5	live	DAC: The Chips to Systems Conference (Design Automation Conference)	Design automation	Design Automation Conf	https://www.dac.com/
+dis	DIS	hci	conference	B	B	A	A	A	C	66	live	ACM Conference on Designing Interactive Systems	Human-computer interaction	Designing Interactive Systems	https://dis.acm.org/
+eacl	EACL	nlp	conference	A	A	A	A	A	-	-	stored	Conference of the European Chapter of the Association for Computational Linguistics	Natural language processing	European Association for Computational Linguistics	https://aclrollingreview.org/cfp
+ec	EC	theory	conference	A*	A*	A*	A*	A*	-	-	stored	ACM Conference on Economics and Computation	Economics and computation	ACM Conference on Economics and Computation	https://ec26.sigecom.org/call-for-contributions-acm/papers/
+eccv	ECCV	vision	conference	A	A	A*	A*	A*	B	58	stored	European Conference on Computer Vision	Computer vision	European Conference on Computer Vision	https://eccv.ecva.net/Conferences/2026/SubmissionPolicies
+emnlp	EMNLP	nlp	conference	A	A	A	A*	A*	B	58	stored	Conference on Empirical Methods in Natural Language Processing	Natural language processing	Empirical Methods in Natural Language Processing	https://2025.emnlp.org/calls/main_conference_papers/
+eurocrypt	Eurocrypt	security	conference	A*	A*	A*	A*	A*	A	20	stored	Annual International Conference on the Theory and Applications of Cryptographic Techniques	Cryptography	International Conference on the Theory and Application of Cryptographic Techniques	https://eurocrypt.iacr.org/2026/callforpapers.php
+facct	FAccT	hci	conference	-	-	-	-	-	-	-	stored	ACM Conference on Fairness, Accountability, and Transparency	Fairness and accountability	-	https://fatconference.org/2026/authorguide.html
+focs	FOCS	theory	conference	A*	A*	A*	A*	A*	A	41	stored	IEEE Symposium on Foundations of Computer Science	Theory	IEEE Symposium on Foundations of Computer Science	https://sanjeevkhanna.org/FOCS2026_CFP.html
+fse	FSE	plse	conference	A*	A*	A*	A*	A*	A	27	live	ACM International Conference on the Foundations of Software Engineering	Software engineering	ACM International Conference on the Foundations of Software Engineering (was ESEC/FSE, changed 2024; duplicate previously listed as ESEC, removed from DB)	https://conf.researchr.org/track/fse-2026/fse-2026-how-to-submit
+hpca	HPCA	systems	conference	A*	A*	A*	A*	A*	A	5	stored	IEEE International Symposium on High-Performance Computer Architecture	Computer architecture	International Symposium on High Performance Computer Architecture	https://conf.researchr.org/track/hpca-2027/hpca-2027-main-conference
+hri	HRI	robotics	conference	-	-	-	A	A*	-	-	stored	ACM/IEEE International Conference on Human-Robot Interaction	Human-robot interaction	ACM/IEEE International Conference on Human-Robot Interaction	https://humanrobotinteraction.org/2026/full-papers/
+icalp	ICALP	theory	conference	A	A	A	A	A*	B	42	stored	International Colloquium on Automata, Languages, and Programming	Theory	International Colloquium on Automata Languages and Programming	https://icalppodcspaa2026.cs.rhul.ac.uk/icalp-cfp
+icaps	ICAPS	ai	conference	A*	A*	A*	A*	A*	B	58	stored	International Conference on Automated Planning and Scheduling	Planning	International Conference on Automated Planning and Scheduling	https://icaps27.icaps-conference.org/calls/cfp/
+iccv	ICCV	vision	conference	A*	A*	A*	A*	A*	A	57	stored	IEEE/CVF International Conference on Computer Vision	Computer vision	IEEE International Conference on Computer Vision	https://iccv.thecvf.com/Conferences/2025/AuthorGuidelines
+icde	ICDE	data	conference	A*	A*	A*	A*	A*	A	35	live	IEEE International Conference on Data Engineering	Data engineering	International Conference on Data Engineering	https://icde2026.github.io/
+icdm	ICDM	data	conference	A*	A*	A*	A*	A*	B	36	live	IEEE International Conference on Data Mining	Data mining	IEEE International Conference on Data Mining	https://icdm2026.neu.edu.cn/
+iclr	ICLR	ml	conference	-	-	A*	A*	A*	A	57	stored	International Conference on Learning Representations	Machine learning	International Conference on Learning Representations	https://iclr.cc/Conferences/2026/AuthorGuide
+icml	ICML	ml	conference	A*	A*	A*	A*	A*	A	57	stored	International Conference on Machine Learning	Machine learning	International Conference on Machine Learning	https://icml.cc/Conferences/2026/AuthorInstructions
+icra	ICRA	robotics	conference	B	B	B (needs review)	A*	A*	B	58	live	IEEE International Conference on Robotics and Automation	Robotics	IEEE International Conference on Robotics and Automation	https://2027.ieee-icra.org/
+icse	ICSE	plse	conference	A*	A*	A*	A*	A*	A	27	stored	IEEE/ACM International Conference on Software Engineering	Software engineering	International Conference on Software Engineering	https://conf.researchr.org/track/icse-2026/icse-2026-research-track
+ijcai	IJCAI	ai	conference	A*	A*	A*	A*	A*	B	58	live	International Joint Conference on Artificial Intelligence	Artificial intelligence	International Joint Conference on Artificial Intelligence	https://www.ijcai.org/
+imwut	IMWUT	hci	journal	-	-	-	-	-	-	-	stored	Proceedings of the ACM on Interactive, Mobile, Wearable and Ubiquitous Technologies	Ubiquitous computing	-	https://dl.acm.org/journal/imwut/author-guidelines
+infocom	INFOCOM	networks	conference	A*	A*	A*	A*	A*	A	13	live	IEEE International Conference on Computer Communications	Computer networks	IEEE International Conference on Computer Communications	https://www.ieee-infocom.org/
+iros	IROS	robotics	conference	A	A	A	A	A	C	59	stored	IEEE/RSJ International Conference on Intelligent Robots and Systems	Robotics	IEEE/RSJ International Conference on Intelligent Robots and Systems	https://2026.ieee-iros.org/contribute/call-for-papers/
+isca	ISCA	systems	conference	A*	A*	A*	A*	A*	A	5	stored	ACM/IEEE International Symposium on Computer Architecture	Computer architecture	ACM International Symposium on Computer Architecture	https://iscaconf.org/isca2026/submit/guidelines.php
+ismar	ISMAR	graphics	conference	A*	A*	A*	A*	A*	B	48	live	IEEE International Symposium on Mixed and Augmented Reality	Mixed reality	IEEE/ACM International Symposium on Mixed and Augmented Reality	https://www.ieeeismar.net/
+iui	IUI	hci	conference	A	A	A	A	A	B	65	live	ACM Conference on Intelligent User Interfaces	Human-computer interaction	International Conference on Intelligent User Interfaces	https://iui.acm.org/
+kdd	KDD	data	conference	A*	A*	A*	A*	A*	A	35	stored	ACM SIGKDD Conference on Knowledge Discovery and Data Mining	Data mining	ACM International Conference on Knowledge Discovery and Data Mining	https://kdd2026.kdd.org/research-track-call-for-papers/
+kr	KR	ai	conference	A*	A*	A*	A*	A*	B	58	live	International Conference on Principles of Knowledge Representation and Reasoning	Knowledge representation	International Conference on the Principles of Knowledge Representation and Reasoning	https://kr.org/
+lics	LICS	theory	conference	A*	A*	A*	A*	A*	A	41	live	ACM/IEEE Symposium on Logic in Computer Science	Logic	IEEE Symposium on Logic in Computer Science	https://lics.siglog.org/
+miccai	MICCAI	vision	conference	A	A	A	A	A	B	71	stored	International Conference on Medical Image Computing and Computer-Assisted Intervention	Medical imaging	Medical Image Computing and Computer-Assisted Intervention	https://conferences.miccai.org/2026/en/PAPER-SUBMISSION-GUIDELINES.html
+micro	MICRO	systems	conference	A	-	-	TBR	A*	A	5	live	IEEE/ACM International Symposium on Microarchitecture	Microarchitecture	International Symposium on Microarchitecture	https://www.microarch.org/
+mobicom	MobiCom	networks	conference	A*	A*	A*	A*	A*	A	13	live	ACM Annual International Conference on Mobile Computing and Networking	Mobile computing	ACM International Conference on Mobile Computing and Networking	https://www.sigmobile.org/mobicom/
+naacl	NAACL	nlp	conference	A	A	A	A	A	B	58	stored	Conference of the Nations of the Americas Chapter of the Association for Computational Linguistics	Natural language processing	North American Association for Computational Linguistics	https://aclrollingreview.org/cfp
+ndss	NDSS	security	conference	A*	A*	A*	A*	A*	A	20	live	Network and Distributed System Security Symposium	Security	Usenix Network and Distributed System Security Symposium	https://www.ndss-symposium.org/
+neurips	NeurIPS	ml	conference	A*	A*	A*	A*	A*	A	57	stored	Conference on Neural Information Processing Systems	Machine learning	Advances in Neural Information Processing Systems (was NIPS)	https://neurips.cc/Conferences/2026/CallForPapers
+osdi	OSDI	systems	conference	A*	A*	A*	A*	A*	A	27	stored	USENIX Symposium on Operating Systems Design and Implementation	Operating systems	Usenix Symposium on Operating Systems Design and Implementation	https://www.usenix.org/conference/osdi27/call-for-papers
+percom	PerCom	networks	conference	A*	A*	A*	A*	A*	B	65	live	IEEE International Conference on Pervasive Computing and Communications	Pervasive computing	IEEE International Conference on Pervasive Computing and Communications	https://www.percom.org/
+pldi	PLDI	plse	conference	A*	A*	A*	A*	A*	A	27	live	ACM SIGPLAN Conference on Programming Language Design and Implementation	Programming languages	ACM-SIGPLAN Conference on Programming Language Design and Implementation	https://pldi27.sigplan.org/
+podc	PODC	theory	conference	A*	A*	A*	A*	A*	B	6	live	ACM Symposium on Principles of Distributed Computing	Distributed computing	ACM Symposium on Principles of Distributed Computing	https://www.podc.org/
+pods	PODS	data	conference	A*	A*	A*	A*	A*	B	36	live	ACM Symposium on Principles of Database Systems	Database theory	ACM SIGMOD-SIGACT-SIGART Conference on Principles of Database Systems	https://2027.sigmod.org/
+popl	POPL	plse	conference	A*	A*	A*	A*	A*	A	27	live	ACM SIGPLAN Symposium on Principles of Programming Languages	Programming languages	ACM-SIGACT Symposium on Principles of Programming Languages	https://popl26.sigplan.org/
+rss	RSS	robotics	conference	A*	-	-	TBR	-	-	-	stored	Robotics: Science and Systems	Robotics	-	https://roboticsconference.org/information/cfp/
+sigcomm	SIGCOMM	networks	conference	A*	A*	A*	A*	A*	A	13	live	ACM SIGCOMM Conference	Computer networks	ACM Conference on Applications, Technologies, Architectures, and Protocols for Computer Communication	https://conferences.sigcomm.org/sigcomm/2027/
+siggraph	SIGGRAPH	graphics	conference	A*	A*	A*	A*	A*	A	47	stored	ACM SIGGRAPH Conference on Computer Graphics and Interactive Techniques	Computer graphics	ACM SIG International Conference on Computer Graphics and Interactive Techniques	https://s2026.siggraph.org/program/technical-papers/
+siggrapha	SIGGRAPH Asia	graphics	conference	journal published	journal published	journal published	journal published	A*	-	-	live	ACM SIGGRAPH Conference and Exhibition on Computer Graphics and Interactive Techniques in Asia	Computer graphics	SIGGRAPH Asia	https://asia.siggraph.org/
+sigir	SIGIR	data	conference	A*	A*	A*	A*	A*	A	35	live	International ACM SIGIR Conference on Research and Development in Information Retrieval	Information retrieval	ACM International Conference on Research and Development in Information Retrieval	https://sigir2027.org/
+sigmetrics	SIGMETRICS	systems	conference	A*	A*	A*	A*	A*	B	7	live	ACM SIGMETRICS International Conference on Measurement and Modeling of Computer Systems	Performance	Measurement and Modeling of Computer Systems	https://www.sigmetrics.org/sigmetrics2027/
+sigmod	SIGMOD	data	conference	A*	A*	A*	A*	A*	A	35	stored	ACM SIGMOD International Conference on Management of Data	Data management	ACM Special Interest Group on Management of Data Conference	https://2027.sigmod.org/calls_papers_sigmod_research.shtml
+socg	SoCG	theory	conference	A	A	A	A	A*	B	42	live	International Symposium on Computational Geometry	Computational geometry	International Symposium on Computational Geometry	https://www.computational-geometry.org/
+soda	SODA	theory	conference	A*	A*	A*	A*	A*	A	41	live	ACM-SIAM Symposium on Discrete Algorithms	Discrete algorithms	ACM/SIAM Symposium on Discrete Algorithms	https://www.siam.org/
+sosp	SOSP	systems	conference	A*	A*	A*	A*	A*	A	27	live	ACM SIGOPS Symposium on Operating Systems Principles	Operating systems	ACM SIGOPS Symposium on Operating Systems Principles	https://sigops.org/s/conferences/sosp/2026/
+sp	IEEE S&P	security	conference	A*	A*	A*	A*	A*	A	20	live	IEEE Symposium on Security and Privacy	Security	IEEE Symposium on Security and Privacy	https://www.ieee-security.org/
+stoc	STOC	theory	conference	A*	A*	A*	A*	A*	A	41	live	ACM Symposium on Theory of Computing	Theory	ACM Symposium on Theory of Computing	https://acm-stoc.org/
+taccess	TACCESS	hci	journal	-	-	-	-	-	-	-	live	ACM Transactions on Accessible Computing	Accessible computing	-	https://dl.acm.org/journal/taccess
+uist	UIST	hci	conference	A	A	A*	A*	A*	A	64	live	ACM Symposium on User Interface Software and Technology	Human-computer interaction	ACM Symposium on User Interface Software and Technology	https://uist.acm.org/
+usenix-security	USENIX Security	security	conference	A*	A*	A*	A*	A*	A	20	live	USENIX Security Symposium	Security	Usenix Security Symposium	https://www.usenix.org/conference/usenixsecurity27
+vis	IEEE VIS	graphics	conference	A	A	A	A	A	A	47	stored	IEEE VIS: Visualization & Visual Analytics	Visualization	IEEE Visualization	https://ieeevis.org/year/2026/info/call-participation/paper-submission-guidelines
+vldb	VLDB	data	conference	A*	A*	A*	A*	A*	A	35	stored	International Conference on Very Large Data Bases	Data management	International Conference on Very Large Databases	https://vldb.org/pvldb/volumes/19/submission
+vr	IEEE VR	graphics	conference	A	A	A*	A*	A*	A	47	live	IEEE Conference on Virtual Reality and 3D User Interfaces	Virtual reality	IEEE Conference on Virtual Reality and 3D User Interfaces	https://ieeevr.org/
+w4a	W4A	hci	conference	-	-	-	-	-	-	-	live	International Web for All Conference	Web accessibility	-	https://www.w4a.info/
+wacv	WACV	vision	conference	A	A	A	A	A	-	-	live	IEEE/CVF Winter Conference on Applications of Computer Vision	Computer vision	IEEE Workshop on Applications of Computer Vision	https://wacv.thecvf.com/
+www	The Web Conference	data	conference	A*	A*	A*	A*	A*	A	70	live	The ACM Web Conference	The Web	International World Wide Web Conference	https://www2026.thewebconf.org/

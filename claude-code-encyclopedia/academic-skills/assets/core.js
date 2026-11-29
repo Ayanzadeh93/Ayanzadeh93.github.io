@@ -94,6 +94,9 @@ export function parseQuery(raw, library) {
     })
     .replace(/\b(stage|area|field|venue|conf|conference|type|kind):\s*"([^"]*)"/g,
       (all, field, value) => field + ":" + value.trim().replace(/\s+/g, "-"))
+    /* "ICORE 2026 A*", "ccf 2026: a": the edition is not a word of its own. */
+    .replace(/\b(core|icore|ccf)[ \t_-]*(?:19|20)\d\d\b/g, "$1")
+    .replace(/(^|[\s:=])n\/a(?=\s|$)/g, "$1none")
     .replace(/\b(core|icore|rank|ranked|ccf)[ \t]*[:=][ \t]*/g, "$1:")
     .replace(/\b(core|icore|ccf)[-_](?=(?:a\*|[a-c])(?![a-z0-9]))/g, "$1:")
     .replace(/\bccf([abc])(?![a-z0-9*])/g, "ccf:$1")
@@ -102,14 +105,23 @@ export function parseQuery(raw, library) {
   const clean = part => (part || "").replace(/^[("'\[{]+|[)"'\]},.;!?/|]+$/g, "");
   const at = i => clean(parts[i]);
   const rankOf = (system, value) => RANKS[system].get(value) || "?";
+  /* One unreadable value makes the whole list unreadable: no silent half answers. */
+  const addRanks = (into, system, values) => {
+    const ranks = values.map(v => rankOf(system, v));
+    (ranks.includes("?") ? ["?"] : ranks).forEach(r => into.add(r));
+  };
+  const capitalA = /(?:\b(?:or|and)|[,&/|+])\s*A(?![A-Za-z*+])/.test(String(raw == null ? "" : raw));
+  /* "A* and a rebuttal" has an article, "A* or A" a rank. */
+  const article = k => at(k) === "a" && !capitalA && !/[,/|;]$/.test(parts[k]) && at(k + 1) &&
+    !/^(or|and|core|icore|rank|ranked|rated|ccf)$|:/.test(at(k + 1));
   /* "core A* or A", "A*, A": a bare rank after or, and or a comma joins the one before. */
-  const joinRanks = (system, i) => {
+  const joinRanks = (system, i, into = out[system]) => {
     for (;;) {
       let k = i + 1;
       if (/^(or|and|&|\/|,|\||\+)$/.test(parts[k] || "")) k++;
       else if (!/[,/|;]$/.test(parts[i])) return i;
-      if (!RANKS[system].has(at(k))) return i;
-      out[system].add(rankOf(system, at(k)));
+      if (!RANKS[system].has(at(k)) || article(k)) return i;
+      into.add(rankOf(system, at(k)));
       i = k;
     }
   };
@@ -131,6 +143,14 @@ export function parseQuery(raw, library) {
     }
     words.push({ text: joined, parts: bits, raw: piece, stop: STOP.has(joined) });
   };
+  /* Is this the end of a name, alone or with the words read so far? */
+  const before = (list, text) => [0, 1, 2, 3, 4].some(n => n <= list.length &&
+    names.has(list.slice(list.length - n).map(w => w.text).join("") + text));
+  const undated = value => {
+    const plain = value.replace(/(?:[-_']?(?:19|20)\d\d|'\d\d)$/, "");
+    const short = plain.match(/^(.*[a-z])-?\d\d$/);
+    return short && !names.has(squash(plain)) && names.has(squash(short[1])) ? short[1] : plain;
+  };
   for (let i = 0; i < parts.length; i++) {
     /* A year says which edition; a skill pack covers them all. */
     if (/^\(?'\d\d\)?[,.;!?]*$/.test(parts[i])) { out.read++; continue; }
@@ -144,13 +164,13 @@ export function parseQuery(raw, library) {
       switch (field[1]) {
         case "core": case "icore": case "rank": case "ranked": case "ccf": {
           const system = field[1] === "ccf" ? "ccf" : "core";
-          values.forEach(v => out[system].add(rankOf(system, v)));
+          addRanks(out[system], system, values);
           if (values.length) i = joinRanks(system, i);
           break;
         }
         case "stage": out.stage.push(...values); break;
         case "area": case "field": out.area.push(...values); break;
-        case "venue": case "conf": case "conference": out.venue.push(...values); break;
+        case "venue": case "conf": case "conference": out.venue.push(...values.map(undated)); break;
         case "type": case "kind": out.kind.push(...values); break;
         case "new": out.rising = true; break;
       }
@@ -160,6 +180,20 @@ export function parseQuery(raw, library) {
     if (/^(not|no|non|without)$/.test(part)) {
       const k = /^(in|a|any)$/.test(at(i + 1)) ? i + 2 : i + 1;
       const system = /^(core|icore)$/.test(at(k)) ? "core" : at(k) === "ccf" ? "ccf" : /^(rank|ranked)$/.test(at(k)) ? "core" : "";
+      const inline = at(k).match(/^(core|icore|rank|ranked|ccf):(.+)$/);
+      const bare = /^(a\*|astar|a-star)$/.test(at(i + 1));
+      const named = inline ? (inline[1] === "ccf" ? "ccf" : "core") : bare ? "core" : system;
+      const last = inline ? k : bare ? i + 1 : /^(rank|ranked|class|level)$/.test(at(k + 1)) ? k + 2 : k + 1;
+      const values = (inline ? inline[2] : named ? at(last) : "").split(LISTS).filter(Boolean);
+      if (named && values.length && values.every(v => RANKS[named].has(v) || /^[a-z][*+]*$/.test(v))) {
+        /* "not CCF A" is everything else, not "has no class". */
+        const not = new Set();
+        addRanks(not, named, values);
+        i = joinRanks(named, last, not);
+        if (not.has("?")) out[named].add("?");
+        else (named === "ccf" ? CCF_FACET : CORE_FACET).forEach(r => { if (!not.has(r)) out[named].add(r); });
+        continue;
+      }
       if (system) { out[system].add(NO_RANK[system]); i = /^(rank|ranked|class|list)$/.test(at(k + 1)) ? k + 1 : k; continue; }
     }
     if (part === "non-ccf") { out.ccf.add("none"); continue; }
@@ -176,8 +210,9 @@ export function parseQuery(raw, library) {
       const system = part === "ccf" ? "ccf" : "core";
       const k = /^(rank|ranked|class|level)$/.test(at(i + 1)) ? i + 2 : i + 1;
       const values = at(k).split(LISTS).filter(Boolean);
-      if (values.length && values.every(v => RANKS[system].has(v) || /^[a-z][*+]?$/.test(v))) {
-        values.forEach(v => out[system].add(rankOf(system, v)));
+      if (values.length && (values.length > 1 || RANKS[system].has(values[0]) || /^[a-z][*+]*$/.test(values[0])) &&
+          values.some(v => RANKS[system].has(v) || /^[a-z][*+]*$/.test(v))) {
+        addRanks(out[system], system, values);
         i = joinRanks(system, k);
       } else if (k > i + 1) i++;
       /* A bare system name is not a filter and matches nothing useful. */
@@ -186,12 +221,19 @@ export function parseQuery(raw, library) {
     const year = part.match(/^(.*[a-z].*?)[-_']?(?:19|20)\d\d$/) || part.match(/^(.*[a-z].*)'\d\d$/);
     if (year) part = year[1];
     const short = part.match(/^(.*[a-z])-?\d\d$/);
-    if (short && names.has(squash(short[1])) && !names.has(squash(part))) part = short[1];
+    /* "cvpr26", and "SIGGRAPH Asia26" with the words before it. */
+    if (short && !names.has(squash(part)) && before(words, squash(short[1]))) part = short[1];
     /* "cvpr/iccv", "cvpr,iccv" and "cvpr+iccv" list names. "a&b" does too when both sides are names.
        A name with a slash in it ("ESEC/FSE") is split here and joined again by joinNames. */
     let pieces = part.split(/[,/|;+]+/).filter(Boolean);
     const amp = part.split(/[&-]+/).filter(Boolean);
     if (pieces.length < 2 && amp.length > 1 && amp.filter(p => names.has(squash(p))).length > 1) pieces = amp;
+    /* "USENIX Security&ICSE": the name may have begun before, or go on after. */
+    if (pieces.length < 2 && amp.length === 2 && !names.has(squash(part))) {
+      const left = before(words, squash(amp[0]));
+      const right = [0, 1, 2, 3].some(n => names.has(squash([amp[1]].concat(parts.slice(i + 1, i + 1 + n)).join(""))));
+      if (left && right) pieces = amp;
+    }
     pieces.forEach(add);
   }
   out.terms = joinNames(words, names).filter(term => term.name || !term.stop);
@@ -264,7 +306,10 @@ export function buildLibrary(index) {
     addTokens(map, (venue.aliases || []).flatMap(tokens), 55);
     addTokens(map, bothForms(tokens(venue.field).concat(venue.words || [])), 34);
     addTokens(map, bothForms(tokens(venue.fullName)), 28);
-    addTokens(map, bothForms(tokens(area && area.label).concat(((area && area.words) || []).flatMap(tokens))), 20);
+    addTokens(map, bothForms(tokens(area && area.label).concat(((area && area.words) || []).flatMap(tokens))), 35);
+    /* A field's own venues come first, and first of all those whose own words say it. */
+    const inArea = new Set(bothForms(((area && area.words) || []).flatMap(tokens)));
+    addTokens(map, bothForms(tokens(venue.field).concat(venue.words || [])).filter(t => inArea.has(t)), 40);
     addTokens(map, tokens(venue.kind), 12);
     for (const token of map.keys()) vocab.add(token);
     /* Full names count as names, with and without the sponsors in front. */
@@ -488,7 +533,7 @@ function queryPlan(library, rawQuery) {
     rows = attempt(freeTerms);
     score.mode.prefix = false;
   }
-  if (!rows.length && nameTerms.length && freeTerms.length) {
+  if (!rows.length && nameTerms.length > 1 && freeTerms.length) {
     /* A long name that is not stored word for word may contain another venue's
        alias. It still has to be one of the venue's own words. */
     const own = skill => skill.venue && nameTerms.every(t => skill.venue.tokens.has(t.text)) ? 30 : -1;
@@ -584,8 +629,12 @@ export function suggest(library, rawQuery) {
     const offer = (label, key, weight) => {
       const d = distance(term.text, key);
       if (!d || d > (key.length >= 6 ? 2 : 1)) return;
-      const at = fold(raw).indexOf(term.raw);
-      const query = at < 0 || fold(raw).length !== raw.length ? label : raw.slice(0, at) + label + raw.slice(at + term.raw.length);
+      /* Whole words only, in the text as typed, or rebuilt when folding moved letters. */
+      const typed = fold(raw).length === raw.length;
+      const m = typed && new RegExp("(^|[^a-z0-9])" + term.raw.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "(?![a-z0-9])").exec(fold(raw));
+      const at = m ? m.index + m[1].length : -1;
+      const query = at >= 0 ? raw.slice(0, at) + label + raw.slice(at + term.raw.length)
+        : q.terms.map(t => t === term ? label : t.raw).join(" ");
       const id = squash(label), seen = out.get(id);
       if (!seen || seen.d > d) out.set(id, { label, query, d, weight });
     };
@@ -600,6 +649,14 @@ export function suggest(library, rawQuery) {
     for (const venue of library.venues) if (tokens(venue.name).length > 1) tokens(venue.name).forEach(w => w.length > 3 && offer(w, w, 3));
   }
   return Array.from(out.values()).sort((a, b) => a.d - b.d || a.weight - b.weight || a.label.localeCompare(b.label)).slice(0, 4);
+}
+
+/* A word that is in no name and starts none ("neuripss") may be a slip even when
+   something matched it. A name still being typed is not. */
+export function unsure(library, rawQuery) {
+  const known = Array.from(library.vocab).concat(Array.from(library.names.keys()));
+  return parseQuery(rawQuery, library).terms.some(t => !t.name && !t.exact && t.text.length > 2 && !known.some(k => k.startsWith(t.text)) &&
+    !stems(t.text).some(s => library.vocab.has(s)));
 }
 
 /* ---------- install commands ---------- */
