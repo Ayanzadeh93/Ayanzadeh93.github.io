@@ -2149,6 +2149,8 @@
       "field": "Computational geometry",
       "kind": "conference",
       "call": "https://socg.org/",
+      "site": "https://www.computational-geometry.org/",
+      "lostHost": "socg.org",
       "core": {
         "status": "ranked",
         "rank": "A*",

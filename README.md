@@ -85,7 +85,8 @@ disagree, or when a rank differs from the one in the pack's README. The build re
 
 Optional fields in `venues.json`: `site` (the button's address when the README's call address is a society home
 page or has moved), `lead` (the venue page's first sentence, when the README's own is wrong or internal), `tile`
-(a shorter label for the table) and `words` (extra search words, such as `a11y`). `aliases` are search words. A
+(a shorter label for the table), `words` (extra search words, such as `a11y`) and `lostHost` (a domain the
+conference no longer owns: never linked, and called out wherever the mirrored files name it). `aliases` are search words. A
 venue page shows them as "Search also finds it as", because many are journals or societies rather than other names.
 
 CI's path filter in `.github/workflows/content-validation.yml` does not yet list `claude-code-encyclopedia/**` or
@@ -191,7 +192,7 @@ Principles the code holds to:
 | `python scripts/build_site.py --check` | Generated files match the data |
 | `python tests/validate_content.py` | Projects data and route contracts |
 | `python tests/check_budgets.py` | Byte budgets for pages, styles, scripts, fonts and images |
-| `python tests/validate_academic_skills.py` | Academic skills: ranks against an independent list, mirror checksum, generated pages, links and, with Node 20 or later, search, filters, install commands and the Markdown reader. `--self-test` proves the checks can fail. `validate_content.py` runs both |
+| `python tests/validate_academic_skills.py` | Academic skills: CORE and CCF values against a second reading of the sources, mirror checksum, generated pages, links and, with Node 20 or later, search, filters, install commands and the Markdown reader. `--self-test` proves the checks can fail. `validate_content.py` runs both |
 | `node tests/smoke.js` | Optional, needs Playwright: loads all in-scope pages at two widths, fails on console errors or overflow, and drives the interactive features |
 | `node tests/academic_skills_smoke.js` | Optional, needs Playwright: drives the finder and its encyclopedia rows from 320 to 1920 pixels wide, with and without JavaScript |
 

@@ -520,10 +520,17 @@ async function paintReader(skill, path) {
       : "The copy commands in this file expect a checkout of the repository. ",
     skill ? ["To install from this site, use the box on the ", h("a", { href: skillHref(skill), data: { skill: keyOf(skill) } }, "SKILL.md tab"), "."]
       : "To install from this site, open a skill and use its install box."));
+  for (const v of lib.venues) if (v.lostHost && text.includes(v.lostHost)) parts.unshift(lostNote(v));
   parts.push(prose);
   if (skill && skill.stage && skill.venue) parts.push(nearby(skill));
   body.replaceChildren(...parts);
   body.scrollTop = 0;
+}
+/* The mirror stays as it is, so a domain that changed hands is called out here. */
+function lostNote(v) {
+  return h("p", { class: "warn" }, h("b", {}, "Do not open " + v.lostHost + ". "),
+    "These files give it as the " + v.name + " address, but it now belongs to someone else and shows gambling. The conference is at ",
+    h("a", { href: v.site, target: "_blank", rel: "noopener noreferrer" }, new URL(v.site).hostname), ".");
 }
 /* Skills name each other by repository path, as code. Make those paths links. */
 function codeTarget(value) {
@@ -544,7 +551,7 @@ function referenced(text, self) {
   return Array.from(found);
 }
 function linkTarget(from, href) {
-  const target = resolveLink(from, href);
+  const target = resolveLink(from, href, lib.lostHosts);
   if (!target) return null;
   if (target.external) return { href: target.external, external: true };
   if (target.anchor) return null;
@@ -584,7 +591,7 @@ function openPack(venue, push) {
     h("div", { class: "rdhead" }, h("div", { class: "rdtop" }, title,
       h("button", { type: "button", class: "iconbtn", "aria-label": "Close", onclick: () => reader.close() }, icon("close", 17))),
       h("p", { class: "rdpath" }, "library/packs/" + venue.id + "/"), venueBadges(venue)),
-    h("div", { class: "rdbody" }, installBox(venue.skills, plural(venue.skills.length, "skill", "skills")),
+    h("div", { class: "rdbody" }, venue.lostHost ? lostNote(venue) : null, installBox(venue.skills, plural(venue.skills.length, "skill", "skills")),
       h("div", {}, venue.skills.map(skillRow))));
   placeToast();
   title.focus({ preventScroll: true });

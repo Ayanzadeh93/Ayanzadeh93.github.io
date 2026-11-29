@@ -296,7 +296,9 @@ export function buildLibrary(index) {
     if (venue && skill.collection === "pack") venue.skills.push(skill);
     return skill;
   });
-  return { index, areas: index.areas, areaIndex, areaWords, stages, stageTokens, venues, skills, names, vocab,
+  /* Domains a conference no longer owns. The mirrored files still name them. */
+  const lostHosts = new Set(index.venues.map(venue => venue.lostHost).filter(Boolean));
+  return { index, lostHosts, areas: index.areas, areaIndex, areaWords, stages, stageTokens, venues, skills, names, vocab,
     skillNames: new Set(skills.map(skill => skill.name)),
     byKey: new Map(skills.map(skill => [skill.key, skill])),
     byVenue: new Map(venues.map(venue => [venue.id, venue])), plan: null };
@@ -625,7 +627,10 @@ export function installCommand(skills, options) {
     const fits = s.path.endsWith("/" + s.name);
     const run = runs[runs.length - 1];
     if (run && fits && run.key === key) run.names.push(s.name);
-    else runs.push({ key: fits ? key : "", base: opt.base + parent(s.path), names: [s.name], files: files(s) });
+    /* Some drafts sit in a folder that is not their name (skills/cv/cvpr holds
+       cvpr-checklist): download from the folder, install under the name. */
+    else runs.push({ key: fits ? key : "", base: opt.base + (fits ? parent(s.path) : s.path), from: fits ? "$base/$s/$f" : "$base/$f",
+      names: [s.name], files: files(s) });
   }
   if (opt.os === "win") {
     const lines = ["& {", "  $ErrorActionPreference = 'Stop'; $ProgressPreference = 'SilentlyContinue'",
@@ -635,20 +640,20 @@ export function installCommand(skills, options) {
         "  foreach ($s in " + run.names.map(n => "'" + n + "'").join(", ") + ") {",
         '    New-Item -ItemType Directory -Force "$root\\$s' + (run.files.length > 1 ? "\\references" : "") + '" | Out-Null',
         "    foreach ($f in " + run.files.map(f => "'" + f + "'").join(", ") + ") {",
-        '      Invoke-WebRequest -UseBasicParsing "$base/$s/$f" -OutFile "$root\\$s\\$f.part"',
+        '      Invoke-WebRequest -UseBasicParsing "' + run.from + '" -OutFile "$root\\$s\\$f.part"',
         '      Move-Item -Force "$root\\$s\\$f.part" "$root\\$s\\$f"',
         "    }", "  }");
     }
     lines.push('  "Installed ' + skills.length + (skills.length === 1 ? " skill" : " skills") + ' in $root"', "}");
     return lines.join("\n");
   }
-  const lines = ["(", 'root="' + (opt.scope === "project" ? "" : "$HOME/") + folder + '"'];
+  const lines = ["(", 'root="' + (opt.scope === "project" ? "" : "${HOME:?}/") + folder + '"'];
   for (const run of runs) {
     lines.push('base="' + run.base + '"',
       "for s in " + run.names.join(" ") + "; do",
       '  mkdir -p "$root/$s' + (run.files.length > 1 ? "/references" : "") + '" || exit 1',
       "  for f in " + run.files.join(" ") + "; do",
-      '    curl -fsSL "$base/$s/$f" -o "$root/$s/$f.part" && mv -f "$root/$s/$f.part" "$root/$s/$f" || exit 1',
+      '    curl -fsSL "' + run.from + '" -o "$root/$s/$f.part" && mv -f "$root/$s/$f.part" "$root/$s/$f" || exit 1',
       "  done", "done");
   }
   lines.push('echo "Installed ' + skills.length + (skills.length === 1 ? " skill" : " skills") + ' in $root"', ")");
@@ -658,9 +663,13 @@ export function installCommand(skills, options) {
 /* ---------- links inside the mirrored files ---------- */
 /* Resolve a relative link found in library/<from>. Returns a library path, an
    absolute http(s) URL, or null when the link is not safe or leaves the library. */
-export function resolveLink(from, href) {
+export function resolveLink(from, href, lostHosts) {
   const raw = String(href || "").trim();
-  if (/^https?:\/\//i.test(raw)) return { external: raw };
+  if (/^https?:\/\//i.test(raw)) {
+    let host = "";
+    try { host = new URL(raw).hostname.replace(/^www\./, ""); } catch (e) { return null; }
+    return lostHosts && lostHosts.has(host) ? null : { external: raw };
+  }
   if (raw.startsWith("#")) return { anchor: raw };
   if (!raw || /^[a-z][a-z0-9+.-]*:/i.test(raw) || raw.startsWith("//") || raw.startsWith("/")) return null;
   const path = raw.split(/[?#]/)[0];
