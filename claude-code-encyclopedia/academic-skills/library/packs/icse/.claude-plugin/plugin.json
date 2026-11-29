@@ -1,0 +1,21 @@
+{
+  "name": "icse-conference-skills",
+  "version": "0.1.0",
+  "description": "Conference skills for ICSE.",
+  "skills": [
+    "./skills/icse-topic-selection",
+    "./skills/icse-workflow",
+    "./skills/icse-writing-style",
+    "./skills/icse-related-work",
+    "./skills/icse-experiments",
+    "./skills/icse-reproducibility",
+    "./skills/icse-supplementary",
+    "./skills/icse-artifact",
+    "./skills/icse-submission",
+    "./skills/icse-review-process",
+    "./skills/icse-author-response",
+    "./skills/icse-camera-ready",
+    "./skills/icse-oral",
+    "./skills/icse-poster"
+  ]
+}

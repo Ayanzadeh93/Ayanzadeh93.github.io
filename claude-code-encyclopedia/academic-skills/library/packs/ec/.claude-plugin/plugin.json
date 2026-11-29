@@ -1,0 +1,21 @@
+{
+  "name": "ec-conference-skills",
+  "version": "0.1.0",
+  "description": "Conference skills for EC.",
+  "skills": [
+    "./skills/ec-topic-selection",
+    "./skills/ec-workflow",
+    "./skills/ec-writing-style",
+    "./skills/ec-related-work",
+    "./skills/ec-experiments",
+    "./skills/ec-reproducibility",
+    "./skills/ec-supplementary",
+    "./skills/ec-artifact",
+    "./skills/ec-submission",
+    "./skills/ec-review-process",
+    "./skills/ec-author-response",
+    "./skills/ec-camera-ready",
+    "./skills/ec-oral",
+    "./skills/ec-poster"
+  ]
+}

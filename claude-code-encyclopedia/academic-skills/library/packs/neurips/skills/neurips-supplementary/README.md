@@ -1,0 +1,54 @@
+# neurips-supplementary
+
+Split the main paper from the file reviewers may skip.
+
+Venue: **NeurIPS** (Machine learning).
+
+This folder is one skill. `SKILL.md` is what the agent loads. This README is for the person installing it.
+
+## When to ask for it
+
+Split the main paper from the file reviewers may skip. Say the venue name in the request so the agent can tell this skill from the sibling-venue skill.
+
+## Files
+
+```
+neurips-supplementary/
+├── SKILL.md
+├── README.md
+└── references/sources.md
+```
+
+## Install this skill
+
+Copy the folder that contains `SKILL.md`. Do not nest it one level deeper. Start a new session after copying.
+
+| Agent | This project | Every project |
+|---|---|---|
+| Claude Code | `.claude/skills/neurips-supplementary/` | `~/.claude/skills/neurips-supplementary/` |
+| Codex | `.agents/skills/neurips-supplementary/` | `~/.agents/skills/neurips-supplementary/` |
+| Antigravity | `.agents/skills/neurips-supplementary/` | `~/.gemini/config/skills/neurips-supplementary/` |
+
+Older folders some installs still read: Codex `~/.codex/skills/`, Antigravity `~/.gemini/antigravity/skills/` and `.agent/skills/`. If the skill does not appear, the folder is in the wrong place or the session was not restarted.
+
+```bash
+# Claude Code, personal install
+mkdir -p ~/.claude/skills
+cp -R packs/*/neurips-supplementary ~/.claude/skills/neurips-supplementary
+
+# Codex, personal install
+mkdir -p ~/.agents/skills
+cp -R packs/*/neurips-supplementary ~/.agents/skills/neurips-supplementary
+
+# Antigravity, personal install
+mkdir -p ~/.gemini/config/skills
+cp -R packs/*/neurips-supplementary ~/.gemini/config/skills/neurips-supplementary
+```
+
+Run the copy from the repository root. The `packs/*/` glob matches the one venue folder that contains this skill.
+
+## Scope
+
+Numbers in `SKILL.md` are snapshots. The skill tells the agent to open https://neurips.cc/Conferences/2026/CallForPapers and to follow that page when they disagree.
+
+A longer upstream pack already covers many of these stages for the major venues. This skill does not copy it. Upstream: https://github.com/brycewang-stanford/Awesome-Journal-Skills

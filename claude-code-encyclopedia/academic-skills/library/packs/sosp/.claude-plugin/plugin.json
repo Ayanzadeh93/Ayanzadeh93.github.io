@@ -1,0 +1,21 @@
+{
+  "name": "sosp-conference-skills",
+  "version": "0.1.0",
+  "description": "Conference skills for SOSP.",
+  "skills": [
+    "./skills/sosp-topic-selection",
+    "./skills/sosp-workflow",
+    "./skills/sosp-writing-style",
+    "./skills/sosp-related-work",
+    "./skills/sosp-experiments",
+    "./skills/sosp-reproducibility",
+    "./skills/sosp-supplementary",
+    "./skills/sosp-artifact",
+    "./skills/sosp-submission",
+    "./skills/sosp-review-process",
+    "./skills/sosp-author-response",
+    "./skills/sosp-camera-ready",
+    "./skills/sosp-oral",
+    "./skills/sosp-poster"
+  ]
+}

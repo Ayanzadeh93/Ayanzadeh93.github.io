@@ -1,0 +1,21 @@
+{
+  "name": "ase-conference-skills",
+  "version": "0.1.0",
+  "description": "Conference skills for ASE.",
+  "skills": [
+    "./skills/ase-topic-selection",
+    "./skills/ase-workflow",
+    "./skills/ase-writing-style",
+    "./skills/ase-related-work",
+    "./skills/ase-experiments",
+    "./skills/ase-reproducibility",
+    "./skills/ase-supplementary",
+    "./skills/ase-artifact",
+    "./skills/ase-submission",
+    "./skills/ase-review-process",
+    "./skills/ase-author-response",
+    "./skills/ase-camera-ready",
+    "./skills/ase-oral",
+    "./skills/ase-poster"
+  ]
+}

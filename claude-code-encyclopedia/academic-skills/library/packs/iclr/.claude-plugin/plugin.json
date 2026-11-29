@@ -1,0 +1,21 @@
+{
+  "name": "iclr-conference-skills",
+  "version": "0.1.0",
+  "description": "Conference skills for ICLR: submission, response, camera-ready, talk, and poster.",
+  "skills": [
+    "./skills/iclr-topic-selection",
+    "./skills/iclr-workflow",
+    "./skills/iclr-writing-style",
+    "./skills/iclr-related-work",
+    "./skills/iclr-experiments",
+    "./skills/iclr-reproducibility",
+    "./skills/iclr-supplementary",
+    "./skills/iclr-artifact",
+    "./skills/iclr-submission",
+    "./skills/iclr-review-process",
+    "./skills/iclr-author-response",
+    "./skills/iclr-camera-ready",
+    "./skills/iclr-oral",
+    "./skills/iclr-poster"
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "name": "lics-conference-skills",
+  "version": "0.1.0",
+  "description": "Conference skills for LICS.",
+  "skills": [
+    "./skills/lics-topic-selection",
+    "./skills/lics-workflow",
+    "./skills/lics-writing-style",
+    "./skills/lics-related-work",
+    "./skills/lics-experiments",
+    "./skills/lics-reproducibility",
+    "./skills/lics-supplementary",
+    "./skills/lics-artifact",
+    "./skills/lics-submission",
+    "./skills/lics-review-process",
+    "./skills/lics-author-response",
+    "./skills/lics-camera-ready",
+    "./skills/lics-oral",
+    "./skills/lics-poster"
+  ]
+}

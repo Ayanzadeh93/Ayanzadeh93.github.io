@@ -1,0 +1,21 @@
+{
+  "name": "siggraph-conference-skills",
+  "version": "0.1.0",
+  "description": "Conference skills for SIGGRAPH.",
+  "skills": [
+    "./skills/siggraph-topic-selection",
+    "./skills/siggraph-workflow",
+    "./skills/siggraph-writing-style",
+    "./skills/siggraph-related-work",
+    "./skills/siggraph-experiments",
+    "./skills/siggraph-reproducibility",
+    "./skills/siggraph-supplementary",
+    "./skills/siggraph-artifact",
+    "./skills/siggraph-submission",
+    "./skills/siggraph-review-process",
+    "./skills/siggraph-author-response",
+    "./skills/siggraph-camera-ready",
+    "./skills/siggraph-oral",
+    "./skills/siggraph-poster"
+  ]
+}

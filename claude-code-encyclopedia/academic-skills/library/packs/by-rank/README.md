@@ -1,0 +1,109 @@
+# Packs by CORE rank
+
+[ICORE 2026](https://portal.core.edu.au/conf-ranks/) ranks venues A*, A, B, and below. This page groups the packs in this repository. The venue folders stay at `packs/<venue>/`. A rank is a label. It is not a submission rule, and a folder does not move when a later edition changes the rank.
+
+No pack in this repository is CORE B yet. The B list is large, and it is not started.
+
+## A*
+
+62 ICORE 2026 A* venues have a pack.
+
+| Venue | Pack |
+|---|---|
+| AAAI | [aaai](../aaai/) |
+| ACL | [acl](../acl/) |
+| ACM Multimedia | [acmmm](../acmmm/) |
+| ASE | [ase](../ase/) |
+| ASPLOS | [asplos](../asplos/) |
+| CAV | [cav](../cav/) |
+| CCS | [ccs](../ccs/) |
+| CHI | [chi](../chi/) |
+| COLT | [colt](../colt/) |
+| CRYPTO | [crypto](../crypto/) |
+| CVPR | [cvpr](../cvpr/) |
+| DAC | [dac](../dac/) |
+| EC | [ec](../ec/) |
+| ECCV | [eccv](../eccv/) |
+| EMNLP | [emnlp](../emnlp/) |
+| Eurocrypt | [eurocrypt](../eurocrypt/) |
+| FOCS | [focs](../focs/) |
+| FSE | [fse](../fse/) |
+| HPCA | [hpca](../hpca/) |
+| HRI | [hri](../hri/) |
+| ICALP | [icalp](../icalp/) |
+| ICAPS | [icaps](../icaps/) |
+| ICCV | [iccv](../iccv/) |
+| ICDE | [icde](../icde/) |
+| ICDM | [icdm](../icdm/) |
+| ICLR | [iclr](../iclr/) |
+| ICML | [icml](../icml/) |
+| ICRA | [icra](../icra/) |
+| ICSE | [icse](../icse/) |
+| IJCAI | [ijcai](../ijcai/) |
+| INFOCOM | [infocom](../infocom/) |
+| ISCA | [isca](../isca/) |
+| ISMAR | [ismar](../ismar/) |
+| KDD | [kdd](../kdd/) |
+| KR | [kr](../kr/) |
+| LICS | [lics](../lics/) |
+| MICRO | [micro](../micro/) |
+| MobiCom | [mobicom](../mobicom/) |
+| NDSS | [ndss](../ndss/) |
+| NeurIPS | [neurips](../neurips/) |
+| OSDI | [osdi](../osdi/) |
+| PerCom | [percom](../percom/) |
+| PLDI | [pldi](../pldi/) |
+| PODC | [podc](../podc/) |
+| PODS | [pods](../pods/) |
+| POPL | [popl](../popl/) |
+| SIGCOMM | [sigcomm](../sigcomm/) |
+| SIGGRAPH | [siggraph](../siggraph/) |
+| SIGGRAPH Asia | [siggrapha](../siggrapha/) |
+| SIGIR | [sigir](../sigir/) |
+| SIGMETRICS | [sigmetrics](../sigmetrics/) |
+| SIGMOD | [sigmod](../sigmod/) |
+| SoCG | [socg](../socg/) |
+| SODA | [soda](../soda/) |
+| SOSP | [sosp](../sosp/) |
+| IEEE S&P | [sp](../sp/) |
+| STOC | [stoc](../stoc/) |
+| UIST | [uist](../uist/) |
+| USENIX Security | [usenix-security](../usenix-security/) |
+| VLDB | [vldb](../vldb/) |
+| IEEE VR | [vr](../vr/) |
+| The Web Conference | [www](../www/) |
+
+[CHI accessibility](../chi-access/) is not its own venue. CHI is the A* conference.
+
+## A
+
+| Venue | Pack |
+|---|---|
+| ASSETS | [assets](../assets/) |
+| BMVC | [bmvc](../bmvc/) |
+| CSCW | [cscw](../cscw/) |
+| DIS | [dis](../dis/) |
+| EACL | [eacl](../eacl/) |
+| IROS | [iros](../iros/) |
+| IUI | [iui](../iui/) |
+| MICCAI | [miccai](../miccai/) |
+| NAACL | [naacl](../naacl/) |
+| IEEE VIS | [vis](../vis/) |
+| WACV | [wacv](../wacv/) |
+
+## Not A*, A, or B
+
+| What it is | Pack | Why it is not in the lists above |
+|---|---|---|
+| CoRL | [corl](../corl/) | ICORE 2026 lists it as unranked |
+| 3DV | [3dv](../3dv/) | Not in the ICORE 2026 ranking file |
+| FAccT | [facct](../facct/) | Not in the ICORE 2026 ranking file |
+| RSS | [rss](../rss/) | Not in the ICORE 2026 ranking file |
+| W4A | [w4a](../w4a/) | Not in the ICORE 2026 ranking file |
+| IMWUT | [imwut](../imwut/) | A journal, not a conference rank |
+| TACCESS | [taccess](../taccess/) | A journal, not a conference rank |
+| ARR | [arr](../arr/) | The ACL Rolling Review process, not a venue rank |
+
+## B
+
+There is no B section yet. ICORE 2026 has 249 B venues. None of them is a pack here.

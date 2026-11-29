@@ -1,0 +1,21 @@
+{
+  "name": "crypto-conference-skills",
+  "version": "0.1.0",
+  "description": "Conference skills for CRYPTO.",
+  "skills": [
+    "./skills/crypto-topic-selection",
+    "./skills/crypto-workflow",
+    "./skills/crypto-writing-style",
+    "./skills/crypto-related-work",
+    "./skills/crypto-experiments",
+    "./skills/crypto-reproducibility",
+    "./skills/crypto-supplementary",
+    "./skills/crypto-artifact",
+    "./skills/crypto-submission",
+    "./skills/crypto-review-process",
+    "./skills/crypto-author-response",
+    "./skills/crypto-camera-ready",
+    "./skills/crypto-oral",
+    "./skills/crypto-poster"
+  ]
+}

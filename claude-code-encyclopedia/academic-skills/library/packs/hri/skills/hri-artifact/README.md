@@ -1,0 +1,9 @@
+# hri-artifact
+
+Use when preparing a HRI review artifact and a later public release. Keeps identifying URLs out of an anonymous review PDF.
+
+| Agent | Path |
+|---|---|
+| Claude Code | `~/.claude/skills/hri-artifact/` |
+| Codex | `~/.agents/skills/hri-artifact/` |
+| Antigravity | `~/.gemini/config/skills/hri-artifact/` |

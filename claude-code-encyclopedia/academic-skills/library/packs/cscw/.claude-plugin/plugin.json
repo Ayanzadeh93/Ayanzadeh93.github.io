@@ -1,0 +1,21 @@
+{
+  "name": "cscw-conference-skills",
+  "version": "0.1.0",
+  "description": "Conference skills for CSCW: submission, response, camera-ready, talk, and poster.",
+  "skills": [
+    "./skills/cscw-topic-selection",
+    "./skills/cscw-workflow",
+    "./skills/cscw-writing-style",
+    "./skills/cscw-related-work",
+    "./skills/cscw-experiments",
+    "./skills/cscw-reproducibility",
+    "./skills/cscw-supplementary",
+    "./skills/cscw-artifact",
+    "./skills/cscw-submission",
+    "./skills/cscw-review-process",
+    "./skills/cscw-author-response",
+    "./skills/cscw-camera-ready",
+    "./skills/cscw-oral",
+    "./skills/cscw-poster"
+  ]
+}

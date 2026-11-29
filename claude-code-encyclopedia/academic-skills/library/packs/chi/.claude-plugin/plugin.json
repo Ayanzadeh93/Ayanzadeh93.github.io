@@ -1,0 +1,21 @@
+{
+  "name": "chi-conference-skills",
+  "version": "0.1.0",
+  "description": "Conference skills for CHI: submission, response, camera-ready, talk, and poster.",
+  "skills": [
+    "./skills/chi-topic-selection",
+    "./skills/chi-workflow",
+    "./skills/chi-writing-style",
+    "./skills/chi-related-work",
+    "./skills/chi-experiments",
+    "./skills/chi-reproducibility",
+    "./skills/chi-supplementary",
+    "./skills/chi-artifact",
+    "./skills/chi-submission",
+    "./skills/chi-review-process",
+    "./skills/chi-author-response",
+    "./skills/chi-camera-ready",
+    "./skills/chi-oral",
+    "./skills/chi-poster"
+  ]
+}

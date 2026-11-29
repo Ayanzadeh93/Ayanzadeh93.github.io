@@ -1,0 +1,21 @@
+{
+  "name": "vis-conference-skills",
+  "version": "0.1.0",
+  "description": "Conference skills for IEEE VIS.",
+  "skills": [
+    "./skills/vis-topic-selection",
+    "./skills/vis-workflow",
+    "./skills/vis-writing-style",
+    "./skills/vis-related-work",
+    "./skills/vis-experiments",
+    "./skills/vis-reproducibility",
+    "./skills/vis-supplementary",
+    "./skills/vis-artifact",
+    "./skills/vis-submission",
+    "./skills/vis-review-process",
+    "./skills/vis-author-response",
+    "./skills/vis-camera-ready",
+    "./skills/vis-oral",
+    "./skills/vis-poster"
+  ]
+}

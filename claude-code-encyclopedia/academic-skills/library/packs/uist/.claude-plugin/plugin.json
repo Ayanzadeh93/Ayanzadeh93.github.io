@@ -1,0 +1,21 @@
+{
+  "name": "uist-conference-skills",
+  "version": "0.1.0",
+  "description": "Conference skills for UIST: submission, response, camera-ready, talk, and poster.",
+  "skills": [
+    "./skills/uist-topic-selection",
+    "./skills/uist-workflow",
+    "./skills/uist-writing-style",
+    "./skills/uist-related-work",
+    "./skills/uist-experiments",
+    "./skills/uist-reproducibility",
+    "./skills/uist-supplementary",
+    "./skills/uist-artifact",
+    "./skills/uist-submission",
+    "./skills/uist-review-process",
+    "./skills/uist-author-response",
+    "./skills/uist-camera-ready",
+    "./skills/uist-oral",
+    "./skills/uist-poster"
+  ]
+}

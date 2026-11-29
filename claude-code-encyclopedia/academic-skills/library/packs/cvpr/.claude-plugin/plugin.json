@@ -1,0 +1,21 @@
+{
+  "name": "cvpr-conference-skills",
+  "version": "0.1.0",
+  "description": "Conference skills for CVPR: submission, response, camera-ready, talk, and poster.",
+  "skills": [
+    "./skills/cvpr-topic-selection",
+    "./skills/cvpr-workflow",
+    "./skills/cvpr-writing-style",
+    "./skills/cvpr-related-work",
+    "./skills/cvpr-experiments",
+    "./skills/cvpr-reproducibility",
+    "./skills/cvpr-supplementary",
+    "./skills/cvpr-artifact",
+    "./skills/cvpr-submission",
+    "./skills/cvpr-review-process",
+    "./skills/cvpr-author-response",
+    "./skills/cvpr-camera-ready",
+    "./skills/cvpr-oral",
+    "./skills/cvpr-poster"
+  ]
+}

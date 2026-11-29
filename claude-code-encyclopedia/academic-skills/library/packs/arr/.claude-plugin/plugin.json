@@ -1,0 +1,6 @@
+{
+  "name": "arr-submission-skills",
+  "version": "0.1.0",
+  "description": "ACL Rolling Review upload and commitment skills.",
+  "skills": ["./skills/arr-submission", "./skills/arr-commitment"]
+}

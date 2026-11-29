@@ -1,0 +1,21 @@
+{
+  "name": "soda-conference-skills",
+  "version": "0.1.0",
+  "description": "Conference skills for SODA.",
+  "skills": [
+    "./skills/soda-topic-selection",
+    "./skills/soda-workflow",
+    "./skills/soda-writing-style",
+    "./skills/soda-related-work",
+    "./skills/soda-experiments",
+    "./skills/soda-reproducibility",
+    "./skills/soda-supplementary",
+    "./skills/soda-artifact",
+    "./skills/soda-submission",
+    "./skills/soda-review-process",
+    "./skills/soda-author-response",
+    "./skills/soda-camera-ready",
+    "./skills/soda-oral",
+    "./skills/soda-poster"
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "name": "pods-conference-skills",
+  "version": "0.1.0",
+  "description": "Conference skills for PODS.",
+  "skills": [
+    "./skills/pods-topic-selection",
+    "./skills/pods-workflow",
+    "./skills/pods-writing-style",
+    "./skills/pods-related-work",
+    "./skills/pods-experiments",
+    "./skills/pods-reproducibility",
+    "./skills/pods-supplementary",
+    "./skills/pods-artifact",
+    "./skills/pods-submission",
+    "./skills/pods-review-process",
+    "./skills/pods-author-response",
+    "./skills/pods-camera-ready",
+    "./skills/pods-oral",
+    "./skills/pods-poster"
+  ]
+}

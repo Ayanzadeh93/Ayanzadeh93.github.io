@@ -1,0 +1,21 @@
+{
+  "name": "kdd-conference-skills",
+  "version": "0.1.0",
+  "description": "Conference skills for KDD.",
+  "skills": [
+    "./skills/kdd-topic-selection",
+    "./skills/kdd-workflow",
+    "./skills/kdd-writing-style",
+    "./skills/kdd-related-work",
+    "./skills/kdd-experiments",
+    "./skills/kdd-reproducibility",
+    "./skills/kdd-supplementary",
+    "./skills/kdd-artifact",
+    "./skills/kdd-submission",
+    "./skills/kdd-review-process",
+    "./skills/kdd-author-response",
+    "./skills/kdd-camera-ready",
+    "./skills/kdd-oral",
+    "./skills/kdd-poster"
+  ]
+}

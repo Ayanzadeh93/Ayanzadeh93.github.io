@@ -1,0 +1,21 @@
+{
+  "name": "ijcai-conference-skills",
+  "version": "0.1.0",
+  "description": "Conference skills for IJCAI.",
+  "skills": [
+    "./skills/ijcai-topic-selection",
+    "./skills/ijcai-workflow",
+    "./skills/ijcai-writing-style",
+    "./skills/ijcai-related-work",
+    "./skills/ijcai-experiments",
+    "./skills/ijcai-reproducibility",
+    "./skills/ijcai-supplementary",
+    "./skills/ijcai-artifact",
+    "./skills/ijcai-submission",
+    "./skills/ijcai-review-process",
+    "./skills/ijcai-author-response",
+    "./skills/ijcai-camera-ready",
+    "./skills/ijcai-oral",
+    "./skills/ijcai-poster"
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "name": "colt-conference-skills",
+  "version": "0.1.0",
+  "description": "Conference skills for COLT.",
+  "skills": [
+    "./skills/colt-topic-selection",
+    "./skills/colt-workflow",
+    "./skills/colt-writing-style",
+    "./skills/colt-related-work",
+    "./skills/colt-experiments",
+    "./skills/colt-reproducibility",
+    "./skills/colt-supplementary",
+    "./skills/colt-artifact",
+    "./skills/colt-submission",
+    "./skills/colt-review-process",
+    "./skills/colt-author-response",
+    "./skills/colt-camera-ready",
+    "./skills/colt-oral",
+    "./skills/colt-poster"
+  ]
+}

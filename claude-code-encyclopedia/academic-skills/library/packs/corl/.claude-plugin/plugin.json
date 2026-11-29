@@ -1,0 +1,21 @@
+{
+  "name": "corl-conference-skills",
+  "version": "0.1.0",
+  "description": "Conference skills for CoRL.",
+  "skills": [
+    "./skills/corl-topic-selection",
+    "./skills/corl-workflow",
+    "./skills/corl-writing-style",
+    "./skills/corl-related-work",
+    "./skills/corl-experiments",
+    "./skills/corl-reproducibility",
+    "./skills/corl-supplementary",
+    "./skills/corl-artifact",
+    "./skills/corl-submission",
+    "./skills/corl-review-process",
+    "./skills/corl-author-response",
+    "./skills/corl-camera-ready",
+    "./skills/corl-oral",
+    "./skills/corl-poster"
+  ]
+}

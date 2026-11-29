@@ -1,0 +1,21 @@
+{
+  "name": "3dv-conference-skills",
+  "version": "0.1.0",
+  "description": "Conference skills for 3DV.",
+  "skills": [
+    "./skills/3dv-topic-selection",
+    "./skills/3dv-workflow",
+    "./skills/3dv-writing-style",
+    "./skills/3dv-related-work",
+    "./skills/3dv-experiments",
+    "./skills/3dv-reproducibility",
+    "./skills/3dv-supplementary",
+    "./skills/3dv-artifact",
+    "./skills/3dv-submission",
+    "./skills/3dv-review-process",
+    "./skills/3dv-author-response",
+    "./skills/3dv-camera-ready",
+    "./skills/3dv-oral",
+    "./skills/3dv-poster"
+  ]
+}

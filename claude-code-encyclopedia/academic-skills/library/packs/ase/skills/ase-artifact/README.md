@@ -1,0 +1,9 @@
+# ase-artifact
+
+Use when preparing a ASE review artifact and a later public release. Keeps identifying URLs out of an anonymous review PDF.
+
+| Agent | Path |
+|---|---|
+| Claude Code | `~/.claude/skills/ase-artifact/` |
+| Codex | `~/.agents/skills/ase-artifact/` |
+| Antigravity | `~/.gemini/config/skills/ase-artifact/` |

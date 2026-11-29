@@ -1,0 +1,21 @@
+{
+  "name": "sp-conference-skills",
+  "version": "0.1.0",
+  "description": "Conference skills for IEEE S&P.",
+  "skills": [
+    "./skills/sp-topic-selection",
+    "./skills/sp-workflow",
+    "./skills/sp-writing-style",
+    "./skills/sp-related-work",
+    "./skills/sp-experiments",
+    "./skills/sp-reproducibility",
+    "./skills/sp-supplementary",
+    "./skills/sp-artifact",
+    "./skills/sp-submission",
+    "./skills/sp-review-process",
+    "./skills/sp-author-response",
+    "./skills/sp-camera-ready",
+    "./skills/sp-oral",
+    "./skills/sp-poster"
+  ]
+}

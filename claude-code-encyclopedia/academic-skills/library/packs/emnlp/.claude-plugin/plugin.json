@@ -1,0 +1,21 @@
+{
+  "name": "emnlp-conference-skills",
+  "version": "0.1.0",
+  "description": "Conference skills for EMNLP: submission, response, camera-ready, talk, and poster.",
+  "skills": [
+    "./skills/emnlp-topic-selection",
+    "./skills/emnlp-workflow",
+    "./skills/emnlp-writing-style",
+    "./skills/emnlp-related-work",
+    "./skills/emnlp-experiments",
+    "./skills/emnlp-reproducibility",
+    "./skills/emnlp-supplementary",
+    "./skills/emnlp-artifact",
+    "./skills/emnlp-submission",
+    "./skills/emnlp-review-process",
+    "./skills/emnlp-author-response",
+    "./skills/emnlp-camera-ready",
+    "./skills/emnlp-oral",
+    "./skills/emnlp-poster"
+  ]
+}

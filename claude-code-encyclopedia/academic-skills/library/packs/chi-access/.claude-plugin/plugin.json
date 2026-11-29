@@ -1,0 +1,21 @@
+{
+  "name": "chi-access-conference-skills",
+  "version": "0.1.0",
+  "description": "Conference skills for CHI accessibility: submission, response, camera-ready, talk, and poster.",
+  "skills": [
+    "./skills/chi-access-topic-selection",
+    "./skills/chi-access-workflow",
+    "./skills/chi-access-writing-style",
+    "./skills/chi-access-related-work",
+    "./skills/chi-access-experiments",
+    "./skills/chi-access-reproducibility",
+    "./skills/chi-access-supplementary",
+    "./skills/chi-access-artifact",
+    "./skills/chi-access-submission",
+    "./skills/chi-access-review-process",
+    "./skills/chi-access-author-response",
+    "./skills/chi-access-camera-ready",
+    "./skills/chi-access-oral",
+    "./skills/chi-access-poster"
+  ]
+}

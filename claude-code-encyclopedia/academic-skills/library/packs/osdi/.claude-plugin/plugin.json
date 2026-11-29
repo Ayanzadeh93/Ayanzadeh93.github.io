@@ -1,0 +1,21 @@
+{
+  "name": "osdi-conference-skills",
+  "version": "0.1.0",
+  "description": "Conference skills for OSDI.",
+  "skills": [
+    "./skills/osdi-topic-selection",
+    "./skills/osdi-workflow",
+    "./skills/osdi-writing-style",
+    "./skills/osdi-related-work",
+    "./skills/osdi-experiments",
+    "./skills/osdi-reproducibility",
+    "./skills/osdi-supplementary",
+    "./skills/osdi-artifact",
+    "./skills/osdi-submission",
+    "./skills/osdi-review-process",
+    "./skills/osdi-author-response",
+    "./skills/osdi-camera-ready",
+    "./skills/osdi-oral",
+    "./skills/osdi-poster"
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "name": "ccs-conference-skills",
+  "version": "0.1.0",
+  "description": "Conference skills for CCS.",
+  "skills": [
+    "./skills/ccs-topic-selection",
+    "./skills/ccs-workflow",
+    "./skills/ccs-writing-style",
+    "./skills/ccs-related-work",
+    "./skills/ccs-experiments",
+    "./skills/ccs-reproducibility",
+    "./skills/ccs-supplementary",
+    "./skills/ccs-artifact",
+    "./skills/ccs-submission",
+    "./skills/ccs-review-process",
+    "./skills/ccs-author-response",
+    "./skills/ccs-camera-ready",
+    "./skills/ccs-oral",
+    "./skills/ccs-poster"
+  ]
+}
