@@ -1,6 +1,6 @@
 ---
 name: ndss-artifact
-description: Use when preparing a NDSS review artifact and a later public release. Keeps identifying URLs out of an anonymous review PDF.
+description: Use when preparing an NDSS review artifact and a later public release. Keeps identifying URLs out of an anonymous review PDF.
 ---
 
 # NDSS artifact

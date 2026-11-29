@@ -1,6 +1,6 @@
 ---
 name: icalp-supplementary
-description: Use when splitting a ICALP paper from material reviewers may skip. The main file has to carry the claim. Does not raise the page cap.
+description: Use when splitting an ICALP paper from material reviewers may skip. The main file has to carry the claim. Does not raise the page cap.
 ---
 
 # ICALP supplementary material

@@ -1,6 +1,6 @@
 # ndss-submission
 
-Use when auditing a NDSS PDF before upload. Checks the live call, the template, and anonymity. Does not write the paper.
+Use when auditing an NDSS PDF before upload. Checks the live call, the template, and anonymity. Does not write the paper.
 
 | Agent | Path |
 |---|---|

@@ -1,6 +1,6 @@
 # www-artifact
 
-Use when preparing a The Web Conference review artifact and a later public release. Keeps identifying URLs out of an anonymous review PDF.
+Use when preparing a review artifact for The Web Conference and a later public release. Keeps identifying URLs out of an anonymous review PDF.
 
 | Agent | Path |
 |---|---|

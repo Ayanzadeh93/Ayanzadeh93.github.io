@@ -1,6 +1,6 @@
 ---
 name: acmmm-artifact
-description: Use when preparing a ACM Multimedia review artifact and a later public release. Keeps identifying URLs out of an anonymous review PDF.
+description: Use when preparing an ACM Multimedia review artifact and a later public release. Keeps identifying URLs out of an anonymous review PDF.
 ---
 
 # ACM Multimedia artifact

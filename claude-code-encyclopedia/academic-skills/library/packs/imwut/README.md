@@ -12,16 +12,16 @@ Call: https://dl.acm.org/journal/imwut/author-guidelines
 | [imwut-workflow](skills/imwut-workflow/) | Use when ordering work toward IMWUT. Hands off to the stage skill instead of writing the paper. |
 | [imwut-writing-style](skills/imwut-writing-style/) | Use when revising prose for IMWUT. Does not check the PDF page count. |
 | [imwut-related-work](skills/imwut-related-work/) | Use when drafting related work for IMWUT. Keeps the sibling venues and third-person self-citation. |
-| [imwut-experiments](skills/imwut-experiments/) | Use when choosing evidence for a IMWUT claim. Does not fill the submission form. |
-| [imwut-reproducibility](skills/imwut-reproducibility/) | Use when recording the split, metric, and command behind a IMWUT result. |
-| [imwut-supplementary](skills/imwut-supplementary/) | Use when splitting a IMWUT paper between the main file and extra material. |
+| [imwut-experiments](skills/imwut-experiments/) | Use when choosing evidence for an IMWUT claim. Does not fill the submission form. |
+| [imwut-reproducibility](skills/imwut-reproducibility/) | Use when recording the split, metric, and command behind an IMWUT result. |
+| [imwut-supplementary](skills/imwut-supplementary/) | Use when splitting an IMWUT paper between the main file and extra material. |
 | [imwut-artifact](skills/imwut-artifact/) | Use when preparing an anonymous review artifact and a later public release for IMWUT. |
-| [imwut-submission](skills/imwut-submission/) | Use when auditing a IMWUT manuscript before upload. Checks the live call, the template, and anonymity. |
+| [imwut-submission](skills/imwut-submission/) | Use when auditing an IMWUT manuscript before upload. Checks the live call, the template, and anonymity. |
 | [imwut-review-process](skills/imwut-review-process/) | Use when reading IMWUT reviews before any rewrite. Does not draft the response. |
 | [imwut-author-response](skills/imwut-author-response/) | Use when writing the IMWUT author response or revision. Stays inside the live limit and does not add a new claim. |
 | [imwut-camera-ready](skills/imwut-camera-ready/) | Use after acceptance at IMWUT to restore names and apply only the edits the response promised. |
 | [imwut-oral](skills/imwut-oral/) | Use when cutting an accepted IMWUT paper into the assigned talk slot. |
-| [imwut-poster](skills/imwut-poster/) | Use when laying out a IMWUT poster. Confirms the board before choosing a size. |
+| [imwut-poster](skills/imwut-poster/) | Use when laying out an IMWUT poster. Confirms the board before choosing a size. |
 
 ## Install
 

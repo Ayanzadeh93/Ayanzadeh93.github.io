@@ -12,6 +12,7 @@
     "./skills/emnlp-supplementary",
     "./skills/emnlp-artifact",
     "./skills/emnlp-submission",
+    "./skills/emnlp-commitment",
     "./skills/emnlp-review-process",
     "./skills/emnlp-author-response",
     "./skills/emnlp-camera-ready",

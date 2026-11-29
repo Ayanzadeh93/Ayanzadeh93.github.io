@@ -1,6 +1,6 @@
 # osdi-submission
 
-Use when auditing a OSDI PDF before upload. Checks the live call, the template, and anonymity. Does not write the paper.
+Use when auditing an OSDI PDF before upload. Checks the live call, the template, and anonymity. Does not write the paper.
 
 | Agent | Path |
 |---|---|

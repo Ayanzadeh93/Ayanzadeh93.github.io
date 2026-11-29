@@ -1,6 +1,6 @@
 # www-supplementary
 
-Use when splitting a The Web Conference paper from material reviewers may skip. The main file has to carry the claim. Does not raise the page cap.
+Use when splitting a paper for The Web Conference from material reviewers may skip. The main file has to carry the claim. Does not raise the page cap.
 
 | Agent | Path |
 |---|---|

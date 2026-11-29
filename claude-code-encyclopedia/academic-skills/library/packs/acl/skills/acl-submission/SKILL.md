@@ -9,7 +9,7 @@ ACL main-conference review goes through ACL Rolling Review. Run [arr-submission]
 
 ## When to use
 
-The user is working on a ACL paper. Task: Audit the files against the live call before upload.
+The user is working on an ACL paper. Task: Audit the files against the live call before upload.
 
 Use the other skills in this pack for the other stages. Shared talk and poster structure, if you need the general version, lives in `skills/shared/oral-talk/` and `skills/shared/poster/`.
 

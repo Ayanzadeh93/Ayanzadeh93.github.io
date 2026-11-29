@@ -1,6 +1,6 @@
 # icra-supplementary
 
-Use when splitting a ICRA paper between the main file and extra material.
+Use when splitting an ICRA paper between the main file and extra material.
 
 ## Install
 

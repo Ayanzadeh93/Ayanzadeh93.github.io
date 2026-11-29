@@ -7,8 +7,8 @@ description: Use when auditing a SoCG PDF before upload. Checks the live call, t
 
 Run this on the built paper. Do not use it to choose the venue or to answer reviews.
 
-Author instructions: https://socg.org/
-Template: https://socg.org/
+Author instructions: https://www.computational-geometry.org/
+Template: https://www.computational-geometry.org/
 
 No SoCG page limit is stored. Open the current call. Do not reuse a number from SoCG's sibling venues. Template and anonymity are whatever the current SoCG call names. Sibling conferences in this list are SODA, STOC, or a graphics venue if the claim is a system.
 

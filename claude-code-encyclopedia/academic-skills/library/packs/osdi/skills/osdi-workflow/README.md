@@ -1,6 +1,6 @@
 # osdi-workflow
 
-Use when ordering a OSDI paper from a frozen claim to the upload, any response the call offers, and camera-ready. Does not write those files.
+Use when ordering an OSDI paper from a frozen claim to the upload, any response the call offers, and camera-ready. Does not write those files.
 
 | Agent | Path |
 |---|---|

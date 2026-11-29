@@ -1,6 +1,6 @@
 ---
 name: eacl-poster
-description: Use when laying out a EACL poster. Confirms the board before choosing a size.
+description: Use when laying out an EACL poster. Confirms the board before choosing a size.
 ---
 
 # EACL: poster

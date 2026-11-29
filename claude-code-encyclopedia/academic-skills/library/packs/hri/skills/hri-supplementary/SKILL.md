@@ -1,6 +1,6 @@
 ---
 name: hri-supplementary
-description: Use when splitting a HRI paper from material reviewers may skip. The main file has to carry the claim. Does not raise the page cap.
+description: Use when splitting an HRI paper from material reviewers may skip. The main file has to carry the claim. Does not raise the page cap.
 ---
 
 # HRI supplementary material

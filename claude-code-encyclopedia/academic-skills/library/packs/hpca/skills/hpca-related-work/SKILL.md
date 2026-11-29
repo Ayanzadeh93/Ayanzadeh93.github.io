@@ -16,7 +16,7 @@ Search HPCA, ISCA, and MICRO. List every author in the reference, as the 2027 pa
 3. Cite the authors' own papers in the third person while the review copy is anonymous.
 4. Do not replace the bibliography with the word Anonymous unless the current call says to.
 
-Use the shared literature skill for the reading list. This skill decides what stays in a HPCA paper.
+Use the shared literature skill for the reading list. This skill decides what stays in an HPCA paper.
 
 ## Desk-reject and review risks
 

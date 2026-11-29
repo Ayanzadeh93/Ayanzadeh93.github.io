@@ -1,6 +1,6 @@
 # icra-poster
 
-Use when laying out a ICRA poster. Confirms the board before choosing a size.
+Use when laying out an ICRA poster. Confirms the board before choosing a size.
 
 ## Install
 

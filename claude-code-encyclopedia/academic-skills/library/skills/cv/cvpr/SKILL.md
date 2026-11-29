@@ -7,7 +7,7 @@ description: Check a CVPR submission against the current CVF author guidelines b
 
 ## When to use
 
-The user is submitting, revising, or rebutting a CVPR paper. For the talk, use `skills/shared/oral-talk/`. For the poster, use `skills/shared/poster/` and then `skills/cv/cvpr/poster/`.
+The user is submitting, revising, or rebutting a CVPR paper. For the talk, use `skills/shared/oral-talk/`. For the poster, use `skills/shared/poster/` and then `packs/cvpr/skills/cvpr-poster/`.
 
 ## Verify first
 

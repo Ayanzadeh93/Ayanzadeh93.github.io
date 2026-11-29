@@ -1,6 +1,6 @@
 # eacl-supplementary
 
-Use when splitting a EACL paper between the main file and extra material.
+Use when splitting an EACL paper between the main file and extra material.
 
 ## Install
 

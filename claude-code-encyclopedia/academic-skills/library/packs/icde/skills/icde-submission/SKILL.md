@@ -1,6 +1,6 @@
 ---
 name: icde-submission
-description: Use when auditing a ICDE PDF before upload. Checks the live call, the template, and anonymity. Does not write the paper.
+description: Use when auditing an ICDE PDF before upload. Checks the live call, the template, and anonymity. Does not write the paper.
 ---
 
 # ICDE submission

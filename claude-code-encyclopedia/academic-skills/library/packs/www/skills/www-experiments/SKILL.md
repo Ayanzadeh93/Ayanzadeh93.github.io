@@ -7,9 +7,9 @@ description: Use when choosing the evidence for one The Web Conference claim. Do
 
 Use this to decide what goes in the main paper. Reproduction details belong to `www-reproducibility`. Extra proofs and grids belong to `www-supplementary`.
 
-Put the evidence for the The Web claim in the pages the call counts. A number needs a run, a theorem needs a proof, and a study needs the method. Do not type a cell from memory. Reviewers are not required to open a supplement unless the call says they are.
+Put the evidence for the Web claim in the pages the call counts. A number needs a run, a theorem needs a proof, and a study needs the method. Do not type a cell from memory. Reviewers are not required to open a supplement unless the call says they are.
 
-Stored length, so you know what "main paper" means: No The Web Conference page limit is stored. Open the current call. Do not reuse a number from The Web Conference's sibling venues. Template and anonymity are whatever the current The Web Conference call names. Sibling conferences in this list are SIGIR, KDD, or WWW's own tracks.
+Stored length, so you know what "main paper" means: No The Web Conference page limit is stored. Open the current call. Do not reuse a number from The Web Conference's sibling venues. Template and anonymity are whatever the current call for The Web Conference names. Sibling conferences in this list are SIGIR, KDD, or WWW's own tracks.
 
 ## What the main file has to contain
 
@@ -24,7 +24,7 @@ Stored length, so you know what "main paper" means: No The Web Conference page l
 |---|---|---|
 | The result the claim needs is only in a supplement | Reviewers can miss it | Move it into the main file or narrow the claim |
 | A number or a theorem with no source in the paper | Unsupported | Point at the run or the proof, or delete it |
-| Template taken from SIGIR | Wrong format | Rebuild with the The Web Conference template |
+| Template taken from SIGIR | Wrong format | Rebuild with The Web Conference template |
 
 ## Output
 

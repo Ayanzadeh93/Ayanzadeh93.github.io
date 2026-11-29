@@ -9,7 +9,7 @@ Use this after `socg-review-process` has ranked the comments. Do not use it to d
 
 No SoCG response length is stored. If the current call has no response, do not write one. If it has one, stay inside the posted limit and do not add a contribution.
 
-Instructions: https://socg.org/
+Instructions: https://www.computational-geometry.org/
 
 ## What goes in
 

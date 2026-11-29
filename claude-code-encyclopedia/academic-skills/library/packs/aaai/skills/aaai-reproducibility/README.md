@@ -1,6 +1,6 @@
 # aaai-reproducibility
 
-Use when recording the proof, split, or command behind a AAAI result. Marks anything not yet done as planned. Does not invent a number.
+Use when recording the proof, split, or command behind an AAAI result. Marks anything not yet done as planned. Does not invent a number.
 
 | Agent | Path |
 |---|---|

@@ -1,6 +1,6 @@
 ---
 name: icse-submission
-description: Use when auditing a ICSE PDF before upload. Checks the live call, the template, and anonymity. Does not write the paper.
+description: Use when auditing an ICSE PDF before upload. Checks the live call, the template, and anonymity. Does not write the paper.
 ---
 
 # ICSE submission

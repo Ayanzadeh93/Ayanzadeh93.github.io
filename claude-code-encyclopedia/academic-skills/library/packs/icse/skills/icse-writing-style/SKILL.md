@@ -1,6 +1,6 @@
 ---
 name: icse-writing-style
-description: Use when revising sentences for a ICSE reviewer. Puts the claim on the first page. Does not count pages or strip the author block.
+description: Use when revising sentences for an ICSE reviewer. Puts the claim on the first page. Does not count pages or strip the author block.
 ---
 
 # ICSE writing style
@@ -11,7 +11,7 @@ Name the software engineering question and the result on the first page. Line nu
 
 ## What the first page has to do
 
-A reviewer who stops at the first page should know the claim, the reason it is a ICSE paper, and the result that supports it.
+A reviewer who stops at the first page should know the claim, the reason it is an ICSE paper, and the result that supports it.
 
 1. Sentence one is the claim, not the history of the field.
 2. Sentence two says why this venue's reviewer is the right reader.

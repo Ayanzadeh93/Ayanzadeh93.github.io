@@ -1,6 +1,6 @@
 ---
 name: www-submission
-description: Use when auditing a The Web Conference PDF before upload. Checks the live call, the template, and anonymity. Does not write the paper.
+description: Use when auditing a PDF for The Web Conference before upload. Checks the live call, the template, and anonymity. Does not write the paper.
 ---
 
 # The Web Conference submission
@@ -10,7 +10,7 @@ Run this on the built paper. Do not use it to choose the venue or to answer revi
 Author instructions: https://www2026.thewebconf.org/
 Template: https://www2026.thewebconf.org/
 
-No The Web Conference page limit is stored. Open the current call. Do not reuse a number from The Web Conference's sibling venues. Template and anonymity are whatever the current The Web Conference call names. Sibling conferences in this list are SIGIR, KDD, or WWW's own tracks.
+No The Web Conference page limit is stored. Open the current call. Do not reuse a number from The Web Conference's sibling venues. Template and anonymity are whatever the current call for The Web Conference names. Sibling conferences in this list are SIGIR, KDD, or WWW's own tracks.
 
 ## Build from the kit
 
@@ -18,11 +18,11 @@ Use only the template named on this year's The Web Conference page. Do not edit 
 
 ## What this call adds
 
-Open the current The Web Conference call before you rely on a track list, a rebuttal, or a desk-reject rule. Nothing in this skill invents one. If the call has several tracks, the cap and the review rules may differ. Pick the track first.
+Open the current call for The Web Conference before you rely on a track list, a rebuttal, or a desk-reject rule. Nothing in this skill invents one. If the call has several tracks, the cap and the review rules may differ. Pick the track first.
 
 ## Anonymity
 
-Follow the anonymity rule on the current The Web Conference call. If it requires an anonymous PDF, remove names, affiliations, acknowledgements, and identifying URLs. If it does not, do not strip the authors.
+Follow the anonymity rule on the current call for The Web Conference. If it requires an anonymous PDF, remove names, affiliations, acknowledgements, and identifying URLs. If it does not, do not strip the authors.
 
 ## Mechanical sweep
 

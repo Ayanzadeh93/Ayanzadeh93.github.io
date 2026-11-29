@@ -1,6 +1,6 @@
 ---
 name: infocom-artifact
-description: Use when preparing a INFOCOM review artifact and a later public release. Keeps identifying URLs out of an anonymous review PDF.
+description: Use when preparing an INFOCOM review artifact and a later public release. Keeps identifying URLs out of an anonymous review PDF.
 ---
 
 # INFOCOM artifact

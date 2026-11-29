@@ -16,7 +16,7 @@ Search ACM Multimedia, then CVPR and SIGGRAPH only for the overlapping method. K
 3. Cite the authors' own papers in the third person while the review copy is anonymous.
 4. Do not replace the bibliography with the word Anonymous unless the current call says to.
 
-Use the shared literature skill for the reading list. This skill decides what stays in a ACM Multimedia paper.
+Use the shared literature skill for the reading list. This skill decides what stays in an ACM Multimedia paper.
 
 ## Desk-reject and review risks
 

@@ -16,7 +16,7 @@ Search INFOCOM, then SIGCOMM, MobiCom, or NSDI. While the copy is anonymous, cit
 3. Cite the authors' own papers in the third person while the review copy is anonymous.
 4. Do not replace the bibliography with the word Anonymous unless the current call says to.
 
-Use the shared literature skill for the reading list. This skill decides what stays in a INFOCOM paper.
+Use the shared literature skill for the reading list. This skill decides what stays in an INFOCOM paper.
 
 ## Desk-reject and review risks
 

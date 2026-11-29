@@ -11,14 +11,14 @@ Stored length: HPCA 2027 main-track page: papers are at most 11 pages of single-
 | Skill | What it does |
 |---|---|
 | [hpca-topic-selection](skills/hpca-topic-selection/) | Use when deciding whether a paper belongs at HPCA rather than ISCA, MICRO, or ASPLOS. Tests the claim against what HPCA reviews. Does not audit the PDF or write a response. |
-| [hpca-workflow](skills/hpca-workflow/) | Use when ordering a HPCA paper from a frozen claim to the upload, any response the call offers, and camera-ready. Does not write those files. |
-| [hpca-writing-style](skills/hpca-writing-style/) | Use when revising sentences for a HPCA reviewer. Puts the claim on the first page. Does not count pages or strip the author block. |
+| [hpca-workflow](skills/hpca-workflow/) | Use when ordering an HPCA paper from a frozen claim to the upload, any response the call offers, and camera-ready. Does not write those files. |
+| [hpca-writing-style](skills/hpca-writing-style/) | Use when revising sentences for an HPCA reviewer. Puts the claim on the first page. Does not count pages or strip the author block. |
 | [hpca-related-work](skills/hpca-related-work/) | Use when writing HPCA related work. Keeps the closest papers and third-person self-citation while the review copy is anonymous. Does not anonymize the bibliography unless the call says to. |
 | [hpca-experiments](skills/hpca-experiments/) | Use when choosing the evidence for one HPCA claim. Does not fill the submission form or write the response. |
-| [hpca-reproducibility](skills/hpca-reproducibility/) | Use when recording the proof, split, or command behind a HPCA result. Marks anything not yet done as planned. Does not invent a number. |
-| [hpca-supplementary](skills/hpca-supplementary/) | Use when splitting a HPCA paper from material reviewers may skip. The main file has to carry the claim. Does not raise the page cap. |
-| [hpca-artifact](skills/hpca-artifact/) | Use when preparing a HPCA review artifact and a later public release. Keeps identifying URLs out of an anonymous review PDF. |
-| [hpca-submission](skills/hpca-submission/) | Use when auditing a HPCA PDF before upload. Checks the live call, the template, and anonymity. Does not write the paper. |
+| [hpca-reproducibility](skills/hpca-reproducibility/) | Use when recording the proof, split, or command behind an HPCA result. Marks anything not yet done as planned. Does not invent a number. |
+| [hpca-supplementary](skills/hpca-supplementary/) | Use when splitting an HPCA paper from material reviewers may skip. The main file has to carry the claim. Does not raise the page cap. |
+| [hpca-artifact](skills/hpca-artifact/) | Use when preparing an HPCA review artifact and a later public release. Keeps identifying URLs out of an anonymous review PDF. |
+| [hpca-submission](skills/hpca-submission/) | Use when auditing an HPCA PDF before upload. Checks the live call, the template, and anonymity. Does not write the paper. |
 | [hpca-review-process](skills/hpca-review-process/) | Use when reading HPCA reviews before any rewrite. Separates a factual error from a preference. Does not draft the response. |
 | [hpca-author-response](skills/hpca-author-response/) | Use when HPCA has opened an author response or a revision. Stays inside the posted limit and does not add a new claim. |
 | [hpca-camera-ready](skills/hpca-camera-ready/) | Use after acceptance at HPCA to restore names and apply only the edits the response promised. Does not add a result. |

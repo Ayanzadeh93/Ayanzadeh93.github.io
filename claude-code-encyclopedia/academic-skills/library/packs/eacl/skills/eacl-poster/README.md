@@ -1,6 +1,6 @@
 # eacl-poster
 
-Use when laying out a EACL poster. Confirms the board before choosing a size.
+Use when laying out an EACL poster. Confirms the board before choosing a size.
 
 ## Install
 

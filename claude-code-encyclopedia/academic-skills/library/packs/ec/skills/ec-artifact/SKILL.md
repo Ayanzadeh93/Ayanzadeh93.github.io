@@ -1,6 +1,6 @@
 ---
 name: ec-artifact
-description: Use when preparing a EC review artifact and a later public release. Keeps identifying URLs out of an anonymous review PDF.
+description: Use when preparing an EC review artifact and a later public release. Keeps identifying URLs out of an anonymous review PDF.
 ---
 
 # EC artifact

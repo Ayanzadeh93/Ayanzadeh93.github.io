@@ -1,6 +1,6 @@
 ---
 name: acmmm-writing-style
-description: Use when revising sentences for a ACM Multimedia reviewer. Puts the claim on the first page. Does not count pages or strip the author block.
+description: Use when revising sentences for an ACM Multimedia reviewer. Puts the claim on the first page. Does not count pages or strip the author block.
 ---
 
 # ACM Multimedia writing style
@@ -11,7 +11,7 @@ Name the modality in the first paragraph. Do not write a CVPR introduction and s
 
 ## What the first page has to do
 
-A reviewer who stops at the first page should know the claim, the reason it is a ACM Multimedia paper, and the result that supports it.
+A reviewer who stops at the first page should know the claim, the reason it is an ACM Multimedia paper, and the result that supports it.
 
 1. Sentence one is the claim, not the history of the field.
 2. Sentence two says why this venue's reviewer is the right reader.

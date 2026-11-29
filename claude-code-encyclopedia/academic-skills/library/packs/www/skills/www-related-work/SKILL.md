@@ -16,7 +16,7 @@ Search The Web Conference, then SIGIR, KDD, or WWW's own tracks. While the copy 
 3. Cite the authors' own papers in the third person while the review copy is anonymous.
 4. Do not replace the bibliography with the word Anonymous unless the current call says to.
 
-Use the shared literature skill for the reading list. This skill decides what stays in a The Web Conference paper.
+Use the shared literature skill for the reading list. This skill decides what stays in a paper for The Web Conference.
 
 ## Desk-reject and review risks
 

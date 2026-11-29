@@ -7,7 +7,7 @@ description: Use when ordering work toward EACL. Hands off to the stage skill in
 
 Freeze the claim with the topic-selection skill. Then experiments, related work, the submission audit, the response, and camera-ready.
 
-EACL is a commitment target. The submission skill in this pack only checks that commitment. The upload gates live in packs/arr/skills/arr-submission.
+EACL is a commitment target. A paper is reviewed through ACL Rolling Review (ARR) and then committed to EACL. `eacl-submission` audits the manuscript before the ARR upload, and `eacl-commitment` checks the commitment afterwards. The upload gates live in packs/arr/skills/arr-submission.
 
 Open the current call before acting on a number. If it disagrees with this skill, follow the live page.
 

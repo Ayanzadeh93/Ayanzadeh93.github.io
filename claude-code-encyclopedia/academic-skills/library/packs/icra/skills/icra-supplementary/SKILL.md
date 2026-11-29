@@ -1,6 +1,6 @@
 ---
 name: icra-supplementary
-description: Use when splitting a ICRA paper between the main file and extra material.
+description: Use when splitting an ICRA paper between the main file and extra material.
 ---
 
 # ICRA: supplementary

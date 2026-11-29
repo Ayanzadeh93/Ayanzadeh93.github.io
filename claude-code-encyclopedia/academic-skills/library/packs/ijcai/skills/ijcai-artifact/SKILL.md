@@ -1,6 +1,6 @@
 ---
 name: ijcai-artifact
-description: Use when preparing a IJCAI review artifact and a later public release. Keeps identifying URLs out of an anonymous review PDF.
+description: Use when preparing an IJCAI review artifact and a later public release. Keeps identifying URLs out of an anonymous review PDF.
 ---
 
 # IJCAI artifact

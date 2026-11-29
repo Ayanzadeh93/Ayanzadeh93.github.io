@@ -11,14 +11,14 @@ Stored length: HRI 2026 full papers: up to eight pages, including figures, exclu
 | Skill | What it does |
 |---|---|
 | [hri-topic-selection](skills/hri-topic-selection/) | Use when deciding whether a paper belongs at HRI rather than CHI, IUI, or RO-MAN. Tests the claim against what HRI reviews. Does not audit the PDF or write a response. |
-| [hri-workflow](skills/hri-workflow/) | Use when ordering a HRI paper from a frozen claim to the upload, any response the call offers, and camera-ready. Does not write those files. |
-| [hri-writing-style](skills/hri-writing-style/) | Use when revising sentences for a HRI reviewer. Puts the claim on the first page. Does not count pages or strip the author block. |
+| [hri-workflow](skills/hri-workflow/) | Use when ordering an HRI paper from a frozen claim to the upload, any response the call offers, and camera-ready. Does not write those files. |
+| [hri-writing-style](skills/hri-writing-style/) | Use when revising sentences for an HRI reviewer. Puts the claim on the first page. Does not count pages or strip the author block. |
 | [hri-related-work](skills/hri-related-work/) | Use when writing HRI related work. Keeps the closest papers and third-person self-citation while the review copy is anonymous. Does not anonymize the bibliography unless the call says to. |
 | [hri-experiments](skills/hri-experiments/) | Use when choosing the evidence for one HRI claim. Does not fill the submission form or write the response. |
-| [hri-reproducibility](skills/hri-reproducibility/) | Use when recording the proof, split, or command behind a HRI result. Marks anything not yet done as planned. Does not invent a number. |
-| [hri-supplementary](skills/hri-supplementary/) | Use when splitting a HRI paper from material reviewers may skip. The main file has to carry the claim. Does not raise the page cap. |
-| [hri-artifact](skills/hri-artifact/) | Use when preparing a HRI review artifact and a later public release. Keeps identifying URLs out of an anonymous review PDF. |
-| [hri-submission](skills/hri-submission/) | Use when auditing a HRI PDF before upload. Checks the live call, the template, and anonymity. Does not write the paper. |
+| [hri-reproducibility](skills/hri-reproducibility/) | Use when recording the proof, split, or command behind an HRI result. Marks anything not yet done as planned. Does not invent a number. |
+| [hri-supplementary](skills/hri-supplementary/) | Use when splitting an HRI paper from material reviewers may skip. The main file has to carry the claim. Does not raise the page cap. |
+| [hri-artifact](skills/hri-artifact/) | Use when preparing an HRI review artifact and a later public release. Keeps identifying URLs out of an anonymous review PDF. |
+| [hri-submission](skills/hri-submission/) | Use when auditing an HRI PDF before upload. Checks the live call, the template, and anonymity. Does not write the paper. |
 | [hri-review-process](skills/hri-review-process/) | Use when reading HRI reviews before any rewrite. Separates a factual error from a preference. Does not draft the response. |
 | [hri-author-response](skills/hri-author-response/) | Use when HRI has opened an author response or a revision. Stays inside the posted limit and does not add a new claim. |
 | [hri-camera-ready](skills/hri-camera-ready/) | Use after acceptance at HRI to restore names and apply only the edits the response promised. Does not add a result. |

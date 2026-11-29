@@ -11,7 +11,7 @@ Open the current call before treating the notes below as final: https://www.ieee
 
 ## The claim test
 
-Write the contribution as a security or privacy result. The pack id is sp. A cryptographic proof with no system belongs at CRYPTO or Eurocrypt. Do not reuse a USENIX Security page cap.
+Write the contribution as a security or privacy result. A cryptographic proof with no system belongs at CRYPTO or Eurocrypt. Do not reuse a USENIX Security page cap.
 
 ## Where it goes instead
 

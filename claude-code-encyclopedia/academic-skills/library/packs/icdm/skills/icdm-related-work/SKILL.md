@@ -16,7 +16,7 @@ Search ICDM, then KDD, SDM, or WWW. While the copy is anonymous, cite your own p
 3. Cite the authors' own papers in the third person while the review copy is anonymous.
 4. Do not replace the bibliography with the word Anonymous unless the current call says to.
 
-Use the shared literature skill for the reading list. This skill decides what stays in a ICDM paper.
+Use the shared literature skill for the reading list. This skill decides what stays in an ICDM paper.
 
 ## Desk-reject and review risks
 

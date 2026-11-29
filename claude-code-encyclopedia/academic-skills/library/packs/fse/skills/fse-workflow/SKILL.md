@@ -1,6 +1,6 @@
 ---
 name: fse-workflow
-description: Use when ordering a FSE paper from a frozen claim to the upload, any response the call offers, and camera-ready. Does not write those files.
+description: Use when ordering an FSE paper from a frozen claim to the upload, any response the call offers, and camera-ready. Does not write those files.
 ---
 
 # FSE workflow

@@ -1,6 +1,6 @@
 ---
 name: vr-supplementary
-description: Use when splitting a IEEE VR paper from material reviewers may skip. The main file has to carry the claim. Does not raise the page cap.
+description: Use when splitting an IEEE VR paper from material reviewers may skip. The main file has to carry the claim. Does not raise the page cap.
 ---
 
 # IEEE VR supplementary material

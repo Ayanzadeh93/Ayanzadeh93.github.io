@@ -2,7 +2,7 @@
 
 CORE 2026 rank: `A*`. This is a label from the [ICORE 2026 list](https://portal.core.edu.au/conf-ranks/), not a submission rule. The folder stays here if a later edition changes the rank. Browse [by rank](../by-rank/).
 
-Conference skills for ACL (Natural language processing). Fourteen skills, one folder each. Each folder has a `SKILL.md` for the agent, a `README.md` for the person installing it, and a `references/sources.md` file.
+Conference skills for ACL (Natural language processing). Fifteen skills, one folder each. Each folder has a `SKILL.md` for the agent, a `README.md` for the person installing it, and a `references/sources.md` file.
 
 This pack does not copy the upstream journal-and-conference packs. Those packs already exist. This one is the conference checklist for the same stages, written to be installed on its own.
 
@@ -23,6 +23,7 @@ A limitations section is required. In the 2026 snapshot a missing one was a desk
 | [acl-supplementary](skills/acl-supplementary/) | Split the main paper from the file reviewers may skip. |
 | [acl-artifact](skills/acl-artifact/) | Prepare the anonymous review artifact and the public release. |
 | [acl-submission](skills/acl-submission/) | Audit the files against the live call before upload. |
+| [acl-commitment](skills/acl-commitment/) | Commit an ARR-reviewed paper to ACL, once the upload and the reviews are done. |
 | [acl-review-process](skills/acl-review-process/) | Read the reviews in the order that can change the decision. |
 | [acl-author-response](skills/acl-author-response/) | Answer the reviews inside this venue's response format. |
 | [acl-camera-ready](skills/acl-camera-ready/) | Turn the accepted paper into the version of record. |

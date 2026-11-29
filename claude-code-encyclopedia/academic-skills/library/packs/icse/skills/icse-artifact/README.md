@@ -1,6 +1,6 @@
 # icse-artifact
 
-Use when preparing a ICSE review artifact and a later public release. Keeps identifying URLs out of an anonymous review PDF.
+Use when preparing an ICSE review artifact and a later public release. Keeps identifying URLs out of an anonymous review PDF.
 
 | Agent | Path |
 |---|---|

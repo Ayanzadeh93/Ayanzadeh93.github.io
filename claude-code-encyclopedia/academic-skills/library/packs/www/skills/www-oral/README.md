@@ -1,6 +1,6 @@
 # www-oral
 
-Use when cutting an accepted The Web Conference paper into the assigned talk. Confirms the minutes before building slides. Does not design a poster.
+Use when cutting an accepted paper for The Web Conference into the assigned talk. Confirms the minutes before building slides. Does not design a poster.
 
 | Agent | Path |
 |---|---|

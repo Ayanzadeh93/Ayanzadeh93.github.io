@@ -11,14 +11,14 @@ Stored length: ISCA 2026 submission guidelines: a maximum of 11 pages of single-
 | Skill | What it does |
 |---|---|
 | [isca-topic-selection](skills/isca-topic-selection/) | Use when deciding whether a paper belongs at ISCA rather than MICRO, HPCA, or ASPLOS. Tests the claim against what ISCA reviews. Does not audit the PDF or write a response. |
-| [isca-workflow](skills/isca-workflow/) | Use when ordering a ISCA paper from a frozen claim to the upload, any response the call offers, and camera-ready. Does not write those files. |
-| [isca-writing-style](skills/isca-writing-style/) | Use when revising sentences for a ISCA reviewer. Puts the claim on the first page. Does not count pages or strip the author block. |
+| [isca-workflow](skills/isca-workflow/) | Use when ordering an ISCA paper from a frozen claim to the upload, any response the call offers, and camera-ready. Does not write those files. |
+| [isca-writing-style](skills/isca-writing-style/) | Use when revising sentences for an ISCA reviewer. Puts the claim on the first page. Does not count pages or strip the author block. |
 | [isca-related-work](skills/isca-related-work/) | Use when writing ISCA related work. Keeps the closest papers and third-person self-citation while the review copy is anonymous. Does not anonymize the bibliography unless the call says to. |
 | [isca-experiments](skills/isca-experiments/) | Use when choosing the evidence for one ISCA claim. Does not fill the submission form or write the response. |
-| [isca-reproducibility](skills/isca-reproducibility/) | Use when recording the proof, split, or command behind a ISCA result. Marks anything not yet done as planned. Does not invent a number. |
-| [isca-supplementary](skills/isca-supplementary/) | Use when splitting a ISCA paper from material reviewers may skip. The main file has to carry the claim. Does not raise the page cap. |
-| [isca-artifact](skills/isca-artifact/) | Use when preparing a ISCA review artifact and a later public release. Keeps identifying URLs out of an anonymous review PDF. |
-| [isca-submission](skills/isca-submission/) | Use when auditing a ISCA PDF before upload. Checks the live call, the template, and anonymity. Does not write the paper. |
+| [isca-reproducibility](skills/isca-reproducibility/) | Use when recording the proof, split, or command behind an ISCA result. Marks anything not yet done as planned. Does not invent a number. |
+| [isca-supplementary](skills/isca-supplementary/) | Use when splitting an ISCA paper from material reviewers may skip. The main file has to carry the claim. Does not raise the page cap. |
+| [isca-artifact](skills/isca-artifact/) | Use when preparing an ISCA review artifact and a later public release. Keeps identifying URLs out of an anonymous review PDF. |
+| [isca-submission](skills/isca-submission/) | Use when auditing an ISCA PDF before upload. Checks the live call, the template, and anonymity. Does not write the paper. |
 | [isca-review-process](skills/isca-review-process/) | Use when reading ISCA reviews before any rewrite. Separates a factual error from a preference. Does not draft the response. |
 | [isca-author-response](skills/isca-author-response/) | Use when ISCA has opened an author response or a revision. Stays inside the posted limit and does not add a new claim. |
 | [isca-camera-ready](skills/isca-camera-ready/) | Use after acceptance at ISCA to restore names and apply only the edits the response promised. Does not add a result. |

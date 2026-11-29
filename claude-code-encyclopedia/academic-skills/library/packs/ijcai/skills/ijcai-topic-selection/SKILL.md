@@ -11,7 +11,7 @@ Open the current call before treating the notes below as final: https://proceedi
 
 ## The claim test
 
-Write the contribution as an AI result for the main track. The camera-ready table on proceedings.ijcai.org, for the cycle that page describes, allows 7 content pages plus 2 pages that contain only acknowledgements, ethical impact, ethics, contributions, or references, with up to 2 extra pages sold. That is a camera-ready table. The submission cap is not stored, because the 2026 call URL we opened was not the live call. Do not treat 7 as the submission cap until the call says so.
+Write the contribution as an AI result for the main track. The page table on proceedings.ijcai.org is a camera-ready table, not the submission cap. For the cycle that page describes, it allows an accepted paper 7 content pages plus 2 pages that contain only acknowledgements, ethical impact, ethics, contributions, or references, with up to 2 extra pages sold. This pack does not store a submission cap, because the 2026 call URL we opened was not the live call. Take the cap from the current call, and do not use 7 unless that call says 7.
 
 ## Where it goes instead
 

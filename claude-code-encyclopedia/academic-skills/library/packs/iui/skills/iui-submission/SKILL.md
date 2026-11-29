@@ -1,6 +1,6 @@
 ---
 name: iui-submission
-description: Use when auditing a IUI manuscript before upload. Checks the live call, the template, and anonymity.
+description: Use when auditing an IUI manuscript before upload. Checks the live call, the template, and anonymity.
 ---
 
 # IUI: submission

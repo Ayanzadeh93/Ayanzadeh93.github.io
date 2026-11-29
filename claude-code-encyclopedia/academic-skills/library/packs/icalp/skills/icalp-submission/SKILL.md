@@ -1,6 +1,6 @@
 ---
 name: icalp-submission
-description: Use when auditing a ICALP PDF before upload. Checks the live call, the template, and anonymity. Does not write the paper.
+description: Use when auditing an ICALP PDF before upload. Checks the live call, the template, and anonymity. Does not write the paper.
 ---
 
 # ICALP submission

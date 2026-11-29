@@ -1,6 +1,6 @@
 ---
 name: sp-writing-style
-description: Use when revising sentences for a IEEE S&P reviewer. Puts the claim on the first page. Does not count pages or strip the author block.
+description: Use when revising sentences for an IEEE S&P reviewer. Puts the claim on the first page. Does not count pages or strip the author block.
 ---
 
 # IEEE S&P writing style
@@ -11,14 +11,14 @@ Lead with the Security claim. Do not open with a history of the field. Do not le
 
 ## What the first page has to do
 
-A reviewer who stops at the first page should know the claim, the reason it is a IEEE S&P paper, and the result that supports it.
+A reviewer who stops at the first page should know the claim, the reason it is an IEEE S&P paper, and the result that supports it.
 
 1. Sentence one is the claim, not the history of the field.
 2. Sentence two says why this venue's reviewer is the right reader.
 3. The result is a theorem, a table, or a named failure. It is not "we show improvements."
 4. Cut any sentence that would still be true if you submitted the paper somewhere else unchanged.
 
-Write the contribution as a security or privacy result. The pack id is sp. A cryptographic proof with no system belongs at CRYPTO or Eurocrypt. Do not reuse a USENIX Security page cap.
+Write the contribution as a security or privacy result. A cryptographic proof with no system belongs at CRYPTO or Eurocrypt. Do not reuse a USENIX Security page cap.
 
 A number in the prose needs a table, a theorem, or a stated source. Do not type it from memory.
 

@@ -1,6 +1,6 @@
 ---
 name: icra-poster
-description: Use when laying out a ICRA poster. Confirms the board before choosing a size.
+description: Use when laying out an ICRA poster. Confirms the board before choosing a size.
 ---
 
 # ICRA: poster

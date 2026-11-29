@@ -1,6 +1,6 @@
 # asplos-reproducibility
 
-Use when recording the proof, split, or command behind a ASPLOS result. Marks anything not yet done as planned. Does not invent a number.
+Use when recording the proof, split, or command behind an ASPLOS result. Marks anything not yet done as planned. Does not invent a number.
 
 | Agent | Path |
 |---|---|

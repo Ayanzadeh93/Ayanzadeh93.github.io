@@ -1,6 +1,6 @@
 # ec-supplementary
 
-Use when splitting a EC paper from material reviewers may skip. The main file has to carry the claim. Does not raise the page cap.
+Use when splitting an EC paper from material reviewers may skip. The main file has to carry the claim. Does not raise the page cap.
 
 | Agent | Path |
 |---|---|

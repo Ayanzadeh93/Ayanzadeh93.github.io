@@ -1,6 +1,6 @@
 ---
 name: ismar-artifact
-description: Use when preparing a ISMAR review artifact and a later public release. Keeps identifying URLs out of an anonymous review PDF.
+description: Use when preparing an ISMAR review artifact and a later public release. Keeps identifying URLs out of an anonymous review PDF.
 ---
 
 # ISMAR artifact

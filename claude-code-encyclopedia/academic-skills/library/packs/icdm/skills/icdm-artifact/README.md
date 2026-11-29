@@ -1,6 +1,6 @@
 # icdm-artifact
 
-Use when preparing a ICDM review artifact and a later public release. Keeps identifying URLs out of an anonymous review PDF.
+Use when preparing an ICDM review artifact and a later public release. Keeps identifying URLs out of an anonymous review PDF.
 
 | Agent | Path |
 |---|---|

@@ -1,6 +1,6 @@
 ---
 name: icaps-artifact
-description: Use when preparing a ICAPS review artifact and a later public release. Keeps identifying URLs out of an anonymous review PDF.
+description: Use when preparing an ICAPS review artifact and a later public release. Keeps identifying URLs out of an anonymous review PDF.
 ---
 
 # ICAPS artifact

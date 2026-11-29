@@ -1,6 +1,6 @@
 ---
 name: ase-reproducibility
-description: Use when recording the proof, split, or command behind a ASE result. Marks anything not yet done as planned. Does not invent a number.
+description: Use when recording the proof, split, or command behind an ASE result. Marks anything not yet done as planned. Does not invent a number.
 ---
 
 # ASE reproducibility

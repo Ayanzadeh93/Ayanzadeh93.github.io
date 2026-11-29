@@ -1,6 +1,6 @@
 ---
 name: iui-experiments
-description: Use when choosing evidence for a IUI claim. Does not fill the submission form.
+description: Use when choosing evidence for an IUI claim. Does not fill the submission form.
 ---
 
 # IUI: experiments

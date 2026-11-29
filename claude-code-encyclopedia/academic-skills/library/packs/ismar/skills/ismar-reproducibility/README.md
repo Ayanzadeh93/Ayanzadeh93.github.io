@@ -1,6 +1,6 @@
 # ismar-reproducibility
 
-Use when recording the proof, split, or command behind a ISMAR result. Marks anything not yet done as planned. Does not invent a number.
+Use when recording the proof, split, or command behind an ISMAR result. Marks anything not yet done as planned. Does not invent a number.
 
 | Agent | Path |
 |---|---|

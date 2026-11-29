@@ -1,6 +1,6 @@
 ---
 name: ec-workflow
-description: Use when ordering a EC paper from a frozen claim to the upload, any response the call offers, and camera-ready. Does not write those files.
+description: Use when ordering an EC paper from a frozen claim to the upload, any response the call offers, and camera-ready. Does not write those files.
 ---
 
 # EC workflow

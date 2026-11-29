@@ -7,7 +7,7 @@ description: Choose the evidence this venue expects for the claim. Use for ECCV 
 
 ## When to use
 
-The user is working on a ECCV paper. Task: Choose the evidence this venue expects for the claim.
+The user is working on an ECCV paper. Task: Choose the evidence this venue expects for the claim.
 
 Use the other skills in this pack for the other stages. Shared talk and poster structure, if you need the general version, lives in `skills/shared/oral-talk/` and `skills/shared/poster/`.
 

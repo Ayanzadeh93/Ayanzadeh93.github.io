@@ -1,6 +1,6 @@
 ---
 name: imwut-experiments
-description: Use when choosing evidence for a IMWUT claim. Does not fill the submission form.
+description: Use when choosing evidence for an IMWUT claim. Does not fill the submission form.
 ---
 
 # IMWUT: experiments

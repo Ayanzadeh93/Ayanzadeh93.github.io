@@ -1,6 +1,6 @@
 ---
 name: asplos-supplementary
-description: Use when splitting a ASPLOS paper from material reviewers may skip. The main file has to carry the claim. Does not raise the page cap.
+description: Use when splitting an ASPLOS paper from material reviewers may skip. The main file has to carry the claim. Does not raise the page cap.
 ---
 
 # ASPLOS supplementary material

@@ -1,6 +1,6 @@
 # icra-submission
 
-Use when auditing a ICRA manuscript before upload. Checks the live call, the template, and anonymity.
+Use when auditing an ICRA manuscript before upload. Checks the live call, the template, and anonymity.
 
 ## Install
 

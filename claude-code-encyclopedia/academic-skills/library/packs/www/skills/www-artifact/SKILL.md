@@ -1,6 +1,6 @@
 ---
 name: www-artifact
-description: Use when preparing a The Web Conference review artifact and a later public release. Keeps identifying URLs out of an anonymous review PDF.
+description: Use when preparing a review artifact for The Web Conference and a later public release. Keeps identifying URLs out of an anonymous review PDF.
 ---
 
 # The Web Conference artifact

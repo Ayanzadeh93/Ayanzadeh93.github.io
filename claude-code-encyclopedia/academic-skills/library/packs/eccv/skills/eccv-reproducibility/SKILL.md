@@ -7,7 +7,7 @@ description: Record what someone else needs in order to rerun the result. Use fo
 
 ## When to use
 
-The user is working on a ECCV paper. Task: Record what someone else needs in order to rerun the result.
+The user is working on an ECCV paper. Task: Record what someone else needs in order to rerun the result.
 
 Use the other skills in this pack for the other stages. Shared talk and poster structure, if you need the general version, lives in `skills/shared/oral-talk/` and `skills/shared/poster/`.
 

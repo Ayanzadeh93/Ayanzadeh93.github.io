@@ -16,7 +16,7 @@ Search ICSE, FSE, and ASE. Third person for your own papers. Do not anonymize th
 3. Cite the authors' own papers in the third person while the review copy is anonymous.
 4. Do not replace the bibliography with the word Anonymous unless the current call says to.
 
-Use the shared literature skill for the reading list. This skill decides what stays in a ICSE paper.
+Use the shared literature skill for the reading list. This skill decides what stays in an ICSE paper.
 
 ## Desk-reject and review risks
 

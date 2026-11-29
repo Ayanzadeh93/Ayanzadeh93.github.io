@@ -1,6 +1,6 @@
 ---
 name: icalp-writing-style
-description: Use when revising sentences for a ICALP reviewer. Puts the claim on the first page. Does not count pages or strip the author block.
+description: Use when revising sentences for an ICALP reviewer. Puts the claim on the first page. Does not count pages or strip the author block.
 ---
 
 # ICALP writing style
@@ -11,7 +11,7 @@ Lead with the theorem. Say which track it is, in the terms the call uses, if the
 
 ## What the first page has to do
 
-A reviewer who stops at the first page should know the claim, the reason it is a ICALP paper, and the result that supports it.
+A reviewer who stops at the first page should know the claim, the reason it is an ICALP paper, and the result that supports it.
 
 1. Sentence one is the claim, not the history of the field.
 2. Sentence two says why this venue's reviewer is the right reader.

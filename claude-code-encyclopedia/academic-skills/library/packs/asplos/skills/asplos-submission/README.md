@@ -1,6 +1,6 @@
 # asplos-submission
 
-Use when auditing a ASPLOS PDF before upload. Checks the live call, the template, and anonymity. Does not write the paper.
+Use when auditing an ASPLOS PDF before upload. Checks the live call, the template, and anonymity. Does not write the paper.
 
 | Agent | Path |
 |---|---|

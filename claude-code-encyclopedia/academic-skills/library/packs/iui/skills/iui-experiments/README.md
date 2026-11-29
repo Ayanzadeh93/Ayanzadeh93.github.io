@@ -1,6 +1,6 @@
 # iui-experiments
 
-Use when choosing evidence for a IUI claim. Does not fill the submission form.
+Use when choosing evidence for an IUI claim. Does not fill the submission form.
 
 ## Install
 

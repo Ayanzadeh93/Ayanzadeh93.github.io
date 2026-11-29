@@ -1,9 +1,11 @@
 ---
-name: cvpr-poster
+name: cvpr-poster-draft
 description: Plan a CVPR poster for the current official size and branding, then lay out one claim, one method figure, and a 60-second tour. Use after the shared poster skill when the venue is CVPR.
 ---
 
-# CVPR poster
+# CVPR poster (earlier draft)
+
+Superseded by [packs/cvpr/skills/cvpr-poster](../../../../packs/cvpr/skills/cvpr-poster/). Install that one. This draft is kept for its sources.
 
 ## When to use
 

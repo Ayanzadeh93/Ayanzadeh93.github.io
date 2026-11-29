@@ -1,13 +1,13 @@
 ---
 name: www-workflow
-description: Use when ordering a The Web Conference paper from a frozen claim to the upload, any response the call offers, and camera-ready. Does not write those files.
+description: Use when ordering a paper for The Web Conference from a frozen claim to the upload, any response the call offers, and camera-ready. Does not write those files.
 ---
 
 # The Web Conference workflow
 
 Use this to sequence the work. Hand off to the stage skill. Do not audit the PDF here.
 
-Open the current The Web Conference call before you set a page budget. This skill does not contain one.
+Open the current call for The Web Conference before you set a page budget. This skill does not contain one.
 
 Dates move. Read the current call before you put a day on a calendar: https://www2026.thewebconf.org/
 

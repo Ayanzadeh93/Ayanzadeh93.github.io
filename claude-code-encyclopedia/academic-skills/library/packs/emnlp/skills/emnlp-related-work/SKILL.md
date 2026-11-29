@@ -7,7 +7,7 @@ description: Place the paper against this venue and its sibling venues. Use for 
 
 ## When to use
 
-The user is working on a EMNLP paper. Task: Place the paper against this venue and its sibling venues.
+The user is working on an EMNLP paper. Task: Place the paper against this venue and its sibling venues.
 
 Use the other skills in this pack for the other stages. Shared talk and poster structure, if you need the general version, lives in `skills/shared/oral-talk/` and `skills/shared/poster/`.
 

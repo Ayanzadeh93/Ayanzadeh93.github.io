@@ -1,6 +1,6 @@
 # imwut-experiments
 
-Use when choosing evidence for a IMWUT claim. Does not fill the submission form.
+Use when choosing evidence for an IMWUT claim. Does not fill the submission form.
 
 ## Install
 

@@ -1,11 +1,11 @@
 ---
 name: eacl-submission
-description: Use when auditing a EACL manuscript before upload. Checks the live call, the template, and anonymity.
+description: Use when auditing an EACL manuscript before upload. Checks the live call, the template, and anonymity.
 ---
 
 # EACL: submission
 
-EACL is a commitment target. The submission skill in this pack only checks that commitment. The upload gates live in packs/arr/skills/arr-submission.
+EACL is a commitment target. A paper is reviewed through ACL Rolling Review (ARR) and then committed to EACL. `eacl-submission` audits the manuscript before the ARR upload, and `eacl-commitment` checks the commitment afterwards. The upload gates live in packs/arr/skills/arr-submission.
 
 Format: ACL two-column style, review mode on.
 

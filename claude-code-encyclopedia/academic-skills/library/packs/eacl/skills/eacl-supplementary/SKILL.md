@@ -1,6 +1,6 @@
 ---
 name: eacl-supplementary
-description: Use when splitting a EACL paper between the main file and extra material.
+description: Use when splitting an EACL paper between the main file and extra material.
 ---
 
 # EACL: supplementary

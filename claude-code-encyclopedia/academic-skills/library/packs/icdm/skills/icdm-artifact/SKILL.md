@@ -1,6 +1,6 @@
 ---
 name: icdm-artifact
-description: Use when preparing a ICDM review artifact and a later public release. Keeps identifying URLs out of an anonymous review PDF.
+description: Use when preparing an ICDM review artifact and a later public release. Keeps identifying URLs out of an anonymous review PDF.
 ---
 
 # ICDM artifact

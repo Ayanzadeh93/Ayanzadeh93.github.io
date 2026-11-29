@@ -1,6 +1,6 @@
 ---
 name: icde-artifact
-description: Use when preparing a ICDE review artifact and a later public release. Keeps identifying URLs out of an anonymous review PDF.
+description: Use when preparing an ICDE review artifact and a later public release. Keeps identifying URLs out of an anonymous review PDF.
 ---
 
 # ICDE artifact

@@ -1,6 +1,6 @@
 ---
 name: hpca-reproducibility
-description: Use when recording the proof, split, or command behind a HPCA result. Marks anything not yet done as planned. Does not invent a number.
+description: Use when recording the proof, split, or command behind an HPCA result. Marks anything not yet done as planned. Does not invent a number.
 ---
 
 # HPCA reproducibility

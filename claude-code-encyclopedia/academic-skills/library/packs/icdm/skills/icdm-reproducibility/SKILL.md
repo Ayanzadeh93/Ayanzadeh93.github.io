@@ -1,6 +1,6 @@
 ---
 name: icdm-reproducibility
-description: Use when recording the proof, split, or command behind a ICDM result. Marks anything not yet done as planned. Does not invent a number.
+description: Use when recording the proof, split, or command behind an ICDM result. Marks anything not yet done as planned. Does not invent a number.
 ---
 
 # ICDM reproducibility

@@ -1,6 +1,6 @@
 # icra-reproducibility
 
-Use when recording the split, metric, and command behind a ICRA result.
+Use when recording the split, metric, and command behind an ICRA result.
 
 ## Install
 

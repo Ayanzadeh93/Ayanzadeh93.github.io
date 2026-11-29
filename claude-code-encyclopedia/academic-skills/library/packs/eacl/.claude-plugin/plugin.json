@@ -12,6 +12,7 @@
     "./skills/eacl-supplementary",
     "./skills/eacl-artifact",
     "./skills/eacl-submission",
+    "./skills/eacl-commitment",
     "./skills/eacl-review-process",
     "./skills/eacl-author-response",
     "./skills/eacl-camera-ready",

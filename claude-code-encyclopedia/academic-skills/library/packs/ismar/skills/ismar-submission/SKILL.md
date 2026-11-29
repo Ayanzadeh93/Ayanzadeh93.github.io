@@ -1,6 +1,6 @@
 ---
 name: ismar-submission
-description: Use when auditing a ISMAR PDF before upload. Checks the live call, the template, and anonymity. Does not write the paper.
+description: Use when auditing an ISMAR PDF before upload. Checks the live call, the template, and anonymity. Does not write the paper.
 ---
 
 # ISMAR submission

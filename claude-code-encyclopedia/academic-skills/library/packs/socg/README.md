@@ -4,7 +4,7 @@ CORE 2026 rank: `A*`. This is a label from the [ICORE 2026 list](https://portal.
 
 Write the contribution as a computational-geometry result: an algorithm, a proof, or a bound. A meshing system with no geometric theorem may belong at a graphics venue.
 
-Call: https://socg.org/
+Call: https://www.computational-geometry.org/
 
 Stored length: No SoCG page limit is stored. Open the current call. Do not reuse a number from SoCG's sibling venues. Template and anonymity are whatever the current SoCG call names. Sibling conferences in this list are SODA, STOC, or a graphics venue if the claim is a system.
 

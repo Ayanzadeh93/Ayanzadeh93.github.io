@@ -1,6 +1,6 @@
 ---
 name: ec-reproducibility
-description: Use when recording the proof, split, or command behind a EC result. Marks anything not yet done as planned. Does not invent a number.
+description: Use when recording the proof, split, or command behind an EC result. Marks anything not yet done as planned. Does not invent a number.
 ---
 
 # EC reproducibility

@@ -5,7 +5,7 @@ description: Use when deciding whether EACL is the right venue. Names the siblin
 
 # EACL: topic selection
 
-The claim test: EACL is a commitment target. The submission skill in this pack only checks that commitment. The upload gates live in packs/arr/skills/arr-submission.
+The claim test: EACL is a commitment target. A paper is reviewed through ACL Rolling Review (ARR) and then committed to EACL. `eacl-submission` audits the manuscript before the ARR upload, and `eacl-commitment` checks the commitment afterwards. The upload gates live in packs/arr/skills/arr-submission.
 
 Sibling venues: ACL, EMNLP, and NAACL.
 

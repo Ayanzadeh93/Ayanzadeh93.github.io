@@ -1,6 +1,6 @@
 ---
 name: iui-reproducibility
-description: Use when recording the split, metric, and command behind a IUI result.
+description: Use when recording the split, metric, and command behind an IUI result.
 ---
 
 # IUI: reproducibility

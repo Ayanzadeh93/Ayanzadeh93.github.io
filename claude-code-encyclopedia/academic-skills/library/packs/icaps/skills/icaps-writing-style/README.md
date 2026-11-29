@@ -1,6 +1,6 @@
 # icaps-writing-style
 
-Use when revising sentences for a ICAPS reviewer. Puts the claim on the first page. Does not count pages or strip the author block.
+Use when revising sentences for an ICAPS reviewer. Puts the claim on the first page. Does not count pages or strip the author block.
 
 | Agent | Path |
 |---|---|

@@ -1,6 +1,6 @@
 ---
 name: ase-artifact
-description: Use when preparing a ASE review artifact and a later public release. Keeps identifying URLs out of an anonymous review PDF.
+description: Use when preparing an ASE review artifact and a later public release. Keeps identifying URLs out of an anonymous review PDF.
 ---
 
 # ASE artifact

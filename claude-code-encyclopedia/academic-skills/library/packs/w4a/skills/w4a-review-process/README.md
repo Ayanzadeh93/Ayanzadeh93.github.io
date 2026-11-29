@@ -33,19 +33,16 @@ Older folders some installs still read: Codex `~/.codex/skills/`, Antigravity `~
 
 ```bash
 # Claude Code, personal install
-mkdir -p ~/.claude/skills
-cp -R packs/*/w4a-review-process ~/.claude/skills/w4a-review-process
+mkdir -p ~/.claude/skills && cp -R packs/w4a/skills/w4a-review-process ~/.claude/skills/
 
 # Codex, personal install
-mkdir -p ~/.agents/skills
-cp -R packs/*/w4a-review-process ~/.agents/skills/w4a-review-process
+mkdir -p ~/.agents/skills && cp -R packs/w4a/skills/w4a-review-process ~/.agents/skills/
 
 # Antigravity, personal install
-mkdir -p ~/.gemini/config/skills
-cp -R packs/*/w4a-review-process ~/.gemini/config/skills/w4a-review-process
+mkdir -p ~/.gemini/config/skills && cp -R packs/w4a/skills/w4a-review-process ~/.gemini/config/skills/
 ```
 
-Run the copy from the repository root. The `packs/*/` glob matches the one venue folder that contains this skill.
+Run the copy from the repository root. The destination ends at `skills/`, so running it again updates the same folder instead of nesting a second one.
 
 ## Scope
 

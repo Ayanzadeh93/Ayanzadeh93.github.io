@@ -1,6 +1,6 @@
 ---
 name: acmmm-workflow
-description: Use when ordering a ACM Multimedia paper from a frozen claim to the upload, any response the call offers, and camera-ready. Does not write those files.
+description: Use when ordering an ACM Multimedia paper from a frozen claim to the upload, any response the call offers, and camera-ready. Does not write those files.
 ---
 
 # ACM Multimedia workflow

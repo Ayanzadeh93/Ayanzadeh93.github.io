@@ -1,6 +1,6 @@
 ---
 name: imwut-poster
-description: Use when laying out a IMWUT poster. Confirms the board before choosing a size.
+description: Use when laying out an IMWUT poster. Confirms the board before choosing a size.
 ---
 
 # IMWUT: poster

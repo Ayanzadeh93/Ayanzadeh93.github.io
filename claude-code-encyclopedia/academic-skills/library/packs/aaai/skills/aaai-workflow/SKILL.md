@@ -1,6 +1,6 @@
 ---
 name: aaai-workflow
-description: Use when ordering a AAAI paper from a frozen claim to the upload, any response the call offers, and camera-ready. Does not write those files.
+description: Use when ordering an AAAI paper from a frozen claim to the upload, any response the call offers, and camera-ready. Does not write those files.
 ---
 
 # AAAI workflow

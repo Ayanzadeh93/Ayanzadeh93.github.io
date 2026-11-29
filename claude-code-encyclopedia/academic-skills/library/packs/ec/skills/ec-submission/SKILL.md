@@ -1,6 +1,6 @@
 ---
 name: ec-submission
-description: Use when auditing a EC PDF before upload. Checks the live call, the template, and anonymity. Does not write the paper.
+description: Use when auditing an EC PDF before upload. Checks the live call, the template, and anonymity. Does not write the paper.
 ---
 
 # EC submission

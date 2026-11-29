@@ -17,6 +17,7 @@ Call: https://aclrollingreview.org/cfp
 | [naacl-supplementary](skills/naacl-supplementary/) | Use when splitting a NAACL paper between the main file and extra material. |
 | [naacl-artifact](skills/naacl-artifact/) | Use when preparing an anonymous review artifact and a later public release for NAACL. |
 | [naacl-submission](skills/naacl-submission/) | Use when auditing a NAACL manuscript before upload. Checks the live call, the template, and anonymity. |
+| [naacl-commitment](skills/naacl-commitment/) | Use when committing an already reviewed ARR paper to NAACL. Checks the commitment form. Does not replace arr-submission. |
 | [naacl-review-process](skills/naacl-review-process/) | Use when reading NAACL reviews before any rewrite. Does not draft the response. |
 | [naacl-author-response](skills/naacl-author-response/) | Use when writing the NAACL author response or revision. Stays inside the live limit and does not add a new claim. |
 | [naacl-camera-ready](skills/naacl-camera-ready/) | Use after acceptance at NAACL to restore names and apply only the edits the response promised. |

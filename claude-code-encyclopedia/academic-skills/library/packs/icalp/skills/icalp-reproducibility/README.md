@@ -1,6 +1,6 @@
 # icalp-reproducibility
 
-Use when recording the proof, split, or command behind a ICALP result. Marks anything not yet done as planned. Does not invent a number.
+Use when recording the proof, split, or command behind an ICALP result. Marks anything not yet done as planned. Does not invent a number.
 
 | Agent | Path |
 |---|---|

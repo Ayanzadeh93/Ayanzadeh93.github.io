@@ -1,6 +1,6 @@
 # eacl-submission
 
-Use when auditing a EACL manuscript before upload. Checks the live call, the template, and anonymity.
+Use when auditing an EACL manuscript before upload. Checks the live call, the template, and anonymity.
 
 ## Install
 

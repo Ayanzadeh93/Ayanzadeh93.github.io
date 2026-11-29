@@ -1,6 +1,6 @@
 # eacl-reproducibility
 
-Use when recording the split, metric, and command behind a EACL result.
+Use when recording the split, metric, and command behind an EACL result.
 
 ## Install
 

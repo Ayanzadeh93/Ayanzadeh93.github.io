@@ -1,6 +1,6 @@
 ---
 name: iui-poster
-description: Use when laying out a IUI poster. Confirms the board before choosing a size.
+description: Use when laying out an IUI poster. Confirms the board before choosing a size.
 ---
 
 # IUI: poster

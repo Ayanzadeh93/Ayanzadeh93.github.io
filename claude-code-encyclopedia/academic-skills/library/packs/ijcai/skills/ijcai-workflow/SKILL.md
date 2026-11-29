@@ -1,6 +1,6 @@
 ---
 name: ijcai-workflow
-description: Use when ordering a IJCAI paper from a frozen claim to the upload, any response the call offers, and camera-ready. Does not write those files.
+description: Use when ordering an IJCAI paper from a frozen claim to the upload, any response the call offers, and camera-ready. Does not write those files.
 ---
 
 # IJCAI workflow

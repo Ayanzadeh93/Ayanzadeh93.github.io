@@ -7,7 +7,7 @@ description: Order the work from a frozen claim through submission, response, an
 
 ## When to use
 
-The user is working on a ECCV paper. Task: Order the work from a frozen claim through submission, response, and the meeting.
+The user is working on an ECCV paper. Task: Order the work from a frozen claim through submission, response, and the meeting.
 
 Use the other skills in this pack for the other stages. Shared talk and poster structure, if you need the general version, lives in `skills/shared/oral-talk/` and `skills/shared/poster/`.
 

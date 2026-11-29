@@ -16,7 +16,7 @@ Search ASPLOS, then ISCA, OSDI, and PLDI. Cite your own work in the third person
 3. Cite the authors' own papers in the third person while the review copy is anonymous.
 4. Do not replace the bibliography with the word Anonymous unless the current call says to.
 
-Use the shared literature skill for the reading list. This skill decides what stays in a ASPLOS paper.
+Use the shared literature skill for the reading list. This skill decides what stays in an ASPLOS paper.
 
 ## Desk-reject and review risks
 

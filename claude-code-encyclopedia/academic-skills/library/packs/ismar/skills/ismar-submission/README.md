@@ -1,6 +1,6 @@
 # ismar-submission
 
-Use when auditing a ISMAR PDF before upload. Checks the live call, the template, and anonymity. Does not write the paper.
+Use when auditing an ISMAR PDF before upload. Checks the live call, the template, and anonymity. Does not write the paper.
 
 | Agent | Path |
 |---|---|

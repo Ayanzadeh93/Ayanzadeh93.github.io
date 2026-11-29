@@ -1,6 +1,6 @@
 # hri-submission
 
-Use when auditing a HRI PDF before upload. Checks the live call, the template, and anonymity. Does not write the paper.
+Use when auditing an HRI PDF before upload. Checks the live call, the template, and anonymity. Does not write the paper.
 
 | Agent | Path |
 |---|---|

@@ -12,16 +12,16 @@ Call: https://iui.acm.org/
 | [iui-workflow](skills/iui-workflow/) | Use when ordering work toward IUI. Hands off to the stage skill instead of writing the paper. |
 | [iui-writing-style](skills/iui-writing-style/) | Use when revising prose for IUI. Does not check the PDF page count. |
 | [iui-related-work](skills/iui-related-work/) | Use when drafting related work for IUI. Keeps the sibling venues and third-person self-citation. |
-| [iui-experiments](skills/iui-experiments/) | Use when choosing evidence for a IUI claim. Does not fill the submission form. |
-| [iui-reproducibility](skills/iui-reproducibility/) | Use when recording the split, metric, and command behind a IUI result. |
-| [iui-supplementary](skills/iui-supplementary/) | Use when splitting a IUI paper between the main file and extra material. |
+| [iui-experiments](skills/iui-experiments/) | Use when choosing evidence for an IUI claim. Does not fill the submission form. |
+| [iui-reproducibility](skills/iui-reproducibility/) | Use when recording the split, metric, and command behind an IUI result. |
+| [iui-supplementary](skills/iui-supplementary/) | Use when splitting an IUI paper between the main file and extra material. |
 | [iui-artifact](skills/iui-artifact/) | Use when preparing an anonymous review artifact and a later public release for IUI. |
-| [iui-submission](skills/iui-submission/) | Use when auditing a IUI manuscript before upload. Checks the live call, the template, and anonymity. |
+| [iui-submission](skills/iui-submission/) | Use when auditing an IUI manuscript before upload. Checks the live call, the template, and anonymity. |
 | [iui-review-process](skills/iui-review-process/) | Use when reading IUI reviews before any rewrite. Does not draft the response. |
 | [iui-author-response](skills/iui-author-response/) | Use when writing the IUI author response or revision. Stays inside the live limit and does not add a new claim. |
 | [iui-camera-ready](skills/iui-camera-ready/) | Use after acceptance at IUI to restore names and apply only the edits the response promised. |
 | [iui-oral](skills/iui-oral/) | Use when cutting an accepted IUI paper into the assigned talk slot. |
-| [iui-poster](skills/iui-poster/) | Use when laying out a IUI poster. Confirms the board before choosing a size. |
+| [iui-poster](skills/iui-poster/) | Use when laying out an IUI poster. Confirms the board before choosing a size. |
 
 ## Install
 

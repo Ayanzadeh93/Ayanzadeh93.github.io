@@ -1,6 +1,6 @@
 ---
 name: icra-reproducibility
-description: Use when recording the split, metric, and command behind a ICRA result.
+description: Use when recording the split, metric, and command behind an ICRA result.
 ---
 
 # ICRA: reproducibility

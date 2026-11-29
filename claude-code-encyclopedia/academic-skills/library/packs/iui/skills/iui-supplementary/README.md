@@ -1,6 +1,6 @@
 # iui-supplementary
 
-Use when splitting a IUI paper between the main file and extra material.
+Use when splitting an IUI paper between the main file and extra material.
 
 ## Install
 

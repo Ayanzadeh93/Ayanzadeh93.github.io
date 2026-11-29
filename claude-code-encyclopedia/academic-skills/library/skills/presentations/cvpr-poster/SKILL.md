@@ -1,9 +1,11 @@
 ---
-name: cvpr-poster
+name: conference-poster-draft
 description: "Use this skill when planning or refining a conference poster (CVPR, ECCV, ICCV, NeurIPS, etc.). Helps with layout, visual hierarchy, content selection, and print-ready considerations."
 ---
 
-# Conference Poster Planning
+# Conference Poster Planning (earlier draft)
+
+Superseded by [skills/shared/poster](../../shared/poster/) for any venue, and by [packs/cvpr/skills/cvpr-poster](../../../packs/cvpr/skills/cvpr-poster/) for CVPR. Install one of those.
 
 Help structure a research poster that works in a crowded poster session.
 

@@ -16,7 +16,7 @@ Search IEEE S&P, then USENIX Security, CCS, or NDSS. While the copy is anonymous
 3. Cite the authors' own papers in the third person while the review copy is anonymous.
 4. Do not replace the bibliography with the word Anonymous unless the current call says to.
 
-Use the shared literature skill for the reading list. This skill decides what stays in a IEEE S&P paper.
+Use the shared literature skill for the reading list. This skill decides what stays in an IEEE S&P paper.
 
 ## Desk-reject and review risks
 

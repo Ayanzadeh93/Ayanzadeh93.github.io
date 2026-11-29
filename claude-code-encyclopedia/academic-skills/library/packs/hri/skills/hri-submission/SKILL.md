@@ -1,6 +1,6 @@
 ---
 name: hri-submission
-description: Use when auditing a HRI PDF before upload. Checks the live call, the template, and anonymity. Does not write the paper.
+description: Use when auditing an HRI PDF before upload. Checks the live call, the template, and anonymity. Does not write the paper.
 ---
 
 # HRI submission

@@ -19,16 +19,16 @@ These packs are the unit we will publish later. They are not a marketplace packa
 | Machine learning | NeurIPS | [packs/neurips](neurips/) | 14 |
 | Machine learning | ICML | [packs/icml](icml/) | 14 |
 | Machine learning | ICLR | [packs/iclr](iclr/) | 14 |
-| Natural language processing | ACL | [packs/acl](acl/) | 14 |
-| Natural language processing | EMNLP | [packs/emnlp](emnlp/) | 14 |
+| Natural language processing | ACL | [packs/acl](acl/) | 15 |
+| Natural language processing | EMNLP | [packs/emnlp](emnlp/) | 15 |
 | Human-computer interaction | CHI | [packs/chi](chi/) | 14 |
 | Human-computer interaction | UIST | [packs/uist](uist/) | 14 |
 | Human-computer interaction | CSCW | [packs/cscw](cscw/) | 14 |
 | Accessibility | ASSETS | [packs/assets](assets/) | 14 |
 | Web accessibility | W4A | [packs/w4a](w4a/) | 14 |
 | Accessibility at CHI | CHI accessibility | [packs/chi-access](chi-access/) | 14 |
-| Natural language processing | NAACL | [packs/naacl](naacl/) | 14 |
-| Natural language processing | EACL | [packs/eacl](eacl/) | 14 |
+| Natural language processing | NAACL | [packs/naacl](naacl/) | 15 |
+| Natural language processing | EACL | [packs/eacl](eacl/) | 15 |
 | Human-computer interaction | DIS | [packs/dis](dis/) | 14 |
 | Human-computer interaction | IUI | [packs/iui](iui/) | 14 |
 | Ubiquitous computing | IMWUT | [packs/imwut](imwut/) | 14 |
@@ -38,9 +38,7 @@ These packs are the unit we will publish later. They are not a marketplace packa
 | Medical imaging | MICCAI | [packs/miccai](miccai/) | 14 |
 | Robot learning | CoRL | [packs/corl](corl/) | 14 |
 | Robotics | ICRA | [packs/icra](icra/) | 14 |
-| NLP review process | ARR | [packs/arr](arr/) | 1 |
-
-ARR is the upload for ACL, EMNLP, NAACL, and EACL. Those conference packs do not replace it.
+| NLP review process | ARR | [packs/arr](arr/) | 2 |
 | Robotics | IROS | [packs/iros](iros/) | 14 |
 | Robotics | RSS | [packs/rss](rss/) | 14 |
 | Computer graphics | SIGGRAPH | [packs/siggraph](siggraph/) | 14 |
@@ -96,3 +94,5 @@ ARR is the upload for ACL, EMNLP, NAACL, and EACL. Those conference packs do not
 | Data management | VLDB | [packs/vldb](vldb/) | 14 |
 | Virtual reality | IEEE VR | [packs/vr](vr/) | 14 |
 | The Web | The Web Conference | [packs/www](www/) | 14 |
+
+ARR is the upload for ACL, EMNLP, NAACL, and EACL. Those conference packs do not replace it.
