@@ -750,7 +750,6 @@
       "field": "Natural language processing",
       "kind": "conference",
       "call": "https://aclrollingreview.org/cfp",
-      "lead": "EACL is a commitment target: a paper is reviewed through ACL Rolling Review and then committed to EACL. The upload checks for the review itself are in the ARR pack.",
       "core": {
         "status": "ranked",
         "rank": "A",
@@ -1261,7 +1260,6 @@
       "field": "Security",
       "kind": "conference",
       "call": "https://www.ieee-security.org/",
-      "lead": "Write the contribution as a security or privacy result. A cryptographic proof with no system belongs at CRYPTO or Eurocrypt. Do not reuse a USENIX Security page cap.",
       "core": {
         "status": "ranked",
         "rank": "A*",
@@ -1357,7 +1355,6 @@
       "field": "Artificial intelligence",
       "kind": "conference",
       "call": "https://proceedings.ijcai.org/info",
-      "lead": "Write the contribution as an AI result for the main track. The camera-ready table on proceedings.ijcai.org allows 7 content pages plus 2 pages for acknowledgements, ethics, contributions or references only. That is not the submission cap, which this pack does not store.",
       "site": "https://www.ijcai.org/",
       "core": {
         "status": "ranked",
@@ -2148,9 +2145,7 @@
       "area": "theory",
       "field": "Computational geometry",
       "kind": "conference",
-      "call": "https://socg.org/",
-      "site": "https://www.computational-geometry.org/",
-      "lostHost": "socg.org",
+      "call": "https://www.computational-geometry.org/",
       "core": {
         "status": "ranked",
         "rank": "A*",

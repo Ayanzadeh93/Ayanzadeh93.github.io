@@ -100,6 +100,9 @@ def rank_errors(data: dict) -> list[str]:
             errors.append(f"{vid}: the link goes to, or does not warn about, a domain the conference lost")
         if venue.get("call") not in text:
             errors.append(f"{vid}: call address is not the one in the pack README")
+    for path in LIB.rglob("*.md"):
+        if any(host in path.read_text(encoding="utf-8") for host in LOST_HOSTS):
+            errors.append(f"{path.relative_to(LIB)}: names a domain the conference lost")
     areas = {a["id"] for a in data["areas"]}
     errors += [f"{v['id']}: unknown area {v['area']}" for v in data["venues"] if v["area"] not in areas]
     return errors
@@ -405,8 +408,8 @@ def self_test() -> list[str]:
         "names swapped": lambda d: at(d, "cvpr").update(name="ICCV"),
         "call address changed": lambda d: at(d, "acl").update(call="https://example.org/"),
         "script in the official address": lambda d: at(d, "rss").update(site="javascript:alert(1)"),
-        "lost domain linked": lambda d: at(d, "socg").pop("site"),
-        "lost domain not called out": lambda d: at(d, "socg").pop("lostHost"),
+        "lost domain linked": lambda d: at(d, "socg").update(site="https://www.socg.org/"),
+        "lost domain not called out": lambda d: at(d, "socg").update(call="https://socg.org/"),
         "venue dropped": lambda d: d["venues"].pop(),
     }
     missed = []
