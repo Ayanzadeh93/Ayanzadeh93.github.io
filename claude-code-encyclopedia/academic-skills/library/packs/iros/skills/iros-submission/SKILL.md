@@ -24,7 +24,7 @@ Run this from the paper directory. `paper.pdf` is the file you will upload.
 ```bash
 pdftotext -q paper.pdf - | awk 'END { print NR " text-lines" }'
 pdftotext -q paper.pdf - | grep -nEi \
-  'github\.com|gitlab\.com|drive\.google|dropbox\.com|our (prior|previous) (work|paper)|\\b(university|institute)\\b' \
+  'github\.com|gitlab\.com|drive\.google|dropbox\.com|our (prior|previous) (work|paper)|\b(university|institute)\b' \
   || true
 pdfinfo paper.pdf | grep -E '^Author:|^Pages:' || true
 ls -l paper.pdf

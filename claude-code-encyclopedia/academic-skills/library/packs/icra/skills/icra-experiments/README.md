@@ -1,6 +1,6 @@
 # icra-experiments
 
-Use when choosing evidence for a ICRA claim. Does not fill the submission form.
+Use when choosing evidence for an ICRA claim. Does not fill the submission form.
 
 ## Install
 

@@ -1,6 +1,6 @@
 ---
 name: vr-submission
-description: Use when auditing a IEEE VR PDF before upload. Checks the live call, the template, and anonymity. Does not write the paper.
+description: Use when auditing an IEEE VR PDF before upload. Checks the live call, the template, and anonymity. Does not write the paper.
 ---
 
 # IEEE VR submission

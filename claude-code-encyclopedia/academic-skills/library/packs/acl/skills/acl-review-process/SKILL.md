@@ -7,7 +7,7 @@ description: Read the reviews in the order that can change the decision. Use for
 
 ## When to use
 
-The user is working on a ACL paper. Task: Read the reviews in the order that can change the decision.
+The user is working on an ACL paper. Task: Read the reviews in the order that can change the decision.
 
 Use the other skills in this pack for the other stages. Shared talk and poster structure, if you need the general version, lives in `skills/shared/oral-talk/` and `skills/shared/poster/`.
 

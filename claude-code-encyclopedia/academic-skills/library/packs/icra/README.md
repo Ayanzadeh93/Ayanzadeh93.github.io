@@ -12,16 +12,16 @@ Call: https://www.ieee-ras.org/
 | [icra-workflow](skills/icra-workflow/) | Use when ordering work toward ICRA. Hands off to the stage skill instead of writing the paper. |
 | [icra-writing-style](skills/icra-writing-style/) | Use when revising prose for ICRA. Does not check the PDF page count. |
 | [icra-related-work](skills/icra-related-work/) | Use when drafting related work for ICRA. Keeps the sibling venues and third-person self-citation. |
-| [icra-experiments](skills/icra-experiments/) | Use when choosing evidence for a ICRA claim. Does not fill the submission form. |
-| [icra-reproducibility](skills/icra-reproducibility/) | Use when recording the split, metric, and command behind a ICRA result. |
-| [icra-supplementary](skills/icra-supplementary/) | Use when splitting a ICRA paper between the main file and extra material. |
+| [icra-experiments](skills/icra-experiments/) | Use when choosing evidence for an ICRA claim. Does not fill the submission form. |
+| [icra-reproducibility](skills/icra-reproducibility/) | Use when recording the split, metric, and command behind an ICRA result. |
+| [icra-supplementary](skills/icra-supplementary/) | Use when splitting an ICRA paper between the main file and extra material. |
 | [icra-artifact](skills/icra-artifact/) | Use when preparing an anonymous review artifact and a later public release for ICRA. |
-| [icra-submission](skills/icra-submission/) | Use when auditing a ICRA manuscript before upload. Checks the live call, the template, and anonymity. |
+| [icra-submission](skills/icra-submission/) | Use when auditing an ICRA manuscript before upload. Checks the live call, the template, and anonymity. |
 | [icra-review-process](skills/icra-review-process/) | Use when reading ICRA reviews before any rewrite. Does not draft the response. |
 | [icra-author-response](skills/icra-author-response/) | Use when writing the ICRA author response or revision. Stays inside the live limit and does not add a new claim. |
 | [icra-camera-ready](skills/icra-camera-ready/) | Use after acceptance at ICRA to restore names and apply only the edits the response promised. |
 | [icra-oral](skills/icra-oral/) | Use when cutting an accepted ICRA paper into the assigned talk slot. |
-| [icra-poster](skills/icra-poster/) | Use when laying out a ICRA poster. Confirms the board before choosing a size. |
+| [icra-poster](skills/icra-poster/) | Use when laying out an ICRA poster. Confirms the board before choosing a size. |
 
 ## Install
 

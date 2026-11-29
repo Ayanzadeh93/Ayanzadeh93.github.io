@@ -1,6 +1,6 @@
 # icse-supplementary
 
-Use when splitting a ICSE paper from material reviewers may skip. The main file has to carry the claim. Does not raise the page cap.
+Use when splitting an ICSE paper from material reviewers may skip. The main file has to carry the claim. Does not raise the page cap.
 
 | Agent | Path |
 |---|---|

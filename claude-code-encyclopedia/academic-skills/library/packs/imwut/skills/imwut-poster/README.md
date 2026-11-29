@@ -1,6 +1,6 @@
 # imwut-poster
 
-Use when laying out a IMWUT poster. Confirms the board before choosing a size.
+Use when laying out an IMWUT poster. Confirms the board before choosing a size.
 
 ## Install
 

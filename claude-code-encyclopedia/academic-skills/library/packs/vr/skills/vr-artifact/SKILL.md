@@ -1,6 +1,6 @@
 ---
 name: vr-artifact
-description: Use when preparing a IEEE VR review artifact and a later public release. Keeps identifying URLs out of an anonymous review PDF.
+description: Use when preparing an IEEE VR review artifact and a later public release. Keeps identifying URLs out of an anonymous review PDF.
 ---
 
 # IEEE VR artifact

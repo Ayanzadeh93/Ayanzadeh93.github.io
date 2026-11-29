@@ -7,7 +7,7 @@ description: Lay out this venue's poster after the live board size is confirmed.
 
 ## When to use
 
-The user is working on a ICML paper. Task: Lay out this venue's poster after the live board size is confirmed.
+The user is working on an ICML paper. Task: Lay out this venue's poster after the live board size is confirmed.
 
 Use the other skills in this pack for the other stages. Shared talk and poster structure, if you need the general version, lives in `skills/shared/oral-talk/` and `skills/shared/poster/`.
 

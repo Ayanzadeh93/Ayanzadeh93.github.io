@@ -1,6 +1,6 @@
 ---
 name: ndss-submission
-description: Use when auditing a NDSS PDF before upload. Checks the live call, the template, and anonymity. Does not write the paper.
+description: Use when auditing an NDSS PDF before upload. Checks the live call, the template, and anonymity. Does not write the paper.
 ---
 
 # NDSS submission

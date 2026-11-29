@@ -1,6 +1,6 @@
 # isca-artifact
 
-Use when preparing a ISCA review artifact and a later public release. Keeps identifying URLs out of an anonymous review PDF.
+Use when preparing an ISCA review artifact and a later public release. Keeps identifying URLs out of an anonymous review PDF.
 
 | Agent | Path |
 |---|---|

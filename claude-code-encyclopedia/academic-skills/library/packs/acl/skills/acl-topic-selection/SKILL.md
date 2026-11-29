@@ -7,7 +7,7 @@ description: Decide whether this venue is the right place, or name a better one.
 
 ## When to use
 
-The user is working on a ACL paper. Task: Decide whether this venue is the right place, or name a better one.
+The user is working on an ACL paper. Task: Decide whether this venue is the right place, or name a better one.
 
 Use the other skills in this pack for the other stages. Shared talk and poster structure, if you need the general version, lives in `skills/shared/oral-talk/` and `skills/shared/poster/`.
 

@@ -1,6 +1,6 @@
 ---
 name: ismar-supplementary
-description: Use when splitting a ISMAR paper from material reviewers may skip. The main file has to carry the claim. Does not raise the page cap.
+description: Use when splitting an ISMAR paper from material reviewers may skip. The main file has to carry the claim. Does not raise the page cap.
 ---
 
 # ISMAR supplementary material

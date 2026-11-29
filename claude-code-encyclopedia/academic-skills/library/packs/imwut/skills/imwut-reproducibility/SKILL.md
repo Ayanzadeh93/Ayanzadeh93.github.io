@@ -1,6 +1,6 @@
 ---
 name: imwut-reproducibility
-description: Use when recording the split, metric, and command behind a IMWUT result.
+description: Use when recording the split, metric, and command behind an IMWUT result.
 ---
 
 # IMWUT: reproducibility

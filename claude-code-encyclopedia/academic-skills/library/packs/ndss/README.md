@@ -11,14 +11,14 @@ Stored length: No NDSS page limit is stored. Open the current call. Do not reuse
 | Skill | What it does |
 |---|---|
 | [ndss-topic-selection](skills/ndss-topic-selection/) | Use when deciding whether a paper belongs at NDSS rather than IEEE S&P, USENIX Security, or CCS. Tests the claim against what NDSS reviews. Does not audit the PDF or write a response. |
-| [ndss-workflow](skills/ndss-workflow/) | Use when ordering a NDSS paper from a frozen claim to the upload, any response the call offers, and camera-ready. Does not write those files. |
-| [ndss-writing-style](skills/ndss-writing-style/) | Use when revising sentences for a NDSS reviewer. Puts the claim on the first page. Does not count pages or strip the author block. |
+| [ndss-workflow](skills/ndss-workflow/) | Use when ordering an NDSS paper from a frozen claim to the upload, any response the call offers, and camera-ready. Does not write those files. |
+| [ndss-writing-style](skills/ndss-writing-style/) | Use when revising sentences for an NDSS reviewer. Puts the claim on the first page. Does not count pages or strip the author block. |
 | [ndss-related-work](skills/ndss-related-work/) | Use when writing NDSS related work. Keeps the closest papers and third-person self-citation while the review copy is anonymous. Does not anonymize the bibliography unless the call says to. |
 | [ndss-experiments](skills/ndss-experiments/) | Use when choosing the evidence for one NDSS claim. Does not fill the submission form or write the response. |
-| [ndss-reproducibility](skills/ndss-reproducibility/) | Use when recording the proof, split, or command behind a NDSS result. Marks anything not yet done as planned. Does not invent a number. |
-| [ndss-supplementary](skills/ndss-supplementary/) | Use when splitting a NDSS paper from material reviewers may skip. The main file has to carry the claim. Does not raise the page cap. |
-| [ndss-artifact](skills/ndss-artifact/) | Use when preparing a NDSS review artifact and a later public release. Keeps identifying URLs out of an anonymous review PDF. |
-| [ndss-submission](skills/ndss-submission/) | Use when auditing a NDSS PDF before upload. Checks the live call, the template, and anonymity. Does not write the paper. |
+| [ndss-reproducibility](skills/ndss-reproducibility/) | Use when recording the proof, split, or command behind an NDSS result. Marks anything not yet done as planned. Does not invent a number. |
+| [ndss-supplementary](skills/ndss-supplementary/) | Use when splitting an NDSS paper from material reviewers may skip. The main file has to carry the claim. Does not raise the page cap. |
+| [ndss-artifact](skills/ndss-artifact/) | Use when preparing an NDSS review artifact and a later public release. Keeps identifying URLs out of an anonymous review PDF. |
+| [ndss-submission](skills/ndss-submission/) | Use when auditing an NDSS PDF before upload. Checks the live call, the template, and anonymity. Does not write the paper. |
 | [ndss-review-process](skills/ndss-review-process/) | Use when reading NDSS reviews before any rewrite. Separates a factual error from a preference. Does not draft the response. |
 | [ndss-author-response](skills/ndss-author-response/) | Use when NDSS has opened an author response or a revision. Stays inside the posted limit and does not add a new claim. |
 | [ndss-camera-ready](skills/ndss-camera-ready/) | Use after acceptance at NDSS to restore names and apply only the edits the response promised. Does not add a result. |

@@ -12,6 +12,7 @@
     "./skills/acl-supplementary",
     "./skills/acl-artifact",
     "./skills/acl-submission",
+    "./skills/acl-commitment",
     "./skills/acl-review-process",
     "./skills/acl-author-response",
     "./skills/acl-camera-ready",

@@ -1,6 +1,6 @@
 ---
 name: aaai-artifact
-description: Use when preparing a AAAI review artifact and a later public release. Keeps identifying URLs out of an anonymous review PDF.
+description: Use when preparing an AAAI review artifact and a later public release. Keeps identifying URLs out of an anonymous review PDF.
 ---
 
 # AAAI artifact

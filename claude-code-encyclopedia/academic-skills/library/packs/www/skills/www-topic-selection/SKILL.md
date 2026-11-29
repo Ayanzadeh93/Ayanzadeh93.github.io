@@ -18,7 +18,7 @@ Write the contribution as a result about the Web: a web system, a web mining met
 | Finding | Result | Fix |
 |---|---|---|
 | The claim is what SIGIR reviews, not what The Web Conference reviews | SIGIR | Move it or rewrite the claim |
-| A page cap copied from SIGIR | You may format the wrong file | Open the The Web Conference call |
+| A page cap copied from SIGIR | You may format the wrong file | Open The Web Conference call |
 | The same paper under review at a second archival venue | Administrative rejection if the call forbids it | Pick one. Read the current rule |
 
 ## Desk-reject and early-reject risks

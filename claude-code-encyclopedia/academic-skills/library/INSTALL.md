@@ -28,6 +28,7 @@ Install only the agents you use.
 ## One conference
 
 ```bash
+mkdir -p ~/.claude/skills ~/.agents/skills ~/.gemini/config/skills
 cp -R packs/cvpr/skills/* ~/.claude/skills/
 cp -R packs/neurips/skills/* ~/.agents/skills/
 cp -R packs/assets/skills/* ~/.gemini/config/skills/

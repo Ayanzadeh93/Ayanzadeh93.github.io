@@ -1,6 +1,6 @@
 # imwut-reproducibility
 
-Use when recording the split, metric, and command behind a IMWUT result.
+Use when recording the split, metric, and command behind an IMWUT result.
 
 ## Install
 

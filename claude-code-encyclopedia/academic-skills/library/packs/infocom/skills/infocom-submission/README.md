@@ -1,6 +1,6 @@
 # infocom-submission
 
-Use when auditing a INFOCOM PDF before upload. Checks the live call, the template, and anonymity. Does not write the paper.
+Use when auditing an INFOCOM PDF before upload. Checks the live call, the template, and anonymity. Does not write the paper.
 
 | Agent | Path |
 |---|---|

@@ -1,6 +1,6 @@
 ---
 name: osdi-submission
-description: Use when auditing a OSDI PDF before upload. Checks the live call, the template, and anonymity. Does not write the paper.
+description: Use when auditing an OSDI PDF before upload. Checks the live call, the template, and anonymity. Does not write the paper.
 ---
 
 # OSDI submission

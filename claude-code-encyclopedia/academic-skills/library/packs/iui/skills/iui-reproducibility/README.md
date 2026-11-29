@@ -1,6 +1,6 @@
 # iui-reproducibility
 
-Use when recording the split, metric, and command behind a IUI result.
+Use when recording the split, metric, and command behind an IUI result.
 
 ## Install
 

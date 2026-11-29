@@ -7,7 +7,7 @@ description: Write for how this venue's reviewers actually read. Use for ACL (Na
 
 ## When to use
 
-The user is working on a ACL paper. Task: Write for how this venue's reviewers actually read.
+The user is working on an ACL paper. Task: Write for how this venue's reviewers actually read.
 
 Use the other skills in this pack for the other stages. Shared talk and poster structure, if you need the general version, lives in `skills/shared/oral-talk/` and `skills/shared/poster/`.
 

@@ -1,6 +1,6 @@
 ---
 name: icdm-submission
-description: Use when auditing a ICDM PDF before upload. Checks the live call, the template, and anonymity. Does not write the paper.
+description: Use when auditing an ICDM PDF before upload. Checks the live call, the template, and anonymity. Does not write the paper.
 ---
 
 # ICDM submission

@@ -1,6 +1,6 @@
 # hri-artifact
 
-Use when preparing a HRI review artifact and a later public release. Keeps identifying URLs out of an anonymous review PDF.
+Use when preparing an HRI review artifact and a later public release. Keeps identifying URLs out of an anonymous review PDF.
 
 | Agent | Path |
 |---|---|

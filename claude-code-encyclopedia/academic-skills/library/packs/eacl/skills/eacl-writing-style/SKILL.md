@@ -5,7 +5,7 @@ description: Use when revising prose for EACL. Does not check the PDF page count
 
 # EACL: writing style
 
-Lead with the claim and the evidence this venue expects. EACL is a commitment target. The submission skill in this pack only checks that commitment. The upload gates live in packs/arr/skills/arr-submission.
+Lead with the claim and the evidence this venue expects. EACL is a commitment target. A paper is reviewed through ACL Rolling Review (ARR) and then committed to EACL. `eacl-submission` audits the manuscript before the ARR upload, and `eacl-commitment` checks the commitment afterwards. The upload gates live in packs/arr/skills/arr-submission.
 
 Do not open with a history of the field. A number in the prose needs a table or a stated source.
 

@@ -1,6 +1,6 @@
 ---
 name: eacl-experiments
-description: Use when choosing evidence for a EACL claim. Does not fill the submission form.
+description: Use when choosing evidence for an EACL claim. Does not fill the submission form.
 ---
 
 # EACL: experiments

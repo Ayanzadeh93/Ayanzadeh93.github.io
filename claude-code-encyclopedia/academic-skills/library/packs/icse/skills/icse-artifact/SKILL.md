@@ -1,6 +1,6 @@
 ---
 name: icse-artifact
-description: Use when preparing a ICSE review artifact and a later public release. Keeps identifying URLs out of an anonymous review PDF.
+description: Use when preparing an ICSE review artifact and a later public release. Keeps identifying URLs out of an anonymous review PDF.
 ---
 
 # ICSE artifact

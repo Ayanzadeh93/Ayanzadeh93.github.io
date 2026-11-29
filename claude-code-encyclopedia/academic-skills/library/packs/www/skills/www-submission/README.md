@@ -1,6 +1,6 @@
 # www-submission
 
-Use when auditing a The Web Conference PDF before upload. Checks the live call, the template, and anonymity. Does not write the paper.
+Use when auditing a PDF for The Web Conference before upload. Checks the live call, the template, and anonymity. Does not write the paper.
 
 | Agent | Path |
 |---|---|

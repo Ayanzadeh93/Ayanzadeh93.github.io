@@ -1,6 +1,6 @@
 # hpca-submission
 
-Use when auditing a HPCA PDF before upload. Checks the live call, the template, and anonymity. Does not write the paper.
+Use when auditing an HPCA PDF before upload. Checks the live call, the template, and anonymity. Does not write the paper.
 
 | Agent | Path |
 |---|---|

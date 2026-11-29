@@ -1,6 +1,6 @@
 # eacl-experiments
 
-Use when choosing evidence for a EACL claim. Does not fill the submission form.
+Use when choosing evidence for an EACL claim. Does not fill the submission form.
 
 ## Install
 

@@ -12,6 +12,7 @@
     "./skills/naacl-supplementary",
     "./skills/naacl-artifact",
     "./skills/naacl-submission",
+    "./skills/naacl-commitment",
     "./skills/naacl-review-process",
     "./skills/naacl-author-response",
     "./skills/naacl-camera-ready",

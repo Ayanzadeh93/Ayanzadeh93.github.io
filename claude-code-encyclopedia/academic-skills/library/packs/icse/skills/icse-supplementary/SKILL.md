@@ -1,6 +1,6 @@
 ---
 name: icse-supplementary
-description: Use when splitting a ICSE paper from material reviewers may skip. The main file has to carry the claim. Does not raise the page cap.
+description: Use when splitting an ICSE paper from material reviewers may skip. The main file has to carry the claim. Does not raise the page cap.
 ---
 
 # ICSE supplementary material

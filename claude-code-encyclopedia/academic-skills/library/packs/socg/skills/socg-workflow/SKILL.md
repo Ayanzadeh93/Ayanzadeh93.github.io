@@ -9,7 +9,7 @@ Use this to sequence the work. Hand off to the stage skill. Do not audit the PDF
 
 Open the current SoCG call before you set a page budget. This skill does not contain one.
 
-Dates move. Read the current call before you put a day on a calendar: https://socg.org/
+Dates move. Read the current call before you put a day on a calendar: https://www.computational-geometry.org/
 
 ## Order of work
 

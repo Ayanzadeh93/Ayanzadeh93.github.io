@@ -33,19 +33,16 @@ Older folders some installs still read: Codex `~/.codex/skills/`, Antigravity `~
 
 ```bash
 # Claude Code, personal install
-mkdir -p ~/.claude/skills
-cp -R packs/*/iccv-reproducibility ~/.claude/skills/iccv-reproducibility
+mkdir -p ~/.claude/skills && cp -R packs/iccv/skills/iccv-reproducibility ~/.claude/skills/
 
 # Codex, personal install
-mkdir -p ~/.agents/skills
-cp -R packs/*/iccv-reproducibility ~/.agents/skills/iccv-reproducibility
+mkdir -p ~/.agents/skills && cp -R packs/iccv/skills/iccv-reproducibility ~/.agents/skills/
 
 # Antigravity, personal install
-mkdir -p ~/.gemini/config/skills
-cp -R packs/*/iccv-reproducibility ~/.gemini/config/skills/iccv-reproducibility
+mkdir -p ~/.gemini/config/skills && cp -R packs/iccv/skills/iccv-reproducibility ~/.gemini/config/skills/
 ```
 
-Run the copy from the repository root. The `packs/*/` glob matches the one venue folder that contains this skill.
+Run the copy from the repository root. The destination ends at `skills/`, so running it again updates the same folder instead of nesting a second one.
 
 ## Scope
 

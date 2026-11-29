@@ -1,6 +1,6 @@
 ---
 name: icra-experiments
-description: Use when choosing evidence for a ICRA claim. Does not fill the submission form.
+description: Use when choosing evidence for an ICRA claim. Does not fill the submission form.
 ---
 
 # ICRA: experiments

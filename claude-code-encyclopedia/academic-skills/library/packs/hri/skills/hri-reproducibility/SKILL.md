@@ -1,6 +1,6 @@
 ---
 name: hri-reproducibility
-description: Use when recording the proof, split, or command behind a HRI result. Marks anything not yet done as planned. Does not invent a number.
+description: Use when recording the proof, split, or command behind an HRI result. Marks anything not yet done as planned. Does not invent a number.
 ---
 
 # HRI reproducibility

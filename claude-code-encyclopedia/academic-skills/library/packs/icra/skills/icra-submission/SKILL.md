@@ -1,6 +1,6 @@
 ---
 name: icra-submission
-description: Use when auditing a ICRA manuscript before upload. Checks the live call, the template, and anonymity.
+description: Use when auditing an ICRA manuscript before upload. Checks the live call, the template, and anonymity.
 ---
 
 # ICRA: submission

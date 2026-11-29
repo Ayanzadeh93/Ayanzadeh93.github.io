@@ -1,6 +1,6 @@
 # vr-reproducibility
 
-Use when recording the proof, split, or command behind a IEEE VR result. Marks anything not yet done as planned. Does not invent a number.
+Use when recording the proof, split, or command behind an IEEE VR result. Marks anything not yet done as planned. Does not invent a number.
 
 | Agent | Path |
 |---|---|

@@ -1,6 +1,6 @@
 ---
 name: icaps-submission
-description: Use when auditing a ICAPS PDF before upload. Checks the live call, the template, and anonymity. Does not write the paper.
+description: Use when auditing an ICAPS PDF before upload. Checks the live call, the template, and anonymity. Does not write the paper.
 ---
 
 # ICAPS submission

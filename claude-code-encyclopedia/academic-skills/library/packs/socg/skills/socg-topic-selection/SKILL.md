@@ -7,7 +7,7 @@ description: Use when deciding whether a paper belongs at SoCG rather than SODA,
 
 Use this before a draft exists. Do not audit page limits, write a response, or lay out a poster here.
 
-Open the current call before treating the notes below as final: https://socg.org/
+Open the current call before treating the notes below as final: https://www.computational-geometry.org/
 
 ## The claim test
 

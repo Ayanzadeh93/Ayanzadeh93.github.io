@@ -7,7 +7,7 @@ description: Prepare the anonymous review artifact and the public release. Use f
 
 ## When to use
 
-The user is working on a EMNLP paper. Task: Prepare the anonymous review artifact and the public release.
+The user is working on an EMNLP paper. Task: Prepare the anonymous review artifact and the public release.
 
 Use the other skills in this pack for the other stages. Shared talk and poster structure, if you need the general version, lives in `skills/shared/oral-talk/` and `skills/shared/poster/`.
 

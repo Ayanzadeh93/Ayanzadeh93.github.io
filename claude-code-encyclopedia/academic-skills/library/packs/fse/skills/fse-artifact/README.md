@@ -1,6 +1,6 @@
 # fse-artifact
 
-Use when preparing a FSE review artifact and a later public release. Keeps identifying URLs out of an anonymous review PDF.
+Use when preparing an FSE review artifact and a later public release. Keeps identifying URLs out of an anonymous review PDF.
 
 | Agent | Path |
 |---|---|

@@ -1,6 +1,6 @@
 ---
 name: aaai-submission
-description: Use when auditing a AAAI PDF before upload. Checks the live call, the template, and anonymity. Does not write the paper.
+description: Use when auditing an AAAI PDF before upload. Checks the live call, the template, and anonymity. Does not write the paper.
 ---
 
 # AAAI submission

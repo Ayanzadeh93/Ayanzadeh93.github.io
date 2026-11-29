@@ -7,7 +7,7 @@ description: Cut the paper into this venue's talk slot. Use for ACL (Natural lan
 
 ## When to use
 
-The user is working on a ACL paper. Task: Cut the paper into this venue's talk slot.
+The user is working on an ACL paper. Task: Cut the paper into this venue's talk slot.
 
 Use the other skills in this pack for the other stages. Shared talk and poster structure, if you need the general version, lives in `skills/shared/oral-talk/` and `skills/shared/poster/`.
 

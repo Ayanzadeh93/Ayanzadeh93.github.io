@@ -1,6 +1,6 @@
 ---
 name: acmmm-supplementary
-description: Use when splitting a ACM Multimedia paper from material reviewers may skip. The main file has to carry the claim. Does not raise the page cap.
+description: Use when splitting an ACM Multimedia paper from material reviewers may skip. The main file has to carry the claim. Does not raise the page cap.
 ---
 
 # ACM Multimedia supplementary material

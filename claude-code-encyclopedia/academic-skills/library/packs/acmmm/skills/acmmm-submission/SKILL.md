@@ -1,6 +1,6 @@
 ---
 name: acmmm-submission
-description: Use when auditing a ACM Multimedia PDF before upload. Checks the live call, the template, and anonymity. Does not write the paper.
+description: Use when auditing an ACM Multimedia PDF before upload. Checks the live call, the template, and anonymity. Does not write the paper.
 ---
 
 # ACM Multimedia submission

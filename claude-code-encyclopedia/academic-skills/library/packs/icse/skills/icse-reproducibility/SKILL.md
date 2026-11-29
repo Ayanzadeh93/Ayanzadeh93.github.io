@@ -1,6 +1,6 @@
 ---
 name: icse-reproducibility
-description: Use when recording the proof, split, or command behind a ICSE result. Marks anything not yet done as planned. Does not invent a number.
+description: Use when recording the proof, split, or command behind an ICSE result. Marks anything not yet done as planned. Does not invent a number.
 ---
 
 # ICSE reproducibility

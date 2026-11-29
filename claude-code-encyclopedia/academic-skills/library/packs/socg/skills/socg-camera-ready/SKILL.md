@@ -9,7 +9,7 @@ Use this only after acceptance. The response belongs to `socg-author-response`. 
 
 No SoCG camera-ready page grant is stored. Add a page only if the acceptance letter gives one. Restore names if the review copy removed them. Complete the publisher step the letter names.
 
-Start from the current instructions: https://socg.org/
+Start from the current instructions: https://www.computational-geometry.org/
 
 ## The version that will be published
 

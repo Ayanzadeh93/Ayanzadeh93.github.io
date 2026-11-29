@@ -1,6 +1,6 @@
 ---
 name: fse-submission
-description: Use when auditing a FSE PDF before upload. Checks the live call, the template, and anonymity. Does not write the paper.
+description: Use when auditing an FSE PDF before upload. Checks the live call, the template, and anonymity. Does not write the paper.
 ---
 
 # FSE submission

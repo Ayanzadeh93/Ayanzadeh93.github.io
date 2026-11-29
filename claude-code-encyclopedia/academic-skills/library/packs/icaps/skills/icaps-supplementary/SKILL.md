@@ -1,6 +1,6 @@
 ---
 name: icaps-supplementary
-description: Use when splitting a ICAPS paper from material reviewers may skip. The main file has to carry the claim. Does not raise the page cap.
+description: Use when splitting an ICAPS paper from material reviewers may skip. The main file has to carry the claim. Does not raise the page cap.
 ---
 
 # ICAPS supplementary material

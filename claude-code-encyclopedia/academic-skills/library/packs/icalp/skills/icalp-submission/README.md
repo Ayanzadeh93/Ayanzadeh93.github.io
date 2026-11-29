@@ -1,6 +1,6 @@
 # icalp-submission
 
-Use when auditing a ICALP PDF before upload. Checks the live call, the template, and anonymity. Does not write the paper.
+Use when auditing an ICALP PDF before upload. Checks the live call, the template, and anonymity. Does not write the paper.
 
 | Agent | Path |
 |---|---|

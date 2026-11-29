@@ -1,6 +1,6 @@
 ---
 name: eacl-reproducibility
-description: Use when recording the split, metric, and command behind a EACL result.
+description: Use when recording the split, metric, and command behind an EACL result.
 ---
 
 # EACL: reproducibility

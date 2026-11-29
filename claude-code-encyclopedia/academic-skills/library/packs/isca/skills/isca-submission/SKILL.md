@@ -1,6 +1,6 @@
 ---
 name: isca-submission
-description: Use when auditing a ISCA PDF before upload. Checks the live call, the template, and anonymity. Does not write the paper.
+description: Use when auditing an ISCA PDF before upload. Checks the live call, the template, and anonymity. Does not write the paper.
 ---
 
 # ISCA submission

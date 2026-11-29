@@ -1,13 +1,13 @@
 ---
 name: www-oral
-description: Use when cutting an accepted The Web Conference paper into the assigned talk. Confirms the minutes before building slides. Does not design a poster.
+description: Use when cutting an accepted paper for The Web Conference into the assigned talk. Confirms the minutes before building slides. Does not design a poster.
 ---
 
 # The Web Conference oral
 
 Use this after the session type is known. A poster, if you have one, belongs to `www-poster`.
 
-Confirm the minutes on the The Web Conference program. One claim, one result from the accepted paper, one limit.
+Confirm the minutes on The Web Conference program. One claim, one result from the accepted paper, one limit.
 
 ## The talk
 

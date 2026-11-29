@@ -1,6 +1,6 @@
 ---
 name: imwut-supplementary
-description: Use when splitting a IMWUT paper between the main file and extra material.
+description: Use when splitting an IMWUT paper between the main file and extra material.
 ---
 
 # IMWUT: supplementary

@@ -1,6 +1,6 @@
 ---
 name: hpca-artifact
-description: Use when preparing a HPCA review artifact and a later public release. Keeps identifying URLs out of an anonymous review PDF.
+description: Use when preparing an HPCA review artifact and a later public release. Keeps identifying URLs out of an anonymous review PDF.
 ---
 
 # HPCA artifact

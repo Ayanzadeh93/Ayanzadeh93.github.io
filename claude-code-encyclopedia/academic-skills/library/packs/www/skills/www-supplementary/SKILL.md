@@ -1,15 +1,15 @@
 ---
 name: www-supplementary
-description: Use when splitting a The Web Conference paper from material reviewers may skip. The main file has to carry the claim. Does not raise the page cap.
+description: Use when splitting a paper for The Web Conference from material reviewers may skip. The main file has to carry the claim. Does not raise the page cap.
 ---
 
 # The Web Conference supplementary material
 
 Use this to decide what leaves the main file. Do not use it to hide a weak result.
 
-The main file has to carry the The Web claim. A supplement is not a way around a cap you have not even opened.
+The main file has to carry the Web claim. A supplement is not a way around a cap you have not even opened.
 
-Stored rule: No The Web Conference page limit is stored. Open the current call. Do not reuse a number from The Web Conference's sibling venues. Template and anonymity are whatever the current The Web Conference call names. Sibling conferences in this list are SIGIR, KDD, or WWW's own tracks.
+Stored rule: No The Web Conference page limit is stored. Open the current call. Do not reuse a number from The Web Conference's sibling venues. Template and anonymity are whatever the current call for The Web Conference names. Sibling conferences in this list are SIGIR, KDD, or WWW's own tracks.
 
 ## How to split
 

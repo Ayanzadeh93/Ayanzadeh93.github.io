@@ -1,6 +1,6 @@
 # iui-poster
 
-Use when laying out a IUI poster. Confirms the board before choosing a size.
+Use when laying out an IUI poster. Confirms the board before choosing a size.
 
 ## Install
 

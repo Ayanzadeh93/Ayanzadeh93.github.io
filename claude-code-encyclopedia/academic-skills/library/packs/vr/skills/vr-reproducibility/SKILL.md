@@ -1,6 +1,6 @@
 ---
 name: vr-reproducibility
-description: Use when recording the proof, split, or command behind a IEEE VR result. Marks anything not yet done as planned. Does not invent a number.
+description: Use when recording the proof, split, or command behind an IEEE VR result. Marks anything not yet done as planned. Does not invent a number.
 ---
 
 # IEEE VR reproducibility

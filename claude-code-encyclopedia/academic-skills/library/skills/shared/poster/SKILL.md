@@ -12,7 +12,7 @@ The user is presenting a poster, including a CVPR, ICCV, ECCV, NeurIPS, or CHI p
 ## When not to use
 
 - A slide deck: use `skills/shared/oral-talk/`.
-- CVPR's recent 84 by 42 inch landscape size, official logo, and print export: use `skills/cv/cvpr/poster/` after this skill.
+- CVPR's recent 84 by 42 inch landscape size, official logo, and print export: use `packs/cvpr/skills/cvpr-poster/` after this skill.
 
 ## Workflow
 

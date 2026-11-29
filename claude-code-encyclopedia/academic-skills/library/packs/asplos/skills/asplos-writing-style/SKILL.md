@@ -1,6 +1,6 @@
 ---
 name: asplos-writing-style
-description: Use when revising sentences for a ASPLOS reviewer. Puts the claim on the first page. Does not count pages or strip the author block.
+description: Use when revising sentences for an ASPLOS reviewer. Puts the claim on the first page. Does not count pages or strip the author block.
 ---
 
 # ASPLOS writing style
@@ -11,7 +11,7 @@ Lead with the cross-layer claim and the machine result. Do not open with Moore's
 
 ## What the first page has to do
 
-A reviewer who stops at the first page should know the claim, the reason it is a ASPLOS paper, and the result that supports it.
+A reviewer who stops at the first page should know the claim, the reason it is an ASPLOS paper, and the result that supports it.
 
 1. Sentence one is the claim, not the history of the field.
 2. Sentence two says why this venue's reviewer is the right reader.

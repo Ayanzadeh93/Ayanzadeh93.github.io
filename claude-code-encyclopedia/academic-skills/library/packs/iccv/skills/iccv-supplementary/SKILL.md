@@ -7,7 +7,7 @@ description: Split the main paper from the file reviewers may skip. Use for ICCV
 
 ## When to use
 
-The user is working on a ICCV paper. Task: Split the main paper from the file reviewers may skip.
+The user is working on an ICCV paper. Task: Split the main paper from the file reviewers may skip.
 
 Use the other skills in this pack for the other stages. Shared talk and poster structure, if you need the general version, lives in `skills/shared/oral-talk/` and `skills/shared/poster/`.
 

@@ -16,7 +16,7 @@ Search OSDI and SOSP. Third person while anonymous. The comparison belongs in th
 3. Cite the authors' own papers in the third person while the review copy is anonymous.
 4. Do not replace the bibliography with the word Anonymous unless the current call says to.
 
-Use the shared literature skill for the reading list. This skill decides what stays in a OSDI paper.
+Use the shared literature skill for the reading list. This skill decides what stays in an OSDI paper.
 
 ## Desk-reject and review risks
 

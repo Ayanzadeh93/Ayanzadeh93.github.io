@@ -12,7 +12,7 @@ The user needs a talk, not a poster and not a new paper. The paper already exist
 ## When not to use
 
 - Poster layout: use `skills/shared/poster/`.
-- CVPR print size and logo: use `skills/cv/cvpr/poster/`.
+- CVPR print size and logo: use `packs/cvpr/skills/cvpr-poster/`.
 - Page limits, anonymity, or rebuttal rules: use the venue checklist under `skills/<field>/<venue>/`.
 
 ## Workflow

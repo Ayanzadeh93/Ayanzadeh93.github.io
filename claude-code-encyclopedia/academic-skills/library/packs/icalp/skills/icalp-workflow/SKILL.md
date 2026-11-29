@@ -1,6 +1,6 @@
 ---
 name: icalp-workflow
-description: Use when ordering a ICALP paper from a frozen claim to the upload, any response the call offers, and camera-ready. Does not write those files.
+description: Use when ordering an ICALP paper from a frozen claim to the upload, any response the call offers, and camera-ready. Does not write those files.
 ---
 
 # ICALP workflow
