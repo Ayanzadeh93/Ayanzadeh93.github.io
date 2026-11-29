@@ -120,11 +120,12 @@
       "role": "Sole builder",
       "outcome": "Live standalone GitHub Pages app with structured JSON catalog",
       "icon": "terminal",
-      "summary": "A searchable reference covering Claude Code, OpenAI Codex CLI and GitHub CLI in one encyclopedia UI: commands, flags, settings keys, hooks, gh workflows and configuration paths, with OS-aware examples.",
+      "summary": "A searchable reference covering Claude Code, OpenAI Codex CLI and GitHub CLI in one encyclopedia UI: commands, flags, settings keys, hooks, gh workflows and configuration paths, with OS-aware examples. It also has a finder for academic skills by conference, CORE rank and CCF class.",
       "highlights": [
         "One encyclopedia UI for Claude Code, Codex CLI and GitHub CLI, with family filters and deep links.",
         "GitHub CLI records load from structured JSON so adding a command is a data edit.",
-        "OS-aware examples, version awareness, keyboard navigation, and local favorites."
+        "OS-aware examples, version awareness, keyboard navigation, and local favorites.",
+        "Academic skills finder: 1,140 agent skills in 82 venue packs, plus 9 for any venue, searchable by conference, CORE rank, CCF class, field and paper stage."
       ],
       "methods": [
         "Vanilla JavaScript",
@@ -149,6 +150,11 @@
         {
           "label": "Launch app",
           "href": "https://www.ayanzadeh.com/claude-code-encyclopedia/",
+          "kind": "app"
+        },
+        {
+          "label": "Academic skills finder",
+          "href": "https://www.ayanzadeh.com/claude-code-encyclopedia/academic-skills/",
           "kind": "app"
         },
         {

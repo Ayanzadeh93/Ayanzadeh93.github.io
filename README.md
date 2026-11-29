@@ -36,15 +36,61 @@ repeat the same bibliography by hand.
 ├── fonts/                      Self-hosted Newsreader and Atkinson Hyperlegible
 ├── scripts/
 │   ├── build_site.py           The generator (no dependencies)
+│   ├── build_academic_skills.py  The academic skills finder's generator and mirror import
 │   ├── fetch_figures.py        Saves hot-linked paper figures into assets/figures/
 │   ├── check_profiles.py       Compares the publication list with DBLP and ORCID
 │   └── make_social_cards.js    Optional: renders assets/og/*.png with Playwright
 ├── tests/
 │   ├── validate_publications.py  Data schema + internal link check (CI)
 │   ├── validate_content.py       Projects data + route contracts (CI)
-│   └── smoke.js                  Optional browser smoke test (Playwright)
+│   ├── validate_academic_skills.py  Academic skills finder (CI, through validate_content.py)
+│   ├── academic_skills.test.mjs  Finder search, filters, install commands, Markdown (Node)
+│   ├── fixtures/academic_venues.tsv  Ranks read again from the sources, for the tests
+│   ├── smoke.js                  Optional browser smoke test (Playwright)
+│   └── academic_skills_smoke.js  Optional browser smoke test of the finder (Playwright)
 └── sitemap.xml                 In-scope URLs regenerated; Projects entries kept as written
 ```
+
+### The encyclopedia and its academic skills finder
+
+`claude-code-encyclopedia/` is the live encyclopedia. Under it, `academic-skills/` is a finder for agent skills by
+conference, CORE rank, CCF class, field and paper stage.
+
+```
+claude-code-encyclopedia/academic-skills/
+├── library/                 Byte-for-byte mirror of awesome-academic-skills, same folders. Never edit here.
+├── data/venues.json         Hand-kept: names, aliases, fields, and every rank with its source
+├── data/stages.json         Hand-kept: the paper stages and the words people search for
+├── data/index.json          What the finder loads                         ← generated
+├── data/encyclopedia.json   The short venue list the encyclopedia loads   ← generated
+├── data/SOURCE.json         Upstream commit and checksum of the mirror    ← generated
+├── index.html               The finder (hand-written, with generated regions)
+├── venues/<id>/             One static page per venue                     ← generated
+└── assets/                  core.js (search), markdown.js, ui.js, app.js, finder.css
+```
+
+Edit a skill in [awesome-academic-skills](https://github.com/Ayanzadeh93/awesome-academic-skills), then re-mirror it:
+
+```bash
+python scripts/build_academic_skills.py --import ../awesome-academic-skills --ref main
+python tests/validate_academic_skills.py
+```
+
+A new venue also needs an entry in `data/venues.json` and a line in `tests/fixtures/academic_venues.tsv`. Take the
+CORE rank from the [CORE portal](https://portal.core.edu.au/conf-ranks/) and the CCF class from the PDF on
+[ccf.org.cn](https://www.ccf.org.cn/Academic_Evaluation/By_category/), not from the category pages there: on
+28 November 2026 those still showed an older edition. Read the two files separately: the tests fail when they
+disagree, or when a rank differs from the one in the pack's README. The build refuses a pack that is missing from
+`venues.json`.
+
+Optional fields in `venues.json`: `site` (the button's address when the README's call address is a society home
+page or has moved), `lead` (the venue page's first sentence, when the README's own is wrong or internal), `tile`
+(a shorter label for the table) and `words` (extra search words, such as `a11y`). `aliases` are search words. A
+venue page shows them as "Search also finds it as", because many are journals or societies rather than other names.
+
+CI's path filter in `.github/workflows/content-validation.yml` does not yet list `claude-code-encyclopedia/**` or
+`scripts/build_academic_skills.py`. Until it does, a change that touches only the finder skips CI, so run the
+commands above before you push. Adding both paths to the `pull_request` and `push` lists fixes it.
 
 ### The Projects section is a separate system
 
@@ -145,7 +191,9 @@ Principles the code holds to:
 | `python scripts/build_site.py --check` | Generated files match the data |
 | `python tests/validate_content.py` | Projects data and route contracts |
 | `python tests/check_budgets.py` | Byte budgets for pages, styles, scripts, fonts and images |
+| `python tests/validate_academic_skills.py` | Academic skills: ranks against an independent list, mirror checksum, generated pages, links and, with Node 20 or later, search, filters, install commands and the Markdown reader. `--self-test` proves the checks can fail. `validate_content.py` runs both |
 | `node tests/smoke.js` | Optional, needs Playwright: loads all in-scope pages at two widths, fails on console errors or overflow, and drives the interactive features |
+| `node tests/academic_skills_smoke.js` | Optional, needs Playwright: drives the finder and its encyclopedia rows from 320 to 1920 pixels wide, with and without JavaScript |
 
 The first five run in GitHub Actions on every pull request and push to `main`.
 

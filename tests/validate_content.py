@@ -94,9 +94,18 @@ def validate_routes_and_size_budgets():
         assert_true(size <= limit, f"{relative} exceeds lightweight size budget: {size} > {limit}")
 
 
+def validate_academic_skills_finder():
+    # Imported here so the two files can also be run on their own.
+    import validate_academic_skills
+
+    errors = validate_academic_skills.self_test() + validate_academic_skills.run()
+    assert_true(not errors, "academic skills finder:\n" + "\n".join(errors))
+
+
 def main():
     validate_projects()
     validate_routes_and_size_budgets()
+    validate_academic_skills_finder()
     print("content validation: PASS")
 
 

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="A searchable reference for Claude Code, OpenAI Codex CLI and GitHub CLI: every command, flag, slash command, config path and settings key, with copy-ready examples for macOS, Windows and Linux.">
+<meta name="description" content="A searchable reference for Claude Code, OpenAI Codex CLI and GitHub CLI, with a finder for academic skills by conference, CORE rank and CCF class. Copy-ready examples for macOS, Windows and Linux.">
 <meta name="color-scheme" content="light dark">
 <title>Claude Code Encyclopedia</title>
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://fonts.googleapis.com; font-src 'self' data: https://cdnjs.cloudflare.com https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://formspree.io; form-action 'self' https://formspree.io; frame-src 'none'; manifest-src 'self'">
@@ -13,14 +13,14 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://www.ayanzadeh.com/claude-code-encyclopedia/">
 <meta property="og:title" content="Claude Code Encyclopedia">
-<meta property="og:description" content="A searchable reference for Claude Code, OpenAI Codex CLI and GitHub CLI: every command, flag, slash command, config path and settings key, with copy-ready examples for macOS, Windows and Linux.">
+<meta property="og:description" content="A searchable reference for Claude Code, OpenAI Codex CLI and GitHub CLI, with a finder for academic skills by conference, CORE rank and CCF class. Copy-ready examples for macOS, Windows and Linux.">
 <meta property="og:image" content="https://www.ayanzadeh.com/images/profile-compressed.jpg">
 <meta property="og:site_name" content="Aydin Ayanzadeh - Research Portfolio">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:url" content="https://www.ayanzadeh.com/claude-code-encyclopedia/">
 <meta name="twitter:title" content="Claude Code Encyclopedia">
-<meta name="twitter:description" content="A searchable reference for Claude Code, OpenAI Codex CLI and GitHub CLI: every command, flag, slash command, config path and settings key, with copy-ready examples for macOS, Windows and Linux.">
+<meta name="twitter:description" content="A searchable reference for Claude Code, OpenAI Codex CLI and GitHub CLI, with a finder for academic skills by conference, CORE rank and CCF class. Copy-ready examples for macOS, Windows and Linux.">
 <meta name="twitter:image" content="https://www.ayanzadeh.com/images/profile-compressed.jpg">
 <meta name="twitter:creator" content="@ayanzadeh93">
 <meta name="twitter:site" content="@ayanzadeh93">
@@ -31,7 +31,7 @@
 :root{
   --bg:#F4F6F9; --bg-alt:#EAEEF4; --surface:#FFFFFF; --surface-2:#F7F9FC;
   --border:#DDE3EC; --border-strong:#C4CDDB; --ring:#A8790E;
-  --text:#101720; --text-2:#3D4959; --muted:#66748A;
+  --text:#101720; --text-2:#3D4959; --muted:#596679;
   --accent:#9C5D07; --accent-hi:#B87411; --accent-soft:#FBF1DF; --accent-line:#DFAE5C;
   --codex:#0A6B84; --codex-soft:#E2F2F7; --codex-line:#8DC7D8;
   --gh:#0969DA; --gh-soft:#E8F1FC; --gh-line:#9EC5F2;
@@ -79,7 +79,7 @@ a{color:var(--accent);text-decoration:none}
 a:hover{text-decoration:underline}
 button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
 :focus-visible{outline:2px solid var(--ring);outline-offset:2px;border-radius:4px}
-@media (prefers-reduced-motion: reduce){*{animation-duration:.01ms !important;transition-duration:.01ms !important}}
+@media (prefers-reduced-motion: reduce){*{animation-duration:.01ms !important;transition-duration:0s !important;transition-delay:0s !important}}
 
 /* ---------- top bar ---------- */
 .bar{position:sticky;top:0;z-index:60;height:var(--bar);display:flex;align-items:center;gap:14px;
@@ -109,6 +109,10 @@ kbd{font-family:var(--mono);font-size:10.5px;line-height:1;padding:4px 5px;borde
   border-radius:9px;background:var(--surface);color:var(--text-2)}
 .iconbtn:hover{border-color:var(--accent);color:var(--accent)}
 #menubtn{display:none}
+
+/* ---------- breadcrumb ---------- */
+.schema-breadcrumbs ol{display:flex;flex-wrap:wrap;margin:0;padding:9px 18px;list-style:none;font-family:var(--mono);font-size:11.5px;color:var(--muted)}
+.schema-breadcrumbs li+li::before{content:"/";padding:0 8px;color:var(--border-strong)}
 
 /* ---------- shell ---------- */
 .shell{display:grid;grid-template-columns:var(--rail) minmax(0,1fr);align-items:start;max-width:1560px;margin:0 auto}
@@ -146,6 +150,22 @@ main{padding:26px 30px 120px;min-width:0}
 .stat:last-child{border-right:none}
 .stat b{display:block;font-family:var(--mono);font-size:19px;font-weight:600;font-variant-numeric:tabular-nums;line-height:1.1}
 .stat span{font-size:10.5px;font-family:var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+
+/* ---------- academic skills ---------- */
+.acad{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px 24px;align-items:center;margin:0 0 22px;padding:18px 24px;
+  border:1px solid var(--accent-line);border-radius:14px;background:var(--accent-soft);overflow:hidden;isolation:isolate}
+.acad::after{content:"A*";position:absolute;right:130px;top:-46px;z-index:-1;font:600 170px/1 var(--mono);letter-spacing:-.09em;color:var(--accent);opacity:.07}
+.acad h2{margin:0 0 4px;font-family:var(--mono);font-size:17px;font-weight:600;letter-spacing:-.02em;text-wrap:balance}
+.acad p{margin:0;color:var(--text-2);font-size:14px;max-width:70ch}
+.acad .go{display:inline-flex;align-items:center;min-height:38px;padding:6px 16px;border:1px solid var(--accent);border-radius:9px;background:var(--surface);
+  color:var(--accent);font-family:var(--mono);font-size:13px;font-weight:600;white-space:nowrap}
+.acad .go:hover{text-decoration:none;background:var(--accent);color:var(--bg)}
+@media (max-width:720px){.acad{grid-template-columns:minmax(0,1fr);padding:16px 18px}.acad .go{justify-self:start}.acad::after{right:8px}}
+.famseg button[data-fam="sk"][aria-pressed="true"]{border-color:var(--ok);color:var(--ok);background:var(--ok-soft)}
+.grp.sk .grphead{border-bottom-color:var(--ok)}
+.row.sk .rowname .lbl{border-left-color:var(--ok)}
+.row.sk .rowname .lbl a{color:var(--text)}
+.row.sk .rowname .lbl a:hover{color:var(--accent)}
 
 .status{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:16px;font-size:13px;color:var(--muted);
   font-family:var(--mono)}
@@ -195,7 +215,7 @@ section.grp{margin-bottom:34px;scroll-margin-top:calc(var(--bar) + 14px)}
 .tag.v{border-color:var(--ok);color:var(--ok);background:var(--ok-soft)}
 .tag.x{border-color:var(--danger);color:var(--danger);background:var(--danger-soft)}
 .rowR{min-width:0;display:flex;flex-direction:column;gap:10px}
-.desc{margin:0;color:var(--text-2);font-size:14px;max-width:78ch}
+.desc{margin:0;color:var(--text-2);font-size:14px;max-width:78ch;overflow-wrap:anywhere}
 .desc em{color:var(--text);font-style:normal;font-weight:600}
 .alias{font-size:12.5px;color:var(--muted)}
 .alias code{font-family:var(--code);font-size:12px;background:var(--bg-alt);padding:1px 5px;border-radius:4px;color:var(--text-2)}
@@ -243,8 +263,8 @@ section.grp{margin-bottom:34px;scroll-margin-top:calc(var(--bar) + 14px)}
 .empty b{display:block;font-family:var(--mono);font-size:16px;color:var(--text);margin-bottom:8px}
 .toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(120%);z-index:200;
   padding:9px 16px;border-radius:99px;background:var(--text);color:var(--bg);font-family:var(--mono);font-size:12.5px;
-  box-shadow:var(--shadow-lg);transition:transform .22s cubic-bezier(.2,.8,.3,1)}
-.toast.on{transform:translateX(-50%) translateY(0)}
+  box-shadow:var(--shadow-lg);transition:transform .22s cubic-bezier(.2,.8,.3,1);visibility:hidden}
+.toast.on{transform:translateX(-50%) translateY(0);visibility:visible}
 dialog{border:1px solid var(--border-strong);border-radius:14px;background:var(--surface);color:var(--text);
   padding:0;max-width:560px;width:calc(100% - 32px);box-shadow:var(--shadow-lg)}
 dialog::backdrop{background:rgba(8,12,17,.55);backdrop-filter:blur(2px)}
@@ -264,10 +284,12 @@ footer a{color:var(--text-2)}
 @media (max-width:1080px){
   .shell{grid-template-columns:minmax(0,1fr)}
   #menubtn{display:grid}
-  .rail{position:fixed;top:var(--bar);left:0;width:290px;background:var(--surface);z-index:70;
-    transform:translateX(-102%);transition:transform .2s ease;box-shadow:var(--shadow-lg)}
-  .rail.open{transform:none}
-  .railmask{display:block;position:fixed;inset:var(--bar) 0 0;background:rgba(8,12,17,.4);z-index:65;opacity:0;
+  .rail{position:fixed;top:var(--bar);bottom:0;height:auto;left:0;width:290px;background:var(--surface);z-index:55;
+    transform:translateX(-102%);transition:transform .2s ease,visibility 0s .2s;visibility:hidden;box-shadow:var(--shadow-lg)}
+  /* Visible at once, not after a transition: focus moves into it straight away,
+     and the reduced-motion rule would otherwise turn 0s into a short delay. */
+  .rail.open{transform:none;visibility:visible;transition:transform .2s ease}
+  .railmask{display:block;position:fixed;inset:var(--bar) 0 0;background:rgba(8,12,17,.4);z-index:50;opacity:0;
     pointer-events:none;transition:opacity .2s}
   .railmask.on{opacity:1;pointer-events:auto}
   main{padding:20px 18px 100px}
@@ -305,7 +327,7 @@ footer a{color:var(--text-2)}
     "@type": "WebApplication",
     "name": "Claude Code Encyclopedia",
     "url": "https://www.ayanzadeh.com/claude-code-encyclopedia/",
-    "description": "Searchable reference for Claude Code, OpenAI Codex CLI and GitHub CLI commands, flags, and config paths.",
+    "description": "Searchable reference for Claude Code, OpenAI Codex CLI and GitHub CLI commands, flags, and config paths, with a finder for academic skills by conference and rank.",
     "author": {
         "@id": "https://www.ayanzadeh.com/#person"
     },
@@ -366,7 +388,7 @@ footer a{color:var(--text-2)}
   <div class="searchwrap">
     <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.2-3.2"/></svg>
     <input id="q" type="search" autocomplete="off" spellcheck="false" maxlength="160"
-      placeholder="Search commands, flags, paths, gh, settings, hooks&hellip;"
+      placeholder="Search commands, flags, gh, settings, or a conference&hellip;"
       aria-label="Search the encyclopedia">
     <span class="kbdhint"><kbd>/</kbd><kbd>&#8984;K</kbd></span>
   </div>
@@ -395,6 +417,8 @@ footer a{color:var(--text-2)}
     <div id="nav-cx"></div>
     <h4 id="nav-gh-h">GitHub CLI</h4>
     <div id="nav-gh"><p class="railnote">Loading the <code>gh</code> catalog&hellip;</p></div>
+    <h4 id="nav-sk-h">Academic skills</h4>
+    <div id="nav-sk"><p class="railnote">Loading the venues&hellip;</p></div>
     <h4>History</h4>
     <div id="nav-hist"></div>
     <div class="railbox railosbox">
@@ -421,8 +445,8 @@ footer a{color:var(--text-2)}
     </div>
     <div class="railbox">
       <label>Next</label>
-      <a class="navlink" href="https://www.ayanzadeh.com/skills/" style="text-decoration:none">5,000 skill entries <span class="n">&rarr;</span></a>
-      <p class="railnote">Reusable roles and behaviors for Claude Code, Codex and four more CLIs.</p>
+      <a class="navlink" href="academic-skills/" style="text-decoration:none">Academic skills finder <span class="n">&rarr;</span></a>
+      <p class="railnote">Skills for each conference, by CORE rank, CCF class, field and paper stage.</p>
     </div>
   </nav>
 
@@ -439,6 +463,14 @@ footer a{color:var(--text-2)}
       <div class="stats" id="stats"></div>
     </div>
 
+    <section class="acad" aria-labelledby="acad-h">
+      <div>
+        <h2 id="acad-h">Writing for a conference? Find its skills by name or rank</h2>
+        <p id="acad-p">Agent skills for each venue, from choosing it to the poster. Search by conference, CORE rank, CCF class, field or paper stage.</p>
+      </div>
+      <a class="go" href="academic-skills/">Open the finder</a>
+    </section>
+
     <div class="status">
       <span>Showing <b id="shown">0</b> of <b id="total">0</b> entries</span>
       <div class="famseg" role="group" aria-label="Tool family">
@@ -446,6 +478,7 @@ footer a{color:var(--text-2)}
         <button type="button" data-fam="cc" aria-pressed="false">Claude</button>
         <button type="button" data-fam="cx" aria-pressed="false">Codex</button>
         <button type="button" data-fam="gh" aria-pressed="false" disabled>GitHub</button>
+        <button type="button" data-fam="sk" aria-pressed="false" disabled>Skills</button>
       </div>
       <span id="filterdesc"></span>
       <button class="clearbtn" id="clearall" hidden>Clear filters</button>
@@ -469,7 +502,7 @@ footer a{color:var(--text-2)}
         Commands change fast &mdash; verify against the docs before relying on one.</span>
       <span>GitHub CLI entries load from <code>catalog.json</code>, so adding a <code>gh</code> command is a data edit.
         Claude Code and Codex ship in this page and work offline after first load.</span>
-      <span>Maintained by <a href="https://ayanzadeh.com">Aydin Ayanzadeh</a> &middot; <a href="https://www.ayanzadeh.com/skills/">5,000 skill entries</a> &middot; <a href="https://www.ayanzadeh.com/#projects">Back to portfolio</a></span>
+      <span>Maintained by <a href="https://ayanzadeh.com">Aydin Ayanzadeh</a> &middot; <a href="academic-skills/">Academic skills finder</a> &middot; <a href="https://www.ayanzadeh.com/#projects">Back to portfolio</a></span>
     </footer>
   </main>
 </div>
@@ -1281,13 +1314,15 @@ const LS = {
   get(k, f){ try{ const v = localStorage.getItem("cce_"+k); return v===null?f:JSON.parse(v); }catch(e){ return f; } },
   set(k, v){ try{ localStorage.setItem("cce_"+k, JSON.stringify(v)); }catch(e){} }
 };
-const FAM_FROM_QS = {github:"gh", gh:"gh", claude:"cc", cc:"cc", "claude-code":"cc", codex:"cx", cx:"cx"};
-const FAM_TO_QS = {cc:"claude", cx:"codex", gh:"github"};
-const FAM_LABEL = {cc:"Claude Code", cx:"Codex", gh:"GitHub CLI"};
+const FAM_FROM_QS = {github:"gh", gh:"gh", claude:"cc", cc:"cc", "claude-code":"cc", codex:"cx", cx:"cx", skills:"sk", academic:"sk", sk:"sk"};
+const FAM_TO_QS = {cc:"claude", cx:"codex", gh:"github", sk:"skills"};
+const FAM_LABEL = {cc:"Claude Code", cx:"Codex", gh:"GitHub CLI", sk:"Academic skills"};
 const MAX_QUERY_LENGTH = 160;
 const MAX_QUERY_TERMS = 12;
 let githubReady = false;
 let githubFailed = false;
+let skillsReady = false;
+let skillsFailed = false;
 
 const st = {
   os: LS.get("os","mac"),
@@ -1305,7 +1340,8 @@ const st = {
 function readUrl(){
   const p = new URLSearchParams(location.search);
   st.q = limitQuery(p.get("q") || "");
-  st.fam = FAM_FROM_QS[(p.get("family")||"").toLowerCase()] || null;
+  const fam = (p.get("family")||"").toLowerCase();
+  st.fam = Object.hasOwn(FAM_FROM_QS, fam) ? FAM_FROM_QS[fam] : null;
   st.sec = p.get("section") || null;
 }
 function limitQuery(value){
@@ -1326,6 +1362,7 @@ function setFamButtons(){
     const fam = b.dataset.fam || "";
     b.setAttribute("aria-pressed", String((st.fam || "") === fam));
     if(fam === "gh") b.disabled = !(githubReady || githubFailed);
+    if(fam === "sk") b.disabled = !(skillsReady || skillsFailed);
   });
 }
 
@@ -1366,7 +1403,9 @@ function ingestGithub(catalog){
   const haveId = new Set(D.map(e => e.id));
   ghSections.forEach(sec => {
     if(haveSec.has(sec.id)) return;
-    SECTIONS.push({
+    /* Two lists load side by side; whichever is first, GitHub stays above the venues. */
+    const at = SECTIONS.findIndex(s => s.fam === "sk");
+    SECTIONS.splice(at < 0 ? SECTIONS.length : at, 0, {
       id: sec.id,
       fam: "gh",
       label: esc(sec.label || sec.id),
@@ -1400,11 +1439,99 @@ async function loadGithub(){
     if(!res.ok) throw new Error(res.status);
     ingestGithub(await res.json());
     githubReady = true;
-    if(st.sec && !SECTIONS.some(s => s.id === st.sec)) st.sec = null;
+    if(st.sec && !SECTIONS.some(s => s.id === st.sec) && !String(st.sec).startsWith("sk-")) st.sec = null;
   }catch(err){
     githubFailed = true;
     const nav = $("#nav-gh");
     if(nav) nav.innerHTML = '<p class="railnote">GitHub CLI data could not be loaded. Try refreshing, or open <code>data/catalog.json</code> directly.</p>';
+  }
+  setFamButtons();
+  renderStats();
+  render();
+  focusHash();
+}
+
+/* Academic skills: one row per venue. The full finder lives in academic-skills/.
+   These rows are matched by whole words of the name, full name, field and rank,
+   never by substring, so 82 venues do not land under every command search. */
+const skFold = v => String(v || "").normalize("NFKD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+const skWords = v => skFold(v).split(/[^a-z0-9]+/).filter(Boolean);
+const SK_STOP = new Set(["a", "an", "the", "for", "of", "to", "in", "at", "and", "or", "paper", "papers", "skill", "skills"]);
+let skStages = new Set();
+function skQuery(q){
+  const out = { core: "", ccf: "", words: [], whole: skWords(q).join("") };
+  const rest = skFold(q)
+    .replace(/(^|\s)(core|icore|rank|ccf)[\s:_-]*(a\*|[a-z]\+?)(?![a-z0-9*])/g, (m, sp, system, rank) => {
+      out[system === "ccf" ? "ccf" : "core"] = rank.toUpperCase();
+      return " ";
+    })
+    .replace(/(^|\s)a\*(?=\s|$)/g, () => { out.core = out.core || "A*"; return " "; });
+  out.words = skWords(rest).filter(w => !/^(19|20)\d\d$/.test(w));
+  return out;
+}
+function skScore(e, k){
+  if(k.core && e.sk.core !== k.core) return 0;
+  if(k.ccf && e.sk.ccf !== k.ccf) return 0;
+  if(e.sk.names.has(k.whole)) return 100;
+  const words = k.words.slice();
+  let named = false;
+  for(let n = Math.min(4, words.length); n > 0; n--){
+    for(let i = 0; i + n <= words.length; i++){
+      if(e.sk.names.has(words.slice(i, i + n).join(""))){ words.splice(i, n); named = true; i--; }
+    }
+  }
+  const left = words.filter(w => !SK_STOP.has(w));
+  if(!named && !left.length) return k.core || k.ccf ? 12 : 0;
+  /* A stage ("rebuttal") counts next to a venue's name, not on its own. */
+  const ok = left.every(w => e.sk.words.some(x => x === w || (w.length > 1 && x.startsWith(w))) || (named && skStages.has(w)));
+  return ok ? (named ? 60 : 12) : 0;
+}
+function ingestSkills(data){
+  const attr = s => esc(s).replace(/"/g, "&quot;");
+  const base = "academic-skills/";
+  const areaLabel = {};
+  data.areas.forEach(a => {
+    areaLabel[a.id] = a.label;
+    SECTIONS.push({ id: "sk-" + attr(a.id), fam: "sk", label: esc(a.label), title: "Academic skills — " + esc(a.label),
+      blurb: '<a href="' + base + "?area=" + attr(a.id) + '">Open these venues in the finder</a>' });
+  });
+  SECTIONS.push({ id: "sk-shared", fam: "sk", label: "Any venue", title: "Academic skills — any venue", blurb: "Skills that are the same for every conference." });
+  skStages = new Set(data.stageWords);
+  data.venues.forEach(v => {
+    const page = base + "venues/" + attr(v.id) + "/";
+    const names = new Set([v.name, v.id].concat(v.aliases).map(x => skWords(x).join("")));
+    D.push({
+      id: "sk-" + attr(v.id), s: "sk-" + attr(v.area), t: esc(v.core), n: esc(v.name), href: page,
+      bd: (v.ccf ? '<span class="tag">CCF ' + esc(v.ccf) + '</span>' : "") + (v.isNew ? '<span class="tag v">new A* in 2026</span>' : ""),
+      d: "<em>" + esc(v.fullName) + ".</em> " + Number(v.count) + " skills. " +
+         '<a href="' + page + '">Read and install</a>, or <a href="' + base + "?venue=" + attr(v.id) + '&amp;view=skills">list them in the finder</a>.',
+      a: "", x: [],
+      sk: { names, core: v.rank === "other" ? "" : v.rank, ccf: v.ccf,
+        words: skWords([v.name, v.id, v.aliases.join(" "), v.fullName, v.field, areaLabel[v.area], v.kind].join(" ")) }
+    });
+  });
+  data.shared.forEach(k => D.push({
+    id: "sk-shared-" + slug(k.name), s: "sk-shared", t: "Any venue", n: esc(k.name), href: base + "?skill=" + attr(k.path),
+    d: mdLite(k.description), a: "", x: [],
+    sk: { names: new Set(), core: "", ccf: "", words: skWords(k.name).concat("shared") }
+  }));
+  const p = $("#acad-p");
+  if(p) p.textContent = data.counts.skills.toLocaleString("en") + " agent skills in " + data.counts.venues +
+    " venue packs, from choosing the venue to the poster. Search by conference, CORE rank, CCF class, field or paper stage.";
+  indexEntries();
+}
+async function loadSkills(){
+  try{
+    const res = await fetch("academic-skills/data/encyclopedia.json");
+    if(!res.ok) throw new Error(res.status);
+    ingestSkills(await res.json());
+    skillsReady = true;
+    if(st.sec && String(st.sec).startsWith("sk-") && !SECTIONS.some(s => s.id === st.sec)) st.sec = null;
+  }catch(err){
+    skillsFailed = true;
+    if(/^sk-/.test(String(st.sec))) st.sec = null;
+    if(st.fam === "sk") st.fam = null;
+    $("#nav-sk").innerHTML = '<p class="railnote">The venue list could not be loaded. The <a href="academic-skills/">finder</a> has its own copy.</p>';
   }
   setFamButtons();
   renderStats();
@@ -1439,6 +1566,7 @@ function codeBlock(x, i){
 }
 
 function nameHTML(e){
+  if(e.href) return '<span class="lbl"><a href="' + e.href + '">' + e.n + '</a></span>';
   const t = strip(dec(e.n)).trim();
   const cmdish = /^[/\-<]/.test(t) || /^(claude|codex|npm|brew|winget|curl|irm|gh|git|~|\.|%|C:)/.test(t) ||
                  !/\s/.test(t) || /^(Read|Write|Edit|Bash|Glob|Grep|Agent|Skill|Monitor|Workflow|PowerShell|WebFetch|WebSearch|TodoWrite|AskUserQuestion|Artifact|SendUserFile|PushNotification|ToolSearch|ScheduleWakeup|ReportFindings|SendFeedback)\b/.test(t);
@@ -1451,8 +1579,9 @@ function rowHTML(e){
   const tagCls = fam === "cx" ? "c" : fam === "gh" ? "g" : "b";
   let badges = '<span class="tag ' + tagCls + '">' + esc(e.t || "Entry") + '</span>';
   if(e.v) badges += '<span class="tag ' + (isNew?"x":"v") + '">' + (isNew?"needs ":"since ") + esc(e.v) + '</span>';
+  if(e.bd) badges += e.bd;
   if(e.t === "Removed" || e.t === "Danger" || e.t === "Deprecated") badges += '<span class="tag x">care</span>';
-  return '<article class="row' + (fam==="cx"?" cx":"") + (fam==="gh"?" gh":"") + (isNew?" dim":"") + '" id="' + e.id + '" data-id="' + e.id + '" tabindex="-1">' +
+  return '<article class="row' + (fam==="cx"?" cx":"") + (fam==="gh"?" gh":"") + (fam==="sk"?" sk":"") + (isNew?" dim":"") + '" id="' + e.id + '" data-id="' + e.id + '" tabindex="-1">' +
     '<div class="rowL"><div class="rowname">' + nameHTML(e) + '</div><div class="badges">' + badges + '</div>' +
       (e.a ? '<div class="alias">Alias: <code>' + esc(e.a) + '</code></div>' : '') + '</div>' +
     '<div class="rowR"><p class="desc">' + (e.d||"") + '</p>' +
@@ -1467,8 +1596,9 @@ function rowHTML(e){
     '</div></article>';
 }
 
-function score(e, terms){
+function score(e, terms, k){
   if(!terms.length) return 1;
+  if(e.sk) return skScore(e, k);
   const name = strip(dec(e.n)).toLowerCase();
   let sc = 0;
   for(const t of terms){
@@ -1487,7 +1617,8 @@ function render(){
   let shown = 0;
   const counts = {};
 
-  const pool = D.map(e => ({ e, sc: score(e, terms) })).filter(r => r.sc > 0).map(r => r.e)
+  const k = skQuery(st.q);
+  const pool = D.map(e => ({ e, sc: score(e, terms, k) })).filter(r => r.sc > 0).map(r => r.e)
     .filter(e => !st.starsOnly || st.stars.has(e.id))
     .filter(e => !st.fam || famOf(e) === st.fam)
     .filter(e => {
@@ -1500,14 +1631,22 @@ function render(){
 
   pool.forEach(e => counts[e.s] = (counts[e.s]||0) + 1);
 
+  /* A venue asked for by name comes first, wherever its section is. */
+  const named = terms.length && !st.sec ? pool.filter(e => e.sk && score(e, terms, k) >= 60) : [];
+  if(named.length){
+    shown += named.length;
+    out.push('<section class="grp sk" id="sec-sk-named"><div class="grphead"><h2>Academic skills</h2><span class="cnt">' + named.length + '</span>' +
+      '<span class="blurb"><a href="academic-skills/?q=' + encodeURIComponent(st.q.trim()) + '">Open this search in the finder</a></span></div>' +
+      named.map(rowHTML).join("") + '</section>');
+  }
   SECTIONS.forEach(s => {
     if(st.sec && st.sec !== s.id) return;
     if(st.fam && s.fam !== st.fam) return;
-    const items = pool.filter(e => e.s === s.id);
+    const items = pool.filter(e => e.s === s.id && !named.includes(e));
     if(!items.length) return;
     shown += items.length;
-    if(terms.length) items.sort((a,b) => score(b,terms) - score(a,terms));
-    out.push('<section class="grp' + (s.fam==="cx"?" cx":s.fam==="gh"?" gh":"") + '" id="sec-' + s.id + '">' +
+    if(terms.length) items.sort((a,b) => score(b,terms,k) - score(a,terms,k));
+    out.push('<section class="grp' + (s.fam==="cx"?" cx":s.fam==="gh"?" gh":s.fam==="sk"?" sk":"") + '" id="sec-' + s.id + '">' +
       '<div class="grphead"><h2>' + s.title + '</h2><span class="cnt">' + items.length + '</span>' +
       '<span class="blurb">' + s.blurb + '</span></div>' +
       items.map(rowHTML).join("") + '</section>');
@@ -1516,9 +1655,12 @@ function render(){
   const res = $("#results");
   if(st.fam === "gh" && !githubReady && !githubFailed){
     res.innerHTML = '<div class="empty"><b>Loading GitHub CLI</b>Fetching the <code>gh</code> catalog&hellip;</div>';
+  } else if(st.fam === "sk" && !skillsReady && !skillsFailed){
+    res.innerHTML = '<div class="empty"><b>Loading academic skills</b>Fetching the venue list&hellip;</div>';
   } else {
     res.innerHTML = out.length ? out.join("") :
-      '<div class="empty"><b>Nothing matches that</b>Try a shorter search, or clear the version and starred filters.</div>';
+      '<div class="empty"><b>Nothing matches that</b>Try a shorter search, or clear the version and starred filters.' +
+      (st.q.trim() ? ' Conference skills have <a href="academic-skills/?q=' + encodeURIComponent(st.q.trim()) + '">their own finder</a>.' : '') + '</div>';
   }
 
   $("#shown").textContent = shown;
@@ -1582,6 +1724,7 @@ function buildNav(counts){
   } else if(githubFailed){
     if(ghHead) ghHead.hidden = false;
   }
+  if(skillsReady) $("#nav-sk").innerHTML = mk("sk");
   $("#nav-hist").innerHTML = '<button type="button" class="navlink" data-jump="sec-changelog">Version history<span class="n">' + CHANGELOG.length + '</span></button>';
 }
 
@@ -1721,6 +1864,8 @@ const menubtn = $("#menubtn"), rail = $("#rail"), mask = $("#railmask");
 function closeRail(){ rail.classList.remove("open"); mask.classList.remove("on"); menubtn.setAttribute("aria-expanded","false"); }
 menubtn.addEventListener("click", () => {
   const open = rail.classList.toggle("open");
+  /* The bar starts below the breadcrumb, so the drawer starts where the bar ends. */
+  rail.style.top = mask.style.top = open ? document.querySelector(".bar").getBoundingClientRect().bottom + "px" : "";
   mask.classList.toggle("on", open);
   menubtn.setAttribute("aria-expanded", String(open));
 });
@@ -1783,13 +1928,14 @@ matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => appl
 $$(".seg button[data-os]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.os === st.os)));
 readUrl();
 if(st.q) $("#q").value = st.q;
-if(st.sec && !SECTIONS.some(s => s.id === st.sec) && !String(st.sec).startsWith("gh")) st.sec = null;
+if(st.sec && !SECTIONS.some(s => s.id === st.sec) && !/^(gh|sk-)/.test(String(st.sec))) st.sec = null;
 renderStats();
 buildVersionOptions();
 renderTimeline();
 render();
 focusHash();
 loadGithub();
+loadSkills();
 </script>
 
 </body>
