@@ -449,8 +449,8 @@ test("every download address of every skill is a file in the library", () => {
       for (const { url } of list) assert.ok(existsSync(join(library, url.slice(core.SITE_BASE.length))), os + ": " + url);
     }
     const odd = lib.skills.filter(s => !s.path.endsWith("/" + s.name));
-    assert.equal(odd.length, 16);
-    assert.equal(downloads(core.installCommand(odd, { os })).length, 16);
+    assert.equal(odd.length, 17);
+    assert.equal(downloads(core.installCommand(odd, { os })).length, 17);
   }
 });
 test("a skill whose folder is not its name installs under its name", posix, () => {
@@ -473,8 +473,9 @@ test("without a home folder the command stops instead of writing to /", posix, (
 
 /* ---------- addresses that no longer belong to a conference ---------- */
 test("a domain the conference lost is never linked", () => {
-  const lost = lib.lostHosts;
-  assert.ok(lost.has("socg.org"));
+  /* No venue has a lost domain now, so the mechanism is tested on one that does. */
+  const lost = core.buildLibrary(Object.assign({}, index, { venues: index.venues.map(v => v.id === "socg" ? Object.assign({}, v, { lostHost: "socg.org" }) : v) })).lostHosts;
+  assert.deepEqual([...lost], ["socg.org"]);
   for (const v of lib.venues) assert.ok(!lost.has(new URL(v.site || v.call).host.replace(/^www\./, "")), v.id);
   for (const href of ["https://socg.org/", "http://socg.org", "https://www.socg.org/x", "HTTPS://SOCG.ORG/", "https://user@socg.org/", "https://socg.org:443/"])
     assert.equal(core.resolveLink("packs/socg/README.md", href, lost), null, href);

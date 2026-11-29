@@ -92,12 +92,12 @@ const tests = {
         same(await page.text('.rdpath'), 'library/skills/cv/cvpr/poster/SKILL.md', 'a nested folder link');
         await done(page, 'odd links');
     },
-    async 'SoCG: the lost domain is called out and never linked'() {
+    async 'SoCG: the lost domain is gone'() {
         for (const route of ['?skill=socg-submission', '?skill=packs/socg/README.md', 'venues/socg/', '?q=socg']) {
             const page = await open(HOME + route); await page.waitForSelector(route.startsWith('?skill') ? '.rdbody .prose' : 'main');
             await page.waitForTimeout(300);
             same(await page.$$eval('a[href]', (n) => n.map((a) => a.href).filter((x) => /\/\/(www\.)?socg\.org/i.test(x))), [], `${route}: links`);
-            if (!route.startsWith('?q')) ok(await page.isVisible('.warn'), `${route}: warning`);
+            if (!route.startsWith('?q')) ok(!(await page.isVisible('.warn')), `${route}: no warning is left`);
             await done(page, route);
         }
     },
