@@ -1,0 +1,21 @@
+{
+  "name": "eurocrypt-conference-skills",
+  "version": "0.1.0",
+  "description": "Conference skills for Eurocrypt.",
+  "skills": [
+    "./skills/eurocrypt-topic-selection",
+    "./skills/eurocrypt-workflow",
+    "./skills/eurocrypt-writing-style",
+    "./skills/eurocrypt-related-work",
+    "./skills/eurocrypt-experiments",
+    "./skills/eurocrypt-reproducibility",
+    "./skills/eurocrypt-supplementary",
+    "./skills/eurocrypt-artifact",
+    "./skills/eurocrypt-submission",
+    "./skills/eurocrypt-review-process",
+    "./skills/eurocrypt-author-response",
+    "./skills/eurocrypt-camera-ready",
+    "./skills/eurocrypt-oral",
+    "./skills/eurocrypt-poster"
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "name": "podc-conference-skills",
+  "version": "0.1.0",
+  "description": "Conference skills for PODC.",
+  "skills": [
+    "./skills/podc-topic-selection",
+    "./skills/podc-workflow",
+    "./skills/podc-writing-style",
+    "./skills/podc-related-work",
+    "./skills/podc-experiments",
+    "./skills/podc-reproducibility",
+    "./skills/podc-supplementary",
+    "./skills/podc-artifact",
+    "./skills/podc-submission",
+    "./skills/podc-review-process",
+    "./skills/podc-author-response",
+    "./skills/podc-camera-ready",
+    "./skills/podc-oral",
+    "./skills/podc-poster"
+  ]
+}

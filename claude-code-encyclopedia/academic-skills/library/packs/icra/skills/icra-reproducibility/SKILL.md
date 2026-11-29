@@ -1,0 +1,37 @@
+---
+name: icra-reproducibility
+description: Use when recording the split, metric, and command behind a ICRA result.
+---
+
+# ICRA: reproducibility
+
+One ledger row for the number in the abstract: data, split, metric, command, and run count. Mark unrun work as planned.
+
+If people are in the data, use skills/shared/datasets and skills/shared/study-ethics.
+
+Open the current call before acting on a number. If it disagrees with this skill, follow the live page.
+
+- https://www.ieee-ras.org/
+- https://www.ieee-ras.org/
+
+## Failure table
+
+| Finding | Result | Fix |
+|---|---|---|
+| Using another venue's template or page cap | Desk reject or a wasted cycle | Rebuild from the call above |
+| A claim this venue does not review | Early reject | IROS or the venue named in the topic test |
+| Identity in a double-blind file | Desk reject when the call requires anonymity | Strip names, grants, and identifying URLs |
+
+## Output
+
+```text
+[ICRA reproducibility] ready / blocked / not this stage
+[Checked URL] <url or not opened>
+[Blocker] <one line or none>
+```
+
+## Reverify each cycle
+
+- No page limit is stored. Open the official IEEE RAS author kit for that ICRA. Ignore unofficial conference sites that reuse the ICRA name.
+- Use the official rebuttal instructions for that year.
+- Confirm the official poster or video rules. ICRA videos are often part of the submission. Check the kit.

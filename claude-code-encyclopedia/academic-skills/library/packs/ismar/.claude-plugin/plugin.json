@@ -1,0 +1,21 @@
+{
+  "name": "ismar-conference-skills",
+  "version": "0.1.0",
+  "description": "Conference skills for ISMAR.",
+  "skills": [
+    "./skills/ismar-topic-selection",
+    "./skills/ismar-workflow",
+    "./skills/ismar-writing-style",
+    "./skills/ismar-related-work",
+    "./skills/ismar-experiments",
+    "./skills/ismar-reproducibility",
+    "./skills/ismar-supplementary",
+    "./skills/ismar-artifact",
+    "./skills/ismar-submission",
+    "./skills/ismar-review-process",
+    "./skills/ismar-author-response",
+    "./skills/ismar-camera-ready",
+    "./skills/ismar-oral",
+    "./skills/ismar-poster"
+  ]
+}

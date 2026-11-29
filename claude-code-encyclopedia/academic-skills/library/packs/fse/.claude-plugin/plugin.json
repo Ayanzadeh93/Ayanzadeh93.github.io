@@ -1,0 +1,21 @@
+{
+  "name": "fse-conference-skills",
+  "version": "0.1.0",
+  "description": "Conference skills for FSE.",
+  "skills": [
+    "./skills/fse-topic-selection",
+    "./skills/fse-workflow",
+    "./skills/fse-writing-style",
+    "./skills/fse-related-work",
+    "./skills/fse-experiments",
+    "./skills/fse-reproducibility",
+    "./skills/fse-supplementary",
+    "./skills/fse-artifact",
+    "./skills/fse-submission",
+    "./skills/fse-review-process",
+    "./skills/fse-author-response",
+    "./skills/fse-camera-ready",
+    "./skills/fse-oral",
+    "./skills/fse-poster"
+  ]
+}

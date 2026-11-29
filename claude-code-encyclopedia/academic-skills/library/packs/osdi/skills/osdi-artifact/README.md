@@ -1,0 +1,9 @@
+# osdi-artifact
+
+Use when preparing a OSDI review artifact and a later public release. Keeps identifying URLs out of an anonymous review PDF.
+
+| Agent | Path |
+|---|---|
+| Claude Code | `~/.claude/skills/osdi-artifact/` |
+| Codex | `~/.agents/skills/osdi-artifact/` |
+| Antigravity | `~/.gemini/config/skills/osdi-artifact/` |

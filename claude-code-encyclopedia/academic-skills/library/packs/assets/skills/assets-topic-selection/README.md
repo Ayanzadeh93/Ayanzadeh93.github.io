@@ -1,0 +1,54 @@
+# assets-topic-selection
+
+Decide whether this venue is the right place, or name a better one.
+
+Venue: **ASSETS** (Accessibility).
+
+This folder is one skill. `SKILL.md` is what the agent loads. This README is for the person installing it.
+
+## When to ask for it
+
+Decide whether this venue is the right place, or name a better one. Say the venue name in the request so the agent can tell this skill from the sibling-venue skill.
+
+## Files
+
+```
+assets-topic-selection/
+├── SKILL.md
+├── README.md
+└── references/sources.md
+```
+
+## Install this skill
+
+Copy the folder that contains `SKILL.md`. Do not nest it one level deeper. Start a new session after copying.
+
+| Agent | This project | Every project |
+|---|---|---|
+| Claude Code | `.claude/skills/assets-topic-selection/` | `~/.claude/skills/assets-topic-selection/` |
+| Codex | `.agents/skills/assets-topic-selection/` | `~/.agents/skills/assets-topic-selection/` |
+| Antigravity | `.agents/skills/assets-topic-selection/` | `~/.gemini/config/skills/assets-topic-selection/` |
+
+Older folders some installs still read: Codex `~/.codex/skills/`, Antigravity `~/.gemini/antigravity/skills/` and `.agent/skills/`. If the skill does not appear, the folder is in the wrong place or the session was not restarted.
+
+```bash
+# Claude Code, personal install
+mkdir -p ~/.claude/skills
+cp -R packs/*/assets-topic-selection ~/.claude/skills/assets-topic-selection
+
+# Codex, personal install
+mkdir -p ~/.agents/skills
+cp -R packs/*/assets-topic-selection ~/.agents/skills/assets-topic-selection
+
+# Antigravity, personal install
+mkdir -p ~/.gemini/config/skills
+cp -R packs/*/assets-topic-selection ~/.gemini/config/skills/assets-topic-selection
+```
+
+Run the copy from the repository root. The `packs/*/` glob matches the one venue folder that contains this skill.
+
+## Scope
+
+Numbers in `SKILL.md` are snapshots. The skill tells the agent to open https://www.sigaccess.org/ and to follow that page when they disagree.
+
+A longer upstream pack already covers many of these stages for the major venues. This skill does not copy it. Upstream: https://github.com/makeabilitylab/accessibility-literature-survey

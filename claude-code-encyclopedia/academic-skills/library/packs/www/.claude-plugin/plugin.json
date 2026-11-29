@@ -1,0 +1,21 @@
+{
+  "name": "www-conference-skills",
+  "version": "0.1.0",
+  "description": "Conference skills for The Web Conference.",
+  "skills": [
+    "./skills/www-topic-selection",
+    "./skills/www-workflow",
+    "./skills/www-writing-style",
+    "./skills/www-related-work",
+    "./skills/www-experiments",
+    "./skills/www-reproducibility",
+    "./skills/www-supplementary",
+    "./skills/www-artifact",
+    "./skills/www-submission",
+    "./skills/www-review-process",
+    "./skills/www-author-response",
+    "./skills/www-camera-ready",
+    "./skills/www-oral",
+    "./skills/www-poster"
+  ]
+}

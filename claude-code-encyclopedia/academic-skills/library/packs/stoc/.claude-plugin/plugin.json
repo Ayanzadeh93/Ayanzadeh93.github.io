@@ -1,0 +1,21 @@
+{
+  "name": "stoc-conference-skills",
+  "version": "0.1.0",
+  "description": "Conference skills for STOC.",
+  "skills": [
+    "./skills/stoc-topic-selection",
+    "./skills/stoc-workflow",
+    "./skills/stoc-writing-style",
+    "./skills/stoc-related-work",
+    "./skills/stoc-experiments",
+    "./skills/stoc-reproducibility",
+    "./skills/stoc-supplementary",
+    "./skills/stoc-artifact",
+    "./skills/stoc-submission",
+    "./skills/stoc-review-process",
+    "./skills/stoc-author-response",
+    "./skills/stoc-camera-ready",
+    "./skills/stoc-oral",
+    "./skills/stoc-poster"
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "name": "imwut-conference-skills",
+  "version": "0.1.0",
+  "description": "Conference skills for IMWUT.",
+  "skills": [
+    "./skills/imwut-topic-selection",
+    "./skills/imwut-workflow",
+    "./skills/imwut-writing-style",
+    "./skills/imwut-related-work",
+    "./skills/imwut-experiments",
+    "./skills/imwut-reproducibility",
+    "./skills/imwut-supplementary",
+    "./skills/imwut-artifact",
+    "./skills/imwut-submission",
+    "./skills/imwut-review-process",
+    "./skills/imwut-author-response",
+    "./skills/imwut-camera-ready",
+    "./skills/imwut-oral",
+    "./skills/imwut-poster"
+  ]
+}

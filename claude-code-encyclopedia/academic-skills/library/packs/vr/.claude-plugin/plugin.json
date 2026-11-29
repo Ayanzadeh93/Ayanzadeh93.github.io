@@ -1,0 +1,21 @@
+{
+  "name": "vr-conference-skills",
+  "version": "0.1.0",
+  "description": "Conference skills for IEEE VR.",
+  "skills": [
+    "./skills/vr-topic-selection",
+    "./skills/vr-workflow",
+    "./skills/vr-writing-style",
+    "./skills/vr-related-work",
+    "./skills/vr-experiments",
+    "./skills/vr-reproducibility",
+    "./skills/vr-supplementary",
+    "./skills/vr-artifact",
+    "./skills/vr-submission",
+    "./skills/vr-review-process",
+    "./skills/vr-author-response",
+    "./skills/vr-camera-ready",
+    "./skills/vr-oral",
+    "./skills/vr-poster"
+  ]
+}

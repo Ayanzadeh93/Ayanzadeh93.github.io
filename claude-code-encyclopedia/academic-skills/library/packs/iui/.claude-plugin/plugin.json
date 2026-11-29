@@ -1,0 +1,21 @@
+{
+  "name": "iui-conference-skills",
+  "version": "0.1.0",
+  "description": "Conference skills for IUI.",
+  "skills": [
+    "./skills/iui-topic-selection",
+    "./skills/iui-workflow",
+    "./skills/iui-writing-style",
+    "./skills/iui-related-work",
+    "./skills/iui-experiments",
+    "./skills/iui-reproducibility",
+    "./skills/iui-supplementary",
+    "./skills/iui-artifact",
+    "./skills/iui-submission",
+    "./skills/iui-review-process",
+    "./skills/iui-author-response",
+    "./skills/iui-camera-ready",
+    "./skills/iui-oral",
+    "./skills/iui-poster"
+  ]
+}

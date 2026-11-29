@@ -1,0 +1,21 @@
+{
+  "name": "eacl-conference-skills",
+  "version": "0.1.0",
+  "description": "Conference skills for EACL.",
+  "skills": [
+    "./skills/eacl-topic-selection",
+    "./skills/eacl-workflow",
+    "./skills/eacl-writing-style",
+    "./skills/eacl-related-work",
+    "./skills/eacl-experiments",
+    "./skills/eacl-reproducibility",
+    "./skills/eacl-supplementary",
+    "./skills/eacl-artifact",
+    "./skills/eacl-submission",
+    "./skills/eacl-review-process",
+    "./skills/eacl-author-response",
+    "./skills/eacl-camera-ready",
+    "./skills/eacl-oral",
+    "./skills/eacl-poster"
+  ]
+}

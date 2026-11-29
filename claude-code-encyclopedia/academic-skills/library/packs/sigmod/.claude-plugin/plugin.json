@@ -1,0 +1,21 @@
+{
+  "name": "sigmod-conference-skills",
+  "version": "0.1.0",
+  "description": "Conference skills for SIGMOD.",
+  "skills": [
+    "./skills/sigmod-topic-selection",
+    "./skills/sigmod-workflow",
+    "./skills/sigmod-writing-style",
+    "./skills/sigmod-related-work",
+    "./skills/sigmod-experiments",
+    "./skills/sigmod-reproducibility",
+    "./skills/sigmod-supplementary",
+    "./skills/sigmod-artifact",
+    "./skills/sigmod-submission",
+    "./skills/sigmod-review-process",
+    "./skills/sigmod-author-response",
+    "./skills/sigmod-camera-ready",
+    "./skills/sigmod-oral",
+    "./skills/sigmod-poster"
+  ]
+}

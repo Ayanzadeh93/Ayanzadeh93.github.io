@@ -1,0 +1,21 @@
+{
+  "name": "rss-conference-skills",
+  "version": "0.1.0",
+  "description": "Conference skills for RSS.",
+  "skills": [
+    "./skills/rss-topic-selection",
+    "./skills/rss-workflow",
+    "./skills/rss-writing-style",
+    "./skills/rss-related-work",
+    "./skills/rss-experiments",
+    "./skills/rss-reproducibility",
+    "./skills/rss-supplementary",
+    "./skills/rss-artifact",
+    "./skills/rss-submission",
+    "./skills/rss-review-process",
+    "./skills/rss-author-response",
+    "./skills/rss-camera-ready",
+    "./skills/rss-oral",
+    "./skills/rss-poster"
+  ]
+}

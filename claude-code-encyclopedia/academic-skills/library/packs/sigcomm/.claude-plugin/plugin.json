@@ -1,0 +1,21 @@
+{
+  "name": "sigcomm-conference-skills",
+  "version": "0.1.0",
+  "description": "Conference skills for SIGCOMM.",
+  "skills": [
+    "./skills/sigcomm-topic-selection",
+    "./skills/sigcomm-workflow",
+    "./skills/sigcomm-writing-style",
+    "./skills/sigcomm-related-work",
+    "./skills/sigcomm-experiments",
+    "./skills/sigcomm-reproducibility",
+    "./skills/sigcomm-supplementary",
+    "./skills/sigcomm-artifact",
+    "./skills/sigcomm-submission",
+    "./skills/sigcomm-review-process",
+    "./skills/sigcomm-author-response",
+    "./skills/sigcomm-camera-ready",
+    "./skills/sigcomm-oral",
+    "./skills/sigcomm-poster"
+  ]
+}

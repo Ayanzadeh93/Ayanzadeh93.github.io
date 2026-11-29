@@ -1,0 +1,21 @@
+{
+  "name": "icml-conference-skills",
+  "version": "0.1.0",
+  "description": "Conference skills for ICML: submission, response, camera-ready, talk, and poster.",
+  "skills": [
+    "./skills/icml-topic-selection",
+    "./skills/icml-workflow",
+    "./skills/icml-writing-style",
+    "./skills/icml-related-work",
+    "./skills/icml-experiments",
+    "./skills/icml-reproducibility",
+    "./skills/icml-supplementary",
+    "./skills/icml-artifact",
+    "./skills/icml-submission",
+    "./skills/icml-review-process",
+    "./skills/icml-author-response",
+    "./skills/icml-camera-ready",
+    "./skills/icml-oral",
+    "./skills/icml-poster"
+  ]
+}

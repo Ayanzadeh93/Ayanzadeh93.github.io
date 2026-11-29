@@ -1,0 +1,21 @@
+{
+  "name": "dac-conference-skills",
+  "version": "0.1.0",
+  "description": "Conference skills for DAC.",
+  "skills": [
+    "./skills/dac-topic-selection",
+    "./skills/dac-workflow",
+    "./skills/dac-writing-style",
+    "./skills/dac-related-work",
+    "./skills/dac-experiments",
+    "./skills/dac-reproducibility",
+    "./skills/dac-supplementary",
+    "./skills/dac-artifact",
+    "./skills/dac-submission",
+    "./skills/dac-review-process",
+    "./skills/dac-author-response",
+    "./skills/dac-camera-ready",
+    "./skills/dac-oral",
+    "./skills/dac-poster"
+  ]
+}

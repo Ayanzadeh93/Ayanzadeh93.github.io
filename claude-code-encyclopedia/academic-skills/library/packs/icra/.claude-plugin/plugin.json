@@ -1,0 +1,21 @@
+{
+  "name": "icra-conference-skills",
+  "version": "0.1.0",
+  "description": "Conference skills for ICRA.",
+  "skills": [
+    "./skills/icra-topic-selection",
+    "./skills/icra-workflow",
+    "./skills/icra-writing-style",
+    "./skills/icra-related-work",
+    "./skills/icra-experiments",
+    "./skills/icra-reproducibility",
+    "./skills/icra-supplementary",
+    "./skills/icra-artifact",
+    "./skills/icra-submission",
+    "./skills/icra-review-process",
+    "./skills/icra-author-response",
+    "./skills/icra-camera-ready",
+    "./skills/icra-oral",
+    "./skills/icra-poster"
+  ]
+}

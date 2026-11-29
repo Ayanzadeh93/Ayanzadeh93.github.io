@@ -1,0 +1,21 @@
+{
+  "name": "pldi-conference-skills",
+  "version": "0.1.0",
+  "description": "Conference skills for PLDI.",
+  "skills": [
+    "./skills/pldi-topic-selection",
+    "./skills/pldi-workflow",
+    "./skills/pldi-writing-style",
+    "./skills/pldi-related-work",
+    "./skills/pldi-experiments",
+    "./skills/pldi-reproducibility",
+    "./skills/pldi-supplementary",
+    "./skills/pldi-artifact",
+    "./skills/pldi-submission",
+    "./skills/pldi-review-process",
+    "./skills/pldi-author-response",
+    "./skills/pldi-camera-ready",
+    "./skills/pldi-oral",
+    "./skills/pldi-poster"
+  ]
+}

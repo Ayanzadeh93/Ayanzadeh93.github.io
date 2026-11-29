@@ -1,0 +1,21 @@
+{
+  "name": "ndss-conference-skills",
+  "version": "0.1.0",
+  "description": "Conference skills for NDSS.",
+  "skills": [
+    "./skills/ndss-topic-selection",
+    "./skills/ndss-workflow",
+    "./skills/ndss-writing-style",
+    "./skills/ndss-related-work",
+    "./skills/ndss-experiments",
+    "./skills/ndss-reproducibility",
+    "./skills/ndss-supplementary",
+    "./skills/ndss-artifact",
+    "./skills/ndss-submission",
+    "./skills/ndss-review-process",
+    "./skills/ndss-author-response",
+    "./skills/ndss-camera-ready",
+    "./skills/ndss-oral",
+    "./skills/ndss-poster"
+  ]
+}

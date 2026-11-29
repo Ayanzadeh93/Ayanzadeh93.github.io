@@ -1,0 +1,21 @@
+{
+  "name": "cav-conference-skills",
+  "version": "0.1.0",
+  "description": "Conference skills for CAV.",
+  "skills": [
+    "./skills/cav-topic-selection",
+    "./skills/cav-workflow",
+    "./skills/cav-writing-style",
+    "./skills/cav-related-work",
+    "./skills/cav-experiments",
+    "./skills/cav-reproducibility",
+    "./skills/cav-supplementary",
+    "./skills/cav-artifact",
+    "./skills/cav-submission",
+    "./skills/cav-review-process",
+    "./skills/cav-author-response",
+    "./skills/cav-camera-ready",
+    "./skills/cav-oral",
+    "./skills/cav-poster"
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "name": "sigmetrics-conference-skills",
+  "version": "0.1.0",
+  "description": "Conference skills for SIGMETRICS.",
+  "skills": [
+    "./skills/sigmetrics-topic-selection",
+    "./skills/sigmetrics-workflow",
+    "./skills/sigmetrics-writing-style",
+    "./skills/sigmetrics-related-work",
+    "./skills/sigmetrics-experiments",
+    "./skills/sigmetrics-reproducibility",
+    "./skills/sigmetrics-supplementary",
+    "./skills/sigmetrics-artifact",
+    "./skills/sigmetrics-submission",
+    "./skills/sigmetrics-review-process",
+    "./skills/sigmetrics-author-response",
+    "./skills/sigmetrics-camera-ready",
+    "./skills/sigmetrics-oral",
+    "./skills/sigmetrics-poster"
+  ]
+}

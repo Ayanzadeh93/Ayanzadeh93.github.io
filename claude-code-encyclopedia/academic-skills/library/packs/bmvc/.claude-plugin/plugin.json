@@ -1,0 +1,21 @@
+{
+  "name": "bmvc-conference-skills",
+  "version": "0.1.0",
+  "description": "Conference skills for BMVC.",
+  "skills": [
+    "./skills/bmvc-topic-selection",
+    "./skills/bmvc-workflow",
+    "./skills/bmvc-writing-style",
+    "./skills/bmvc-related-work",
+    "./skills/bmvc-experiments",
+    "./skills/bmvc-reproducibility",
+    "./skills/bmvc-supplementary",
+    "./skills/bmvc-artifact",
+    "./skills/bmvc-submission",
+    "./skills/bmvc-review-process",
+    "./skills/bmvc-author-response",
+    "./skills/bmvc-camera-ready",
+    "./skills/bmvc-oral",
+    "./skills/bmvc-poster"
+  ]
+}

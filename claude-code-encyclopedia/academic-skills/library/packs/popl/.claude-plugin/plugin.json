@@ -1,0 +1,21 @@
+{
+  "name": "popl-conference-skills",
+  "version": "0.1.0",
+  "description": "Conference skills for POPL.",
+  "skills": [
+    "./skills/popl-topic-selection",
+    "./skills/popl-workflow",
+    "./skills/popl-writing-style",
+    "./skills/popl-related-work",
+    "./skills/popl-experiments",
+    "./skills/popl-reproducibility",
+    "./skills/popl-supplementary",
+    "./skills/popl-artifact",
+    "./skills/popl-submission",
+    "./skills/popl-review-process",
+    "./skills/popl-author-response",
+    "./skills/popl-camera-ready",
+    "./skills/popl-oral",
+    "./skills/popl-poster"
+  ]
+}

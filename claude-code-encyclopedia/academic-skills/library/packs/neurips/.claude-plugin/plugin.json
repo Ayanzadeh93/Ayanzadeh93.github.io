@@ -1,0 +1,21 @@
+{
+  "name": "neurips-conference-skills",
+  "version": "0.1.0",
+  "description": "Conference skills for NeurIPS: submission, response, camera-ready, talk, and poster.",
+  "skills": [
+    "./skills/neurips-topic-selection",
+    "./skills/neurips-workflow",
+    "./skills/neurips-writing-style",
+    "./skills/neurips-related-work",
+    "./skills/neurips-experiments",
+    "./skills/neurips-reproducibility",
+    "./skills/neurips-supplementary",
+    "./skills/neurips-artifact",
+    "./skills/neurips-submission",
+    "./skills/neurips-review-process",
+    "./skills/neurips-author-response",
+    "./skills/neurips-camera-ready",
+    "./skills/neurips-oral",
+    "./skills/neurips-poster"
+  ]
+}

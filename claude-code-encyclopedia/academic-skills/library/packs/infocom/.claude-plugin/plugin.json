@@ -1,0 +1,21 @@
+{
+  "name": "infocom-conference-skills",
+  "version": "0.1.0",
+  "description": "Conference skills for INFOCOM.",
+  "skills": [
+    "./skills/infocom-topic-selection",
+    "./skills/infocom-workflow",
+    "./skills/infocom-writing-style",
+    "./skills/infocom-related-work",
+    "./skills/infocom-experiments",
+    "./skills/infocom-reproducibility",
+    "./skills/infocom-supplementary",
+    "./skills/infocom-artifact",
+    "./skills/infocom-submission",
+    "./skills/infocom-review-process",
+    "./skills/infocom-author-response",
+    "./skills/infocom-camera-ready",
+    "./skills/infocom-oral",
+    "./skills/infocom-poster"
+  ]
+}

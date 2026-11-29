@@ -1,0 +1,21 @@
+{
+  "name": "mobicom-conference-skills",
+  "version": "0.1.0",
+  "description": "Conference skills for MobiCom.",
+  "skills": [
+    "./skills/mobicom-topic-selection",
+    "./skills/mobicom-workflow",
+    "./skills/mobicom-writing-style",
+    "./skills/mobicom-related-work",
+    "./skills/mobicom-experiments",
+    "./skills/mobicom-reproducibility",
+    "./skills/mobicom-supplementary",
+    "./skills/mobicom-artifact",
+    "./skills/mobicom-submission",
+    "./skills/mobicom-review-process",
+    "./skills/mobicom-author-response",
+    "./skills/mobicom-camera-ready",
+    "./skills/mobicom-oral",
+    "./skills/mobicom-poster"
+  ]
+}

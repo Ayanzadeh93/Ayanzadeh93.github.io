@@ -1,0 +1,21 @@
+{
+  "name": "usenix-security-conference-skills",
+  "version": "0.1.0",
+  "description": "Conference skills for USENIX Security.",
+  "skills": [
+    "./skills/usenix-security-topic-selection",
+    "./skills/usenix-security-workflow",
+    "./skills/usenix-security-writing-style",
+    "./skills/usenix-security-related-work",
+    "./skills/usenix-security-experiments",
+    "./skills/usenix-security-reproducibility",
+    "./skills/usenix-security-supplementary",
+    "./skills/usenix-security-artifact",
+    "./skills/usenix-security-submission",
+    "./skills/usenix-security-review-process",
+    "./skills/usenix-security-author-response",
+    "./skills/usenix-security-camera-ready",
+    "./skills/usenix-security-oral",
+    "./skills/usenix-security-poster"
+  ]
+}

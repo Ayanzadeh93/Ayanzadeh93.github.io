@@ -1,0 +1,21 @@
+{
+  "name": "taccess-conference-skills",
+  "version": "0.1.0",
+  "description": "Conference skills for TACCESS.",
+  "skills": [
+    "./skills/taccess-topic-selection",
+    "./skills/taccess-workflow",
+    "./skills/taccess-writing-style",
+    "./skills/taccess-related-work",
+    "./skills/taccess-experiments",
+    "./skills/taccess-reproducibility",
+    "./skills/taccess-supplementary",
+    "./skills/taccess-artifact",
+    "./skills/taccess-submission",
+    "./skills/taccess-review-process",
+    "./skills/taccess-author-response",
+    "./skills/taccess-camera-ready",
+    "./skills/taccess-oral",
+    "./skills/taccess-poster"
+  ]
+}
