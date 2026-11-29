@@ -1333,7 +1333,7 @@ const st = {
   hideNew: false,
   onlyNew: false,
   starsOnly: false,
-  stars: new Set(LS.get("stars",[])),
+  stars: new Set([].concat(LS.get("stars",[])).filter(x => typeof x === "string")),
   cursor: -1
 };
 
@@ -1451,69 +1451,74 @@ async function loadGithub(){
   focusHash();
 }
 
-/* Academic skills: one row per venue. The full finder lives in academic-skills/.
-   These rows are matched by whole words of the name, full name, field and rank,
-   never by substring, so 82 venues do not land under every command search. */
-const skFold = v => String(v || "").normalize("NFKD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
-const skWords = v => skFold(v).split(/[^a-z0-9]+/).filter(Boolean);
-const SK_STOP = new Set(["a", "an", "the", "for", "of", "to", "in", "at", "and", "or", "paper", "papers", "skill", "skills"]);
-let skStages = new Set();
-function skQuery(q){
-  const out = { core: "", ccf: "", words: [], whole: skWords(q).join("") };
-  const rest = skFold(q)
-    .replace(/(^|\s)(core|icore|rank|ccf)[\s:_-]*(a\*|[a-z]\+?)(?![a-z0-9*])/g, (m, sp, system, rank) => {
-      out[system === "ccf" ? "ccf" : "core"] = rank.toUpperCase();
-      return " ";
-    })
-    .replace(/(^|\s)a\*(?=\s|$)/g, () => { out.core = out.core || "A*"; return " "; });
-  out.words = skWords(rest).filter(w => !/^(19|20)\d\d$/.test(w));
-  return out;
+/* Academic skills: one row per venue, found with the finder's own search, so a
+   rank, a list of names or a field means the same in both places. */
+const skSquash = v => String(v || "").normalize("NFKD").toLowerCase().replace(/[^a-z0-9]+/g, "");
+/* Everyday words of a command search. Alone they would bring up a whole field. */
+const SK_COMMON = new Set(["text", "search", "web", "data", "image", "video", "performance", "testing", "test", "language", "planning", "plan",
+  "reasoning", "mobile", "hardware", "interaction", "learning", "verification", "conference", "journal", "process", "design", "systems", "network", "system"]);
+let skCore = null, skLib = null;
+function skLoad(core, data){
+  skCore = core;
+  skLib = core.buildLibrary({ areas: data.areas, stages: data.stages, files: [], tags: {}, editions: [],
+    venues: data.venues.map(v => ({ id: v.id, name: v.name, fullName: v.fullName, aliases: v.aliases, area: v.area, field: v.field, kind: v.kind, words: v.words,
+      core: { rank: v.rank === "other" ? "" : v.rank, title: v.title }, ccf: { rank: v.ccf }, tags: v.isNew ? ["new-a-star"] : [] })),
+    skills: data.venues.flatMap((v, i) => v.kinds.map(k => [v.id + "-" + data.stages[k].id, i, k, 0, ""])) });
 }
-function skScore(e, k){
-  if(k.core && e.sk.core !== k.core) return 0;
-  if(k.ccf && e.sk.ccf !== k.ccf) return 0;
-  if(e.sk.names.has(k.whole)) return 100;
-  const words = k.words.slice();
-  let named = false;
-  for(let n = Math.min(4, words.length); n > 0; n--){
-    for(let i = 0; i + n <= words.length; i++){
-      if(e.sk.names.has(words.slice(i, i + n).join(""))){ words.splice(i, n); named = true; i--; }
-    }
+/* Venue id to score for one query. 60 and up: asked for by name. */
+function skFind(q){
+  const found = new Map();
+  if(!skLib || !q.trim()) return found;
+  const read = skCore.parseQuery(q, skLib);
+  const named = read.terms.filter(t => t.name), free = read.terms.filter(t => !t.name);
+  const ranked = read.core.size || read.ccf.size || read.rising || read.area.length || read.venue.length || read.kind.length;
+  if(!named.length && !ranked){
+    /* Without a name or rank, every word has to be one of the venue's own words. */
+    if(!free.length) return found;
+    const common = free.length === 1 && SK_COMMON.has(free[0].text);
+    const typed = t => free.length === 1 && t.length > 2;
+    const own = v => free.every(t => t.parts.every(p => (v.tokens.get(p) || 0) >= 20 ||
+      (typed(p) && Array.from(v.tokens).some(([x, w]) => w >= 70 && x.startsWith(p)))));
+    if(!common) skLib.venues.forEach(v => { if(own(v)) found.set(v.id, 12 + Math.min(30, v.tokens.get(free[0].text) || 0)); });
+    return found;
   }
-  const left = words.filter(w => !SK_STOP.has(w));
-  if(!named && !left.length) return k.core || k.ccf ? 12 : 0;
-  /* A stage ("rebuttal") counts next to a venue's name, not on its own. */
-  const ok = left.every(w => e.sk.words.some(x => x === w || (w.length > 1 && x.startsWith(w))) || (named && skStages.has(w)));
-  return ok ? (named ? 60 : 12) : 0;
+  const whole = skSquash(q);
+  skCore.search(skLib, q, {}).groups.forEach(g => {
+    const exact = named.some(t => (skLib.names.get(t.text) || new Map()).has(g.venue.i));
+    const is = (skLib.names.get(whole) || new Map()).get(g.venue.i) || 0;
+    found.set(g.venue.id, is ? 100 + is : exact ? 70 : named.length ? 60 : 12);
+  });
+  return found;
 }
+/* Shared skills have no venue: their own name, word for word. */
+function skScore(e, k){
+  if(e.sk.venue) return k.venues.get(e.sk.venue) || 0;
+  return k.words.length && k.words.every(w => e.sk.words.includes(w)) ? 12 : 0;
+}
+const skQuery = q => ({ venues: skFind(q), words: q.toLowerCase().split(/[^a-z0-9]+/).filter(Boolean) });
 function ingestSkills(data){
   const attr = s => esc(s).replace(/"/g, "&quot;");
   const base = "academic-skills/";
-  const areaLabel = {};
   data.areas.forEach(a => {
-    areaLabel[a.id] = a.label;
     SECTIONS.push({ id: "sk-" + attr(a.id), fam: "sk", label: esc(a.label), title: "Academic skills — " + esc(a.label),
       blurb: '<a href="' + base + "?area=" + attr(a.id) + '">Open these venues in the finder</a>' });
   });
   SECTIONS.push({ id: "sk-shared", fam: "sk", label: "Any venue", title: "Academic skills — any venue", blurb: "Skills that are the same for every conference." });
-  skStages = new Set(data.stageWords);
   data.venues.forEach(v => {
     const page = base + "venues/" + attr(v.id) + "/";
-    const names = new Set([v.name, v.id].concat(v.aliases).map(x => skWords(x).join("")));
     D.push({
       id: "sk-" + attr(v.id), s: "sk-" + attr(v.area), t: esc(v.core), n: esc(v.name), href: page,
       bd: (v.ccf ? '<span class="tag">CCF ' + esc(v.ccf) + '</span>' : "") + (v.isNew ? '<span class="tag v">new A* in 2026</span>' : ""),
       d: "<em>" + esc(v.fullName) + ".</em> " + Number(v.count) + " skills. " +
          '<a href="' + page + '">Read and install</a>, or <a href="' + base + "?venue=" + attr(v.id) + '&amp;view=skills">list them in the finder</a>.',
       a: "", x: [],
-      sk: { names, core: v.rank === "other" ? "" : v.rank, ccf: v.ccf,
-        words: skWords([v.name, v.id, v.aliases.join(" "), v.fullName, v.field, areaLabel[v.area], v.kind].join(" ")) }
+      sk: { venue: v.id }
     });
   });
   data.shared.forEach(k => D.push({
     id: "sk-shared-" + slug(k.name), s: "sk-shared", t: "Any venue", n: esc(k.name), href: base + "?skill=" + attr(k.path),
     d: mdLite(k.description), a: "", x: [],
-    sk: { names: new Set(), core: "", ccf: "", words: skWords(k.name).concat("shared") }
+    sk: { words: k.name.split("-") }
   }));
   const p = $("#acad-p");
   if(p) p.textContent = data.counts.skills.toLocaleString("en") + " agent skills in " + data.counts.venues +
@@ -1524,7 +1529,9 @@ async function loadSkills(){
   try{
     const res = await fetch("academic-skills/data/encyclopedia.json");
     if(!res.ok) throw new Error(res.status);
-    ingestSkills(await res.json());
+    const [data, core] = await Promise.all([res.json(), import("./academic-skills/assets/core.js")]);
+    skLoad(core, data);
+    ingestSkills(data);
     skillsReady = true;
     if(st.sec && String(st.sec).startsWith("sk-") && !SECTIONS.some(s => s.id === st.sec)) st.sec = null;
   }catch(err){
@@ -1632,7 +1639,7 @@ function render(){
   pool.forEach(e => counts[e.s] = (counts[e.s]||0) + 1);
 
   /* A venue asked for by name comes first, wherever its section is. */
-  const named = terms.length && !st.sec ? pool.filter(e => e.sk && score(e, terms, k) >= 60) : [];
+  const named = terms.length && !st.sec ? pool.filter(e => e.sk && score(e, terms, k) >= 60).sort((a, b) => score(b, terms, k) - score(a, terms, k)) : [];
   if(named.length){
     shown += named.length;
     out.push('<section class="grp sk" id="sec-sk-named"><div class="grphead"><h2>Academic skills</h2><span class="cnt">' + named.length + '</span>' +
@@ -1861,11 +1868,23 @@ $("#results").addEventListener("click", e => {
 });
 
 const menubtn = $("#menubtn"), rail = $("#rail"), mask = $("#railmask");
-function closeRail(){ rail.classList.remove("open"); mask.classList.remove("on"); menubtn.setAttribute("aria-expanded","false"); }
+const placeRail = () => { rail.style.top = mask.style.top = document.querySelector(".bar").getBoundingClientRect().bottom + "px"; };
+const followRail = () => { if(rail.classList.contains("open")) placeRail(); };
+window.addEventListener("resize", followRail);
+window.addEventListener("scroll", followRail, { passive: true });
+function closeRail(){
+  if(rail.classList.contains("open") && rail.contains(document.activeElement)) menubtn.focus();
+  rail.classList.remove("open"); mask.classList.remove("on"); menubtn.setAttribute("aria-expanded","false");
+  rail.style.top = mask.style.top = "";
+  document.documentElement.style.overflow = "";
+}
+matchMedia("(max-width:1080px)").addEventListener("change", e => { if(!e.matches) closeRail(); });
 menubtn.addEventListener("click", () => {
+  if(rail.classList.contains("open")){ closeRail(); return; }
   const open = rail.classList.toggle("open");
   /* The bar starts below the breadcrumb, so the drawer starts where the bar ends. */
-  rail.style.top = mask.style.top = open ? document.querySelector(".bar").getBoundingClientRect().bottom + "px" : "";
+  placeRail();
+  document.documentElement.style.overflow = "hidden";
   mask.classList.toggle("on", open);
   menubtn.setAttribute("aria-expanded", String(open));
 });

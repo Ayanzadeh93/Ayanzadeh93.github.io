@@ -1,5 +1,5 @@
 /* The finder page: filters, three views, reader, address-bar state. */
-import { buildLibrary, search, facetCounts, coreFacet, ccfFacet, kindOf, suggest, resolveLink,
+import { buildLibrary, search, facetCounts, coreFacet, ccfFacet, kindOf, suggest, unsure, resolveLink,
   CORE_FACET, CCF_FACET, SORTS, MAX_QUERY_LENGTH } from "./core.js";
 import { parse, render as renderMarkdown, splitFrontmatter } from "./markdown.js";
 import { h, icon, store, toast, placeToast, copy, wireCopyButtons, wireChrome, installBox } from "./ui.js";
@@ -20,7 +20,7 @@ function readStars() {
   const saved = store.get("ac_stars", []);
   return new Set(Array.isArray(saved) ? saved.filter(key => typeof key === "string") : []);
 }
-let stars = readStars();
+let stars = readStars(), starsSaved = true;
 
 const keyOf = skill => skill.key;
 const findSkill = key => lib.byKey.get(key);
@@ -251,6 +251,10 @@ function renderNote() {
     const near = suggest(lib, state.q);
     if (near.length) parts.push(corrections(near));
   }
+  else if (skills.length && unsure(lib, state.q)) {
+    const near = suggest(lib, state.q);
+    if (near.length) parts.push(corrections(near));
+  }
   if (skills.length && either.length) parts.push("No skill covers all of " + quoted(either) + ", so these cover one of them.");
   $("note").hidden = !parts.length;
   $("note").replaceChildren(...parts);
@@ -299,15 +303,15 @@ function venueRow(group) {
 
 function skillRow(skill) {
   const starred = stars.has(keyOf(skill));
-  const star = h("button", { type: "button", class: "minibtn", "aria-pressed": String(starred), "aria-label": "Star " + skill.name, title: "Star" },
+  const star = h("button", { type: "button", class: "minibtn", "aria-pressed": String(starred), "aria-label": "Star " + skill.name, title: "Star", data: { star: keyOf(skill) } },
     icon("star", 15, starred));
   star.addEventListener("click", () => {
     const key = keyOf(skill);
     const on = !stars.has(key);
     /* Another tab may have saved since: change what is stored, not what was read at load. */
-    stars = readStars();
+    if (starsSaved) stars = readStars();
     if (on) stars.add(key); else stars.delete(key);
-    store.set("ac_stars", Array.from(stars));
+    starsSaved = store.set("ac_stars", Array.from(stars));
     star.setAttribute("aria-pressed", String(on));
     star.replaceChildren(icon("star", 15, on));
     toast(on ? "Starred" : "Star removed");
@@ -489,6 +493,7 @@ async function paintReader(skill, path) {
       h("button", { type: "button", class: "btn", onclick: () => text && copy(text, "File copied") }, "Copy file"),
       h("a", { class: "btn", href: "library/" + path, target: "_blank", rel: "noopener" }, "Raw")));
   reader.replaceChildren(head, body);
+  reader.scrollTop = 0;
   placeToast();
   title.focus({ preventScroll: true });
   try {
@@ -524,7 +529,7 @@ async function paintReader(skill, path) {
   parts.push(prose);
   if (skill && skill.stage && skill.venue) parts.push(nearby(skill));
   body.replaceChildren(...parts);
-  body.scrollTop = 0;
+  body.scrollTop = reader.scrollTop = 0;
 }
 /* The mirror stays as it is, so a domain that changed hands is called out here. */
 function lostNote(v) {
@@ -599,17 +604,18 @@ function openPack(venue, push) {
 
 /* ---------- events ---------- */
 /* The controls that do not need the library: theme, drawer, folded table. */
+let closeRail = () => {};
 function wireShell() {
   wireChrome();
   const rail = $("rail"), mask = $("railmask"), menu = $("menubtn");
   const behind = [".schema-breadcrumbs", ".scene", "main", "footer"].map(s => document.querySelector(s)).filter(Boolean);
+  /* The bar starts below the breadcrumb, so the drawer starts where the bar ends. */
+  const place = () => { rail.style.top = mask.style.top = document.querySelector(".bar").getBoundingClientRect().bottom + "px"; };
+  const follow = () => { if (rail.classList.contains("open")) place(); };
+  window.addEventListener("resize", follow);
+  window.addEventListener("scroll", follow, { passive: true });
   const setRail = open => {
-    if (open) {
-      /* The bar starts below the breadcrumb, so the drawer starts where the bar ends. */
-      const top = document.querySelector(".bar").getBoundingClientRect().bottom + "px";
-      rail.style.top = top;
-      mask.style.top = top;
-    }
+    if (open) place();
     rail.classList.toggle("open", open); mask.classList.toggle("on", open);
     behind.forEach(node => { node.inert = open; });
     document.documentElement.style.overflow = open ? "hidden" : "";
@@ -633,14 +639,17 @@ function wireShell() {
     if (reader.open) return;
     if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") { event.preventDefault(); $("q").focus(); $("q").select(); return; }
     if (inField || event.metaKey || event.ctrlKey || event.altKey) return;
-    if (event.key === "/") { event.preventDefault(); $("q").focus(); }
+    /* Only from the page itself, so speech input or a stray key on a control does nothing. */
+    if (event.key === "/" && event.target === document.body) { event.preventDefault(); $("q").focus(); }
   });
   /* Phones start with the table folded, so the results are one screen away.
      Wider screens have no control to open it, so there it is always open. */
+  closeRail = () => { if (rail.classList.contains("open")) setRail(false); };
   const narrow = matchMedia("(max-width: 720px)");
   const fold = () => { $("ptbox").open = !narrow.matches; };
   narrow.addEventListener("change", fold);
   fold();
+  $("ptbox").classList.add("wired");
 }
 
 function wire() {
@@ -650,6 +659,7 @@ function wire() {
   });
   $("q").addEventListener("keydown", event => {
     if (event.key === "Enter") {
+      closeRail();
       runTyped();
       $("results-h").scrollIntoView({ block: "start" });
     }
@@ -672,7 +682,8 @@ function wire() {
     event.preventDefault();
     const id = el.dataset.v, picking = state.venue !== id;
     /* A dimmed tile is outside the current search, so picking it starts over. */
-    if (picking && el.classList.contains("off")) {
+    const inSearch = search(lib, state.q, Object.assign(filters(), { venue: "" })).groups.some(g => g.venue.id === id);
+    if (picking && !inSearch) {
       $("q").value = "";
       change(Object.assign(noFilters(), { q: "", venue: id, view: "venues" }));
     } else change({ venue: picking ? id : "", view: "venues" });
@@ -708,6 +719,8 @@ function wire() {
     readUrl();
     const wanted = state.skill, pack = lib.byVenue.get(event.state && event.state.pack);
     pushed = !!(wanted || pack);
+    const kept = earlyQuery;
+    earlyQuery = "";
     if (!pushed && reader.open) reader.close();
     /* Going back from the reader leaves the list as it was: focus and open folders stay. */
     if (listUrl() !== before) {
@@ -716,11 +729,22 @@ function wire() {
     }
     if (wanted) openSkill(wanted, state.file, false);
     else if (pack) openPack(pack, false);
+    else if (kept && kept !== state.q) { $("q").value = kept; change({ q: kept }); }
   });
   window.addEventListener("storage", event => {
     if (event.key !== "cce_ac_stars") return;
     stars = readStars();
-    if (!reader.open) renderAll(); else starsMoved = true;
+    if (reader.open) starsMoved = true;
+    else if (state.starred) renderAll();
+    else {
+      /* Leave the list alone: rebuilding it would close folders and drop focus. */
+      renderFacets();
+      document.querySelectorAll("#results .minibtn[data-star]").forEach(b => {
+        const on = stars.has(b.dataset.star);
+        b.setAttribute("aria-pressed", String(on));
+        b.replaceChildren(icon("star", 15, on));
+      });
+    }
   });
   motion();
 }
@@ -752,6 +776,8 @@ function motion() {
 
 /* ---------- start ---------- */
 const BASE_TITLE = document.title;
+/* Typed while the page loaded behind an open reader: the closed entry does not have it yet. */
+let earlyQuery = "";
 async function start() {
   wireShell();
   try {
@@ -760,6 +786,7 @@ async function start() {
     lib = buildLibrary(await res.json());
   } catch (e) {
     const message = "The library could not be loaded";
+    closeRail();
     $("results-h").textContent = message;
     $("live").textContent = message;
     $("q").value = new URLSearchParams(location.search).get("q") || $("q").value;
@@ -783,6 +810,7 @@ async function start() {
   if (state.skill && at.skill === state.skill) {
     /* A reload: the closed page is already behind this entry. */
     pushed = true;
+    earlyQuery = early.trim() ? state.q : "";
     openSkill(state.skill, state.file, false);
   } else if (state.skill) {
     /* Opened from a shared link: put a closed page behind it so Back works. */

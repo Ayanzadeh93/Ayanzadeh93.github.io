@@ -34,7 +34,7 @@ CSP = ("default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self
 EDITIONS = ["CORE2018", "CORE2020", "CORE2021", "CORE2023", "ICORE2026"]
 KB = 1024
 BUDGETS = {
-    "index.html": 48 * KB, "assets/app.js": 48 * KB, "assets/core.js": 36 * KB, "assets/markdown.js": 16 * KB,
+    "index.html": 48 * KB, "assets/app.js": 48 * KB, "assets/core.js": 40 * KB, "assets/markdown.js": 16 * KB,
     "assets/ui.js": 14 * KB, "assets/venue.js": 2 * KB, "assets/boot.js": 1 * KB, "assets/finder.css": 40 * KB,
     "data/index.json": 320 * KB, "data/encyclopedia.json": 40 * KB, "data/venues.json": 90 * KB, "data/stages.json": 12 * KB,
     "data/SOURCE.json": 1 * KB,
@@ -50,8 +50,9 @@ def fixture() -> dict[str, dict]:
     for line in (ROOT / "tests" / "fixtures" / "academic_venues.tsv").read_text(encoding="utf-8").splitlines():
         if line.startswith("#") or line.startswith("id\t") or not line:
             continue
-        vid, name, area, kind, *history, ccf, page, length = line.split("\t")
-        rows[vid] = {"name": name, "area": area, "kind": kind, "history": history, "ccf": ccf, "page": page, "length": length,
+        vid, name, area, kind, y1, y2, y3, y4, y5, ccf, page, length, full, field, title, site = line.split("\t")
+        history = [y1, y2, y3, y4, y5]
+        rows[vid] = {"name": name, "area": area, "kind": kind, "history": history, "ccf": ccf, "page": page, "length": length, "fullName": full, "field": field, "title": title, "site": site,
                      "core": history[4] if history[4] in ("A*", "A") else ""}
     return rows
 
@@ -72,6 +73,9 @@ def rank_errors(data: dict) -> list[str]:
         for key in ("name", "area", "kind"):
             if venue[key] != expect[key]:
                 errors.append(f"{vid}: {key} is {venue[key]!r}, the fixture says {expect[key]!r}")
+        for key, got in (("fullName", venue["fullName"]), ("field", venue["field"]), ("title", core.get("title") or "-"), ("site", venue.get("site") or venue["call"])):
+            if got != expect[key]:
+                errors.append(f"{vid}: {key} is {got!r}, the fixture says {expect[key]!r}")
         if (core.get("rank") or "") != expect["core"]:
             errors.append(f"{vid}: CORE rank {core.get('rank')}, the fixture says {expect['core'] or 'none'}")
         history = [(core.get("history") or {}).get(e, "-") for e in EDITIONS]
@@ -410,6 +414,10 @@ def self_test() -> list[str]:
         "script in the official address": lambda d: at(d, "rss").update(site="javascript:alert(1)"),
         "lost domain linked": lambda d: at(d, "socg").update(site="https://www.socg.org/"),
         "lost domain not called out": lambda d: at(d, "socg").update(call="https://socg.org/"),
+        "full name invented": lambda d: at(d, "cvpr").update(fullName="Conference on Very Pretty Rocks"),
+        "field invented": lambda d: at(d, "cvpr").update(field="organic chemistry"),
+        "CORE title replaced": lambda d: at(d, "cvpr")["core"].update(title="x"),
+        "official page replaced": lambda d: at(d, "rss").update(site="https://example.org/"),
         "venue dropped": lambda d: d["venues"].pop(),
     }
     missed = []

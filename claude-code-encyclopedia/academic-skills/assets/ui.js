@@ -44,7 +44,7 @@ export const store = {
     catch (e) { return fallback; }
   },
   set(key, value) {
-    try { localStorage.setItem("cce_" + key, JSON.stringify(value)); } catch (e) { /* storage blocked */ }
+    try { localStorage.setItem("cce_" + key, JSON.stringify(value)); return true; } catch (e) { return false; /* storage blocked or full */ }
   }
 };
 

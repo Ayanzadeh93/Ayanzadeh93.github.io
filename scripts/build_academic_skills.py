@@ -510,7 +510,7 @@ def render_venue(venue: dict, index: dict, position: int) -> str:
   {history_html(venue, editions)}
   <p class="lead">{esc(rank_sentence(venue, index))}</p>
   <p class="lead">{esc(lead)}</p>{aliases}{warn}
-  <div class="vtools">{call}<a class="btn" href="../../?view=folders&amp;venue={venue["id"]}">Folder</a><a class="btn" href="../../library/packs/{venue["id"]}/README.md" data-skill="packs/{venue["id"]}/README.md">Pack README</a></div>
+  <div class="vtools">{call}<a class="btn needsjs" href="../../?view=folders&amp;venue={venue["id"]}">Folder</a><a class="btn" href="../../library/packs/{venue["id"]}/README.md" data-skill="packs/{venue["id"]}/README.md">Pack README</a></div>
   <div id="install" data-title="Install all {len(rows)}"></div>
   <h2>{len(rows)} skills</h2>
 {chr(10).join(groups)}
@@ -531,16 +531,16 @@ def render_venue(venue: dict, index: dict, position: int) -> str:
 
 def render_encyclopedia(index: dict) -> dict:
     """The short list the main encyclopedia page searches."""
-    stage_words = {w for s in index["stages"] for text in [s["label"], *s["words"]] for w in re.findall(r"[a-z0-9]+", text.lower())}
     return {
         "counts": {"skills": pack_skills(index), "venues": len(index["venues"]), "shared": in_collection(index, "shared")},
-        "areas": [{"id": a["id"], "label": a["label"]} for a in index["areas"]],
-        "stageWords": sorted(stage_words),
+        "areas": [{k: a[k] for k in ("id", "label", "short", "words")} for a in index["areas"]],
+        "stages": [{k: s[k] for k in ("id", "label", "phase", "words")} for s in index["stages"]],
         "venues": [{
             "id": v["id"], "name": v["name"], "fullName": v["fullName"], "aliases": v["aliases"], "area": v["area"],
             "field": v["field"], "kind": v["kind"], "core": core_label(v), "rank": facet(v),
             "ccf": v["ccf"].get("rank") or "", "count": v["count"], "isNew": "new-a-star" in v["tags"],
-        } for v in index["venues"]],
+            "words": v.get("words", []), "title": v["core"].get("title", ""), "kinds": [r[2] for r in index["skills"] if r[1] == i and (len(r) < 7 or not r[6])],
+        } for i, v in enumerate(index["venues"])],
         "shared": [{"name": r[0], "path": r[5], "description": r[4]} for r in index["skills"] if len(r) > 6 and r[6] == "shared"],
     }
 
