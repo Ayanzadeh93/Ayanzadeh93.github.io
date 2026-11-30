@@ -1,0 +1,21 @@
+{
+  "name": "imc-conference-skills",
+  "version": "0.1.0",
+  "description": "Conference skills for IMC.",
+  "skills": [
+    "./skills/imc-topic-selection",
+    "./skills/imc-workflow",
+    "./skills/imc-writing-style",
+    "./skills/imc-related-work",
+    "./skills/imc-experiments",
+    "./skills/imc-reproducibility",
+    "./skills/imc-supplementary",
+    "./skills/imc-artifact",
+    "./skills/imc-submission",
+    "./skills/imc-review-process",
+    "./skills/imc-author-response",
+    "./skills/imc-camera-ready",
+    "./skills/imc-oral",
+    "./skills/imc-poster"
+  ]
+}

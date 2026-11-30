@@ -1,0 +1,21 @@
+{
+  "name": "pets-conference-skills",
+  "version": "0.1.0",
+  "description": "Conference skills for PETS.",
+  "skills": [
+    "./skills/pets-topic-selection",
+    "./skills/pets-workflow",
+    "./skills/pets-writing-style",
+    "./skills/pets-related-work",
+    "./skills/pets-experiments",
+    "./skills/pets-reproducibility",
+    "./skills/pets-supplementary",
+    "./skills/pets-artifact",
+    "./skills/pets-submission",
+    "./skills/pets-review-process",
+    "./skills/pets-author-response",
+    "./skills/pets-camera-ready",
+    "./skills/pets-oral",
+    "./skills/pets-poster"
+  ]
+}

@@ -96,8 +96,11 @@ No pack in this repository is CORE B yet. The B list is large, and it is not sta
 | FAST | [fast](../fast/) |
 | FPGA | [fpga](../fpga/) |
 | HPDC | [hpdc](../hpdc/) |
+| ICFP | [icfp](../icfp/) |
 | ICS | [ics](../ics/) |
+| IMC | [imc](../imc/) |
 | IROS | [iros](../iros/) |
+| ISSTA | [issta](../issta/) |
 | IUI | [iui](../iui/) |
 | MICCAI | [miccai](../miccai/) |
 | Middleware | [middleware](../middleware/) |
@@ -106,6 +109,7 @@ No pack in this repository is CORE B yet. The B list is large, and it is not sta
 | NAACL | [naacl](../naacl/) |
 | OOPSLA | [oopsla](../oopsla/) |
 | IEEE VIS | [vis](../vis/) |
+| PETS | [pets](../pets/) |
 | RecSys | [recsys](../recsys/) |
 | SIGCSE | [sigcse](../sigcse/) |
 | SIGSPATIAL | [sigspatial](../sigspatial/) |

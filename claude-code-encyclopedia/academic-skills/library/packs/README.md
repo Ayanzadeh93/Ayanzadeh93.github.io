@@ -116,5 +116,9 @@ These packs are the unit we will publish later. They are not a marketplace packa
 | Programming languages and systems | ECOOP | [packs/ecoop](ecoop/) | 14 |
 | Programming languages and systems | ESOP | [packs/esop](esop/) | 14 |
 | Computing education | SIGCSE | [packs/sigcse](sigcse/) | 14 |
+| Internet and network measurement | IMC | [packs/imc](imc/) | 14 |
+| Privacy enhancing technologies | PETS | [packs/pets](pets/) | 14 |
+| Software testing and analysis | ISSTA | [packs/issta](issta/) | 14 |
+| Functional programming | ICFP | [packs/icfp](icfp/) | 14 |
 
 ARR is the upload for ACL, EMNLP, NAACL, and EACL. Those conference packs do not replace it.

@@ -1,0 +1,21 @@
+{
+  "name": "icfp-conference-skills",
+  "version": "0.1.0",
+  "description": "Conference skills for ICFP.",
+  "skills": [
+    "./skills/icfp-topic-selection",
+    "./skills/icfp-workflow",
+    "./skills/icfp-writing-style",
+    "./skills/icfp-related-work",
+    "./skills/icfp-experiments",
+    "./skills/icfp-reproducibility",
+    "./skills/icfp-supplementary",
+    "./skills/icfp-artifact",
+    "./skills/icfp-submission",
+    "./skills/icfp-review-process",
+    "./skills/icfp-author-response",
+    "./skills/icfp-camera-ready",
+    "./skills/icfp-oral",
+    "./skills/icfp-poster"
+  ]
+}
