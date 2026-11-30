@@ -38,7 +38,7 @@ pdftotext -l 1 "$F" - | grep -nE 'Paper Type: (Regular|Tools, Data, and Operatio
 # Where does section 2 begin? It must not be later than the end of page 2.
 for p in 1 2 3; do echo "page $p:"; pdftotext -f $p -l $p "$F" - | grep -nE '^(2|3) +[A-Z]|^RELEVANCE|Relevance to HPDC' ; done
 # Identity: funding, thanks, sites, repositories, paths.
-pdftotext "$F" - | grep -nEi 'acknowledg|supported by|grant|allocation|github|gitlab|/home/|/projects/|our (earlier|previous|prior)' || true
+pdftotext "$F" - | grep -nEi 'acknowledg|supported by|\bgrants?\b|allocation|github|gitlab|/home/|/projects/|our (earlier|previous|prior)' || true
 pdffonts "$F" | awk 'NR>2 && $(NF-4)!="yes"'
 # Source edits that squeeze space.
 grep -RnE 'enlargethispage|vspace\*?\{-|setlength\{\\(textheight|textwidth|columnsep|parskip)|fontsize|\\(tiny|scriptsize)' --include='*.tex' --include='*.sty' . || true

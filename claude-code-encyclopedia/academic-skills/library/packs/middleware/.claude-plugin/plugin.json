@@ -1,0 +1,21 @@
+{
+  "name": "middleware-conference-skills",
+  "version": "0.1.0",
+  "description": "Conference skills for Middleware.",
+  "skills": [
+    "./skills/middleware-topic-selection",
+    "./skills/middleware-workflow",
+    "./skills/middleware-writing-style",
+    "./skills/middleware-related-work",
+    "./skills/middleware-experiments",
+    "./skills/middleware-reproducibility",
+    "./skills/middleware-supplementary",
+    "./skills/middleware-artifact",
+    "./skills/middleware-submission",
+    "./skills/middleware-review-process",
+    "./skills/middleware-author-response",
+    "./skills/middleware-camera-ready",
+    "./skills/middleware-oral",
+    "./skills/middleware-poster"
+  ]
+}

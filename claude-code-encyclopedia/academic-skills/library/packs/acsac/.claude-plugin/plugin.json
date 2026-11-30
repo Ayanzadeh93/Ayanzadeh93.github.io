@@ -1,0 +1,21 @@
+{
+  "name": "acsac-conference-skills",
+  "version": "0.1.0",
+  "description": "Conference skills for ACSAC.",
+  "skills": [
+    "./skills/acsac-topic-selection",
+    "./skills/acsac-workflow",
+    "./skills/acsac-writing-style",
+    "./skills/acsac-related-work",
+    "./skills/acsac-experiments",
+    "./skills/acsac-reproducibility",
+    "./skills/acsac-supplementary",
+    "./skills/acsac-artifact",
+    "./skills/acsac-submission",
+    "./skills/acsac-review-process",
+    "./skills/acsac-author-response",
+    "./skills/acsac-camera-ready",
+    "./skills/acsac-oral",
+    "./skills/acsac-poster"
+  ]
+}

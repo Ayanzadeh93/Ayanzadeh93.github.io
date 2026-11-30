@@ -1,0 +1,21 @@
+{
+  "name": "cidr-conference-skills",
+  "version": "0.1.0",
+  "description": "Conference skills for CIDR.",
+  "skills": [
+    "./skills/cidr-topic-selection",
+    "./skills/cidr-workflow",
+    "./skills/cidr-writing-style",
+    "./skills/cidr-related-work",
+    "./skills/cidr-experiments",
+    "./skills/cidr-reproducibility",
+    "./skills/cidr-supplementary",
+    "./skills/cidr-artifact",
+    "./skills/cidr-submission",
+    "./skills/cidr-review-process",
+    "./skills/cidr-author-response",
+    "./skills/cidr-camera-ready",
+    "./skills/cidr-oral",
+    "./skills/cidr-poster"
+  ]
+}

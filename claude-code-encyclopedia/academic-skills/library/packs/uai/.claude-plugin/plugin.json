@@ -1,0 +1,21 @@
+{
+  "name": "uai-conference-skills",
+  "version": "0.1.0",
+  "description": "Conference skills for UAI.",
+  "skills": [
+    "./skills/uai-topic-selection",
+    "./skills/uai-workflow",
+    "./skills/uai-writing-style",
+    "./skills/uai-related-work",
+    "./skills/uai-experiments",
+    "./skills/uai-reproducibility",
+    "./skills/uai-supplementary",
+    "./skills/uai-artifact",
+    "./skills/uai-submission",
+    "./skills/uai-review-process",
+    "./skills/uai-author-response",
+    "./skills/uai-camera-ready",
+    "./skills/uai-oral",
+    "./skills/uai-poster"
+  ]
+}
