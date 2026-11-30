@@ -31,8 +31,11 @@ dis	DIS	hci	conference	B	B	A	A	A	C	66	live
 eacl	EACL	nlp	conference	A	A	A	A	A	-	-	stored
 ec	EC	theory	conference	A*	A*	A*	A*	A*	-	-	stored
 eccv	ECCV	vision	conference	A	A	A*	A*	A*	B	58	stored
+ecoop	ECOOP	plse	conference	A	A	A	A	A	B	28	stored
 emnlp	EMNLP	nlp	conference	A	A	A	A*	A*	B	58	stored
+esop	ESOP	plse	conference	A	A	A	A	A	-	-	live
 eurocrypt	Eurocrypt	security	conference	A*	A*	A*	A*	A*	A	20	stored
+eurosys	EuroSys	systems	conference	A	A	A	A	A	A	5	stored
 facct	FAccT	hci	conference	-	-	-	-	-	-	-	stored
 fast	FAST	systems	conference	A	A	A	A	A	A	5	stored
 focs	FOCS	theory	conference	A*	A*	A*	A*	A*	A	41	stored
@@ -80,6 +83,7 @@ popl	POPL	plse	conference	A*	A*	A*	A*	A*	A	27	live
 recsys	RecSys	data	conference	B	B	A	A	A	B	36	stored
 rss	RSS	robotics	conference	A*	-	-	TBR	-	-	-	stored
 sigcomm	SIGCOMM	networks	conference	A*	A*	A*	A*	A*	A	13	live
+sigcse	SIGCSE	hci	conference	A	A	A	A	A	-	-	stored
 siggraph	SIGGRAPH	graphics	conference	A*	A*	A*	A*	A*	A	47	stored
 siggrapha	SIGGRAPH Asia	graphics	conference	journal published	journal published	journal published	journal published	A*	-	-	live
 sigir	SIGIR	data	conference	A*	A*	A*	A*	A*	A	35	live
