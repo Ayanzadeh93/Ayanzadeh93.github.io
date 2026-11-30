@@ -36,7 +36,7 @@ pdftotext "$F" - | tr '\f' '\n' | grep -nE '^(APPENDIX|Appendix)' && echo "APPEN
 pdftotext -l 2 "$F" - | tr '\f' '\n' | grep . > heads.tmp
 [ -n "$r" ] && pdftotext -f "$r" "$F" - | tr '\f' '\n' | grep -vxFf heads.tmp | grep -nE '^[A-C]$|^[A-C] +[A-Z][A-Za-z-]+( [A-Za-z-]+){0,4}$' && echo "LOOK: a lettered heading after the references. Appendices are not allowed"
 pdftotext "$F" - | grep -nEi 'removed for (blind|double)|anonymi[sz]ed for|\[?(citation|reference) (omitted|removed)|blinded (citation|reference)' && echo "ICS FORBIDS OMITTED OR ANONYMIZED REFERENCES"
-pdftotext "$F" - | grep -nEi 'acknowledg|grant|our (previous|prior|earlier)|we (previously|earlier)|github\.com|gitlab' || echo "no identity phrase"
+pdftotext "$F" - | grep -nEi 'acknowledg|\bgrants?\b|our (previous|prior|earlier)|we (previously|earlier)|github\.com|gitlab' || echo "no identity phrase"
 pdffonts "$F" | awk 'NR>2 && $(NF-4)!="yes"{print "not embedded: "$1}'
 grep -RnE 'documentclass|geometry|enlargethispage|setlength|vspace\*?\{-|titlespacing|\\(tiny|scriptsize)|baselinestretch' --include='*.tex' --include='*.sty' . || true
 ```

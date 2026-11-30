@@ -1,0 +1,21 @@
+{
+  "name": "date-conference-skills",
+  "version": "0.1.0",
+  "description": "Conference skills for DATE.",
+  "skills": [
+    "./skills/date-topic-selection",
+    "./skills/date-workflow",
+    "./skills/date-writing-style",
+    "./skills/date-related-work",
+    "./skills/date-experiments",
+    "./skills/date-reproducibility",
+    "./skills/date-supplementary",
+    "./skills/date-artifact",
+    "./skills/date-submission",
+    "./skills/date-review-process",
+    "./skills/date-author-response",
+    "./skills/date-camera-ready",
+    "./skills/date-oral",
+    "./skills/date-poster"
+  ]
+}

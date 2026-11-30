@@ -119,7 +119,7 @@ function skillBadges(skill, withVenue) {
   out.push(h("span", { class: "tag" }, skill.words + " words"));
   return h("div", { class: "badges" }, out);
 }
-const SHORT_RANK = { "B (needs review)": "B?", "journal published": "Jnl", Unranked: "Unr.", "National: USA": "Nat." };
+const SHORT_RANK = { "B (needs review)": "B?", "journal published": "Jnl", Unranked: "Unr.", "National: USA": "Nat.", "National: usa": "Nat." };
 function historyList(venue) {
   if (!venue.core.history) return null;
   return h("ol", { class: "hist", "aria-label": "CORE rank by edition" }, lib.index.editions.map(e => {

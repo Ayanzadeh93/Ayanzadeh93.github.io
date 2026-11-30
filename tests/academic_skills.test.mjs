@@ -37,7 +37,7 @@ const where = test => FIX.filter(test).map(v => v.id);
 
 /* ---------- data ---------- */
 test("the index agrees with the venue fixture", () => {
-  assert.equal(FIX.length, 93);
+  assert.equal(FIX.length, 100);
   same(lib.venues.map(v => v.id), FIX.map(v => v.id));
   for (const v of lib.venues) {
     const want = fixture.get(v.id);
@@ -61,10 +61,10 @@ test("the index agrees with the venue fixture", () => {
     assert.equal(v.rank, want.core, v.id); assert.equal(v.ccf || "none", want.ccf, v.id);
     assert.equal(v.count, lib.byVenue.get(v.id).skills.length, v.id);
   }
-  assert.deepEqual(encyclopedia.counts, { skills: 1294, venues: 93, shared: 9 });
+  assert.deepEqual(encyclopedia.counts, { skills: 1392, venues: 100, shared: 9 });
 });
 test("every skill row matches its file", () => {
-  assert.equal(lib.skills.length, 1321);
+  assert.equal(lib.skills.length, 1419);
   for (const s of lib.skills) {
     const text = readFileSync(join(base, "library", s.path, "SKILL.md"), "utf8");
     const body = text.slice(text.indexOf("\n---\n", 4) + 5);
@@ -138,6 +138,14 @@ test("typing a name letter by letter never loses the venue", () => {
     const name = v.name.toLowerCase();
     for (let n = 2; n <= name.length; n++) if (!whole.has(name.slice(0, n))) assert.ok(venues(name.slice(0, n)).includes(v.id), name.slice(0, n));
   }
+});
+test("a venue named by an everyday word does not take over other searches", () => {
+  for (const q of ["fast", "FAST", "fast storage", "fast rebuttal", "FAST'27", "usenix fast"]) assert.equal(venues(q)[0], "fast", q);
+  for (const q of ["date", "DATE", "date poster", "date camera-ready", "ieee date"]) assert.equal(venues(q)[0], "date", q);
+  for (const q of ["cvpr date", "fast cvpr", "up to date cvpr"]) same(venues(q), ["cvpr"], q);
+  for (const q of ["fast algorithm", "fast algorithms"]) assert.ok(!venues(q).includes("fast") && run(q).skills.length > 50, q);
+  for (const q of ["fast/osdi", "osdi, fast", "FAST OSDI", "OSDI FAST"]) same(venues(q), ["fast", "osdi"], q);
+  same(venues("date/dac"), ["dac", "date"]);
 });
 test("every skill is found by its exact name", () => {
   for (const s of lib.skills) assert.ok(run(s.name).skills.includes(s), s.name);
@@ -248,7 +256,7 @@ test("other fields of the query language", () => {
 });
 test("text that cannot be read finds nothing, and hostile text does not throw", () => {
   for (const q of ["计算机视觉", "Компьютерное зрение", "???", "😀", "مؤتمر"]) same(run(q).skills, [], q);
-  for (const q of ["", " ", null, undefined]) assert.equal(run(q).skills.length, 1321);
+  for (const q of ["", " ", null, undefined]) assert.equal(run(q).skills.length, 1419);
   for (const q of ["((((", "a*b+c[", "\\", "core:", "ccf:z", "core:<script>", "‮​", "x".repeat(5000), "constructor", "__proto__", "core:constructor", "ccf:toString", "'".repeat(160), "a/".repeat(80), "core ".repeat(40)]) {
     assert.doesNotThrow(() => { run(q); core.suggest(lib, q); core.parseQuery(q); core.parseQuery(q, lib); }, q);
   }
@@ -526,7 +534,7 @@ test("Markdown: every file in the library parses, quickly, with no text lost", (
     }
   };
   walk(join(base, "library"));
-  assert.equal(files, 4013);
+  assert.equal(files, 4314);
   assert.ok(Date.now() - started < 20000);
 });
 test("Markdown: hostile input finishes quickly and never overflows the stack", () => {

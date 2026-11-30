@@ -1,0 +1,21 @@
+{
+  "name": "asiaccs-conference-skills",
+  "version": "0.1.0",
+  "description": "Conference skills for AsiaCCS.",
+  "skills": [
+    "./skills/asiaccs-topic-selection",
+    "./skills/asiaccs-workflow",
+    "./skills/asiaccs-writing-style",
+    "./skills/asiaccs-related-work",
+    "./skills/asiaccs-experiments",
+    "./skills/asiaccs-reproducibility",
+    "./skills/asiaccs-supplementary",
+    "./skills/asiaccs-artifact",
+    "./skills/asiaccs-submission",
+    "./skills/asiaccs-review-process",
+    "./skills/asiaccs-author-response",
+    "./skills/asiaccs-camera-ready",
+    "./skills/asiaccs-oral",
+    "./skills/asiaccs-poster"
+  ]
+}

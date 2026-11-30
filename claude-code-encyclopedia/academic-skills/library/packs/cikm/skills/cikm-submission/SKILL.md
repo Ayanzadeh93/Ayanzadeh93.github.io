@@ -37,7 +37,7 @@ echo "disclosure page ${g:-MISSING}, references page ${r:-MISSING}, total $n, li
 pdftotext -l 2 "$F" - | tr '\f' '\n' | grep . > heads.tmp
 [ -n "$r" ] && pdftotext -f "$r" "$F" - | tr '\f' '\n' | grep -vxFf heads.tmp | grep -nE '^(APPENDIX|Appendix)|^[A-C]$|^[A-C] +[A-Z][A-Za-z-]+( [A-Za-z-]+){0,4}$' && echo "LOOK: a heading after the references. An appendix belongs inside the $L pages"
 pdfinfo "$F" | grep -E '^Author: +[^ ]' && echo "AUTHOR IN METADATA"
-pdftotext "$F" - | grep -nEi 'acknowledg|our (company|platform|previous|prior|earlier)|supported by|grant|github\.com|huggingface\.co' || echo "no identity phrase"
+pdftotext "$F" - | grep -nEi 'acknowledg|our (company|platform|previous|prior|earlier)|supported by|\bgrants?\b|github\.com|huggingface\.co' || echo "no identity phrase"
 pdffonts "$F" | awk 'NR>2 && $(NF-4)!="yes"{print "not embedded: "$1}'
 grep -RnE 'documentclass|enlargethispage|vspace\*?\{-|bibliographystyle' --include='*.tex' . || true
 ```

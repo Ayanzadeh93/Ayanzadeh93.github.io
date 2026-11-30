@@ -1,0 +1,21 @@
+{
+  "name": "fast-conference-skills",
+  "version": "0.1.0",
+  "description": "Conference skills for FAST.",
+  "skills": [
+    "./skills/fast-topic-selection",
+    "./skills/fast-workflow",
+    "./skills/fast-writing-style",
+    "./skills/fast-related-work",
+    "./skills/fast-experiments",
+    "./skills/fast-reproducibility",
+    "./skills/fast-supplementary",
+    "./skills/fast-artifact",
+    "./skills/fast-submission",
+    "./skills/fast-review-process",
+    "./skills/fast-author-response",
+    "./skills/fast-camera-ready",
+    "./skills/fast-oral",
+    "./skills/fast-poster"
+  ]
+}
