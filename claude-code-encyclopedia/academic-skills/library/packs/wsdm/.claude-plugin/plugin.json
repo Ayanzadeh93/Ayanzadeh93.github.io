@@ -1,0 +1,21 @@
+{
+  "name": "wsdm-conference-skills",
+  "version": "0.1.0",
+  "description": "Conference skills for WSDM.",
+  "skills": [
+    "./skills/wsdm-topic-selection",
+    "./skills/wsdm-workflow",
+    "./skills/wsdm-writing-style",
+    "./skills/wsdm-related-work",
+    "./skills/wsdm-experiments",
+    "./skills/wsdm-reproducibility",
+    "./skills/wsdm-supplementary",
+    "./skills/wsdm-artifact",
+    "./skills/wsdm-submission",
+    "./skills/wsdm-review-process",
+    "./skills/wsdm-author-response",
+    "./skills/wsdm-camera-ready",
+    "./skills/wsdm-oral",
+    "./skills/wsdm-poster"
+  ]
+}

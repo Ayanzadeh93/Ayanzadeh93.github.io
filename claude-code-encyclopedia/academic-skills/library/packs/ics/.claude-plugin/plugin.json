@@ -1,0 +1,21 @@
+{
+  "name": "ics-conference-skills",
+  "version": "0.1.0",
+  "description": "Conference skills for ICS.",
+  "skills": [
+    "./skills/ics-topic-selection",
+    "./skills/ics-workflow",
+    "./skills/ics-writing-style",
+    "./skills/ics-related-work",
+    "./skills/ics-experiments",
+    "./skills/ics-reproducibility",
+    "./skills/ics-supplementary",
+    "./skills/ics-artifact",
+    "./skills/ics-submission",
+    "./skills/ics-review-process",
+    "./skills/ics-author-response",
+    "./skills/ics-camera-ready",
+    "./skills/ics-oral",
+    "./skills/ics-poster"
+  ]
+}

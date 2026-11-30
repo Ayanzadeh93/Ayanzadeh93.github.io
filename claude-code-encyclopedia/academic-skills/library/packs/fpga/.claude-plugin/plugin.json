@@ -1,0 +1,21 @@
+{
+  "name": "fpga-conference-skills",
+  "version": "0.1.0",
+  "description": "Conference skills for FPGA.",
+  "skills": [
+    "./skills/fpga-topic-selection",
+    "./skills/fpga-workflow",
+    "./skills/fpga-writing-style",
+    "./skills/fpga-related-work",
+    "./skills/fpga-experiments",
+    "./skills/fpga-reproducibility",
+    "./skills/fpga-supplementary",
+    "./skills/fpga-artifact",
+    "./skills/fpga-submission",
+    "./skills/fpga-review-process",
+    "./skills/fpga-author-response",
+    "./skills/fpga-camera-ready",
+    "./skills/fpga-oral",
+    "./skills/fpga-poster"
+  ]
+}

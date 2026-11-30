@@ -1,0 +1,21 @@
+{
+  "name": "mobisys-conference-skills",
+  "version": "0.1.0",
+  "description": "Conference skills for MobiSys.",
+  "skills": [
+    "./skills/mobisys-topic-selection",
+    "./skills/mobisys-workflow",
+    "./skills/mobisys-writing-style",
+    "./skills/mobisys-related-work",
+    "./skills/mobisys-experiments",
+    "./skills/mobisys-reproducibility",
+    "./skills/mobisys-supplementary",
+    "./skills/mobisys-artifact",
+    "./skills/mobisys-submission",
+    "./skills/mobisys-review-process",
+    "./skills/mobisys-author-response",
+    "./skills/mobisys-camera-ready",
+    "./skills/mobisys-oral",
+    "./skills/mobisys-poster"
+  ]
+}

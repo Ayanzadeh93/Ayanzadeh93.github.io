@@ -1,0 +1,21 @@
+{
+  "name": "mmsys-conference-skills",
+  "version": "0.1.0",
+  "description": "Conference skills for MMSys.",
+  "skills": [
+    "./skills/mmsys-topic-selection",
+    "./skills/mmsys-workflow",
+    "./skills/mmsys-writing-style",
+    "./skills/mmsys-related-work",
+    "./skills/mmsys-experiments",
+    "./skills/mmsys-reproducibility",
+    "./skills/mmsys-supplementary",
+    "./skills/mmsys-artifact",
+    "./skills/mmsys-submission",
+    "./skills/mmsys-review-process",
+    "./skills/mmsys-author-response",
+    "./skills/mmsys-camera-ready",
+    "./skills/mmsys-oral",
+    "./skills/mmsys-poster"
+  ]
+}

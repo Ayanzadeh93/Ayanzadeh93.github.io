@@ -37,7 +37,7 @@ const where = test => FIX.filter(test).map(v => v.id);
 
 /* ---------- data ---------- */
 test("the index agrees with the venue fixture", () => {
-  assert.equal(FIX.length, 82);
+  assert.equal(FIX.length, 93);
   same(lib.venues.map(v => v.id), FIX.map(v => v.id));
   for (const v of lib.venues) {
     const want = fixture.get(v.id);
@@ -61,10 +61,10 @@ test("the index agrees with the venue fixture", () => {
     assert.equal(v.rank, want.core, v.id); assert.equal(v.ccf || "none", want.ccf, v.id);
     assert.equal(v.count, lib.byVenue.get(v.id).skills.length, v.id);
   }
-  assert.deepEqual(encyclopedia.counts, { skills: 1140, venues: 82, shared: 9 });
+  assert.deepEqual(encyclopedia.counts, { skills: 1294, venues: 93, shared: 9 });
 });
 test("every skill row matches its file", () => {
-  assert.equal(lib.skills.length, 1167);
+  assert.equal(lib.skills.length, 1321);
   for (const s of lib.skills) {
     const text = readFileSync(join(base, "library", s.path, "SKILL.md"), "utf8");
     const body = text.slice(text.indexOf("\n---\n", 4) + 5);
@@ -132,8 +132,8 @@ test("a name never falls back to other venues", () => {
   }
 });
 test("typing a name letter by letter never loses the venue", () => {
-  /* "ar", "ec" and "ir" are complete words of their own. "the w" is a stop word and one letter. */
-  const whole = new Set(["ar", "ec", "ir", "the w"]);
+  /* "ar", "ec", "ics", "ir" and "mm" are complete words of their own. "the w" is a stop word and one letter. */
+  const whole = new Set(["ar", "ec", "ics", "ir", "mm", "the w"]);
   for (const v of lib.venues) {
     const name = v.name.toLowerCase();
     for (let n = 2; n <= name.length; n++) if (!whole.has(name.slice(0, n))) assert.ok(venues(name.slice(0, n)).includes(v.id), name.slice(0, n));
@@ -248,7 +248,7 @@ test("other fields of the query language", () => {
 });
 test("text that cannot be read finds nothing, and hostile text does not throw", () => {
   for (const q of ["计算机视觉", "Компьютерное зрение", "???", "😀", "مؤتمر"]) same(run(q).skills, [], q);
-  for (const q of ["", " ", null, undefined]) assert.equal(run(q).skills.length, 1167);
+  for (const q of ["", " ", null, undefined]) assert.equal(run(q).skills.length, 1321);
   for (const q of ["((((", "a*b+c[", "\\", "core:", "ccf:z", "core:<script>", "‮​", "x".repeat(5000), "constructor", "__proto__", "core:constructor", "ccf:toString", "'".repeat(160), "a/".repeat(80), "core ".repeat(40)]) {
     assert.doesNotThrow(() => { run(q); core.suggest(lib, q); core.parseQuery(q); core.parseQuery(q, lib); }, q);
   }
@@ -526,7 +526,7 @@ test("Markdown: every file in the library parses, quickly, with no text lost", (
     }
   };
   walk(join(base, "library"));
-  assert.equal(files, 3540);
+  assert.equal(files, 4013);
   assert.ok(Date.now() - started < 20000);
 });
 test("Markdown: hostile input finishes quickly and never overflows the stack", () => {

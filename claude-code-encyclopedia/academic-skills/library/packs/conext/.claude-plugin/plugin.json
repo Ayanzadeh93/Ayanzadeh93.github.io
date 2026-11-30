@@ -1,0 +1,21 @@
+{
+  "name": "conext-conference-skills",
+  "version": "0.1.0",
+  "description": "Conference skills for CoNEXT.",
+  "skills": [
+    "./skills/conext-topic-selection",
+    "./skills/conext-workflow",
+    "./skills/conext-writing-style",
+    "./skills/conext-related-work",
+    "./skills/conext-experiments",
+    "./skills/conext-reproducibility",
+    "./skills/conext-supplementary",
+    "./skills/conext-artifact",
+    "./skills/conext-submission",
+    "./skills/conext-review-process",
+    "./skills/conext-author-response",
+    "./skills/conext-camera-ready",
+    "./skills/conext-oral",
+    "./skills/conext-poster"
+  ]
+}

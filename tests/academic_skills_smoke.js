@@ -280,7 +280,7 @@ const tests = {
             ok((await rows(q)).filter((id) => id.startsWith('sk-') && !id.startsWith('sk-shared')).length <= 4, `${q}: venues stay out of it`);
         for (const [q, id] of [['cvpr', 'sk-cvpr'], ['CHI', 'sk-chi'], ['micro', 'sk-micro'], ['acl', 'sk-acl'], ['ieee s&p', 'sk-sp'], ['nips', 'sk-neurips'], ['cvpr rebuttal', 'sk-cvpr'], ['the web conference', 'sk-www'], ['cvpr 2026', 'sk-cvpr']])
             same((await rows(q))[0], id, q);
-        for (const [q, n] of [['core a*', 62], ['core a', 11], ['core b', 0], ['ccf a', 46], ['ccf b', 18], ['ccf c', 5], ['A*', 62], ['core:A* security', 6]])
+        for (const [q, n] of [['core a*', 62], ['core a', 22], ['core b', 0], ['ccf a', 48], ['ccf b', 25], ['ccf c', 6], ['A*', 62], ['core:A* security', 6]])
             same((await rows(q)).filter((id) => id.startsWith('sk-')).length, n, q);
         ok((await rows('计算')).length === 0 && await page.$('#results .empty a[href^="academic-skills/?q="]'), 'the empty page points at the finder');
         await done(page, 'encyclopedia');
