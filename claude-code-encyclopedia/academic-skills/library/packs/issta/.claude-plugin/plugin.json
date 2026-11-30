@@ -1,0 +1,21 @@
+{
+  "name": "issta-conference-skills",
+  "version": "0.1.0",
+  "description": "Conference skills for ISSTA.",
+  "skills": [
+    "./skills/issta-topic-selection",
+    "./skills/issta-workflow",
+    "./skills/issta-writing-style",
+    "./skills/issta-related-work",
+    "./skills/issta-experiments",
+    "./skills/issta-reproducibility",
+    "./skills/issta-supplementary",
+    "./skills/issta-artifact",
+    "./skills/issta-submission",
+    "./skills/issta-review-process",
+    "./skills/issta-author-response",
+    "./skills/issta-camera-ready",
+    "./skills/issta-oral",
+    "./skills/issta-poster"
+  ]
+}

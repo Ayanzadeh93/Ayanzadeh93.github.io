@@ -1481,6 +1481,35 @@
       }
     },
     {
+      "id": "icfp",
+      "name": "ICFP",
+      "fullName": "ACM SIGPLAN International Conference on Functional Programming",
+      "aliases": [
+        "ACM ICFP"
+      ],
+      "area": "plse",
+      "field": "Functional programming",
+      "kind": "conference",
+      "call": "https://icfp27.sigplan.org/track/icfp-2027-icfp-papers",
+      "core": {
+        "status": "ranked",
+        "rank": "A",
+        "id": 1037,
+        "title": "International Conference on Functional Programming",
+        "history": {
+          "CORE2018": "A*",
+          "CORE2020": "A*",
+          "CORE2021": "A",
+          "CORE2023": "A",
+          "ICORE2026": "A"
+        }
+      },
+      "ccf": {
+        "rank": "B",
+        "page": 28
+      }
+    },
+    {
       "id": "iclr",
       "name": "ICLR",
       "fullName": "International Conference on Learning Representations",
@@ -1744,6 +1773,35 @@
       }
     },
     {
+      "id": "imc",
+      "name": "IMC",
+      "fullName": "ACM Internet Measurement Conference",
+      "aliases": [
+        "ACM IMC"
+      ],
+      "area": "networks",
+      "field": "Internet and network measurement",
+      "kind": "conference",
+      "call": "https://conferences.sigcomm.org/imc/2027/cfp/",
+      "core": {
+        "status": "ranked",
+        "rank": "A",
+        "id": 1551,
+        "title": "Internet Measurement Conference",
+        "history": {
+          "CORE2018": "A",
+          "CORE2020": "A",
+          "CORE2021": "A",
+          "CORE2023": "A",
+          "ICORE2026": "A"
+        }
+      },
+      "ccf": {
+        "rank": "B",
+        "page": 14
+      }
+    },
+    {
       "id": "imwut",
       "name": "IMWUT",
       "fullName": "Proceedings of the ACM on Interactive, Mobile, Wearable and Ubiquitous Technologies",
@@ -1870,6 +1928,35 @@
       "ccf": {
         "rank": "B",
         "page": 48
+      }
+    },
+    {
+      "id": "issta",
+      "name": "ISSTA",
+      "fullName": "ACM SIGSOFT International Symposium on Software Testing and Analysis",
+      "aliases": [
+        "ACM ISSTA"
+      ],
+      "area": "plse",
+      "field": "Software testing and analysis",
+      "kind": "conference",
+      "call": "https://conf.researchr.org/track/issta-2027/issta-2027-research-papers",
+      "core": {
+        "status": "ranked",
+        "rank": "A",
+        "id": 1412,
+        "title": "International Symposium on Software Testing and Analysis",
+        "history": {
+          "CORE2018": "A",
+          "CORE2020": "A",
+          "CORE2021": "A",
+          "CORE2023": "A",
+          "ICORE2026": "A"
+        }
+      },
+      "ccf": {
+        "rank": "A",
+        "page": 27
       }
     },
     {
@@ -2312,6 +2399,35 @@
       "ccf": {
         "rank": "B",
         "page": 65
+      }
+    },
+    {
+      "id": "pets",
+      "name": "PETS",
+      "fullName": "Privacy Enhancing Technologies Symposium",
+      "aliases": [
+        "PoPETs"
+      ],
+      "area": "security",
+      "field": "Privacy enhancing technologies",
+      "kind": "conference",
+      "call": "https://petsymposium.org/cfp27.php",
+      "core": {
+        "status": "ranked",
+        "rank": "A",
+        "id": 1442,
+        "title": "Privacy Enhancing Technologies Symposium (was International Workshop of Privacy Enhancing Technologies)",
+        "history": {
+          "CORE2018": "B",
+          "CORE2020": "B",
+          "CORE2021": "A",
+          "CORE2023": "A",
+          "ICORE2026": "A"
+        }
+      },
+      "ccf": {
+        "rank": "C",
+        "page": 23
       }
     },
     {
