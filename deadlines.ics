@@ -1,0 +1,1470 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//ayanzadeh.com//deadlines//EN
+X-WR-CALNAME:Conference deadlines
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+BEGIN:VEVENT
+UID:3dv-2027-notification-0@ayanzadeh.com
+DTSTAMP:20261130T113529Z
+DTSTART:20261202T190000Z
+DTEND:20261202T190000Z
+SUMMARY:3DV 2027: Notification
+DESCRIPTION:Found on the official page. https://3dvconf.github.io/2027/
+URL:https://3dvconf.github.io/2027/
+END:VEVENT
+BEGIN:VEVENT
+UID:aaai-2027-notification-0@ayanzadeh.com
+DTSTAMP:20261130T113529Z
+DTSTART:20261201T115900Z
+DTEND:20261201T115900Z
+SUMMARY:AAAI 2027: Notification
+DESCRIPTION:Found on the official page. https://aaai.org/conference/aaai/
+ aaai-27/
+URL:https://aaai.org/conference/aaai/aaai-27/
+END:VEVENT
+BEGIN:VEVENT
+UID:acl-2027-paper-0@ayanzadeh.com
+DTSTAMP:20261130T113529Z
+DTSTART:20270105T115900Z
+DTEND:20270105T115900Z
+SUMMARY:ACL 2027: Paper
+DESCRIPTION:Found on the official page. https://2027.aclweb.org/
+URL:https://2027.aclweb.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:asiaccs-2027-paper-0@ayanzadeh.com
+DTSTAMP:20261130T113529Z
+DTSTART:20261212T115900Z
+DTEND:20261212T115900Z
+SUMMARY:AsiaCCS 2027: Paper
+DESCRIPTION:Found on the official page. https://asiaccs2027.cityu.edu.mo/
+ index.html
+URL:https://asiaccs2027.cityu.edu.mo/index.html
+END:VEVENT
+BEGIN:VEVENT
+UID:asiaccs-2027-rebuttal-1@ayanzadeh.com
+DTSTAMP:20261130T113529Z
+DTSTART:20270313T115900Z
+DTEND:20270313T115900Z
+SUMMARY:AsiaCCS 2027: Author response
+DESCRIPTION:Found on the official page. https://asiaccs2027.cityu.edu.mo/
+ index.html
+URL:https://asiaccs2027.cityu.edu.mo/index.html
+END:VEVENT
+BEGIN:VEVENT
+UID:asiaccs-2027-notification-2@ayanzadeh.com
+DTSTAMP:20261130T113529Z
+DTSTART:20270401T115900Z
+DTEND:20270401T115900Z
+SUMMARY:AsiaCCS 2027: Notification
+DESCRIPTION:Found on the official page. https://asiaccs2027.cityu.edu.mo/
+ index.html
+URL:https://asiaccs2027.cityu.edu.mo/index.html
+END:VEVENT
+BEGIN:VEVENT
+UID:asplos-2027-rebuttal-0@ayanzadeh.com
+DTSTAMP:20261130T113529Z
+DTSTART:20261205T115900Z
+DTEND:20261205T115900Z
+SUMMARY:ASPLOS 2027: Author response
+DESCRIPTION:Found on the official page. https://www.asplos-conference.org
+ /asplos2027/cfp/
+URL:https://www.asplos-conference.org/asplos2027/cfp/
+END:VEVENT
+BEGIN:VEVENT
+UID:cav-2027-paper-0@ayanzadeh.com
+DTSTAMP:20261130T113529Z
+DTSTART:20270121T115900Z
+DTEND:20270121T115900Z
+SUMMARY:CAV 2027: Paper
+DESCRIPTION:Found on the official page. https://conferences.i-cav.org/202
+ 7/
+URL:https://conferences.i-cav.org/2027/
+END:VEVENT
+BEGIN:VEVENT
+UID:cav-2027-rebuttal-1@ayanzadeh.com
+DTSTAMP:20261130T113529Z
+DTSTART:20270409T115900Z
+DTEND:20270409T115900Z
+SUMMARY:CAV 2027: Author response
+DESCRIPTION:Found on the official page. https://conferences.i-cav.org/202
+ 7/
+URL:https://conferences.i-cav.org/2027/
+END:VEVENT
+BEGIN:VEVENT
+UID:cav-2027-notification-2@ayanzadeh.com
+DTSTAMP:20261130T113529Z
+DTSTART:20270424T115900Z
+DTEND:20270424T115900Z
+SUMMARY:CAV 2027: Notification
+DESCRIPTION:Found on the official page. https://conferences.i-cav.org/202
+ 7/
+URL:https://conferences.i-cav.org/2027/
+END:VEVENT
+BEGIN:VEVENT
+UID:chi-2027-rebuttal-0@ayanzadeh.com
+DTSTAMP:20261130T113529Z
+DTSTART:20261204T115900Z
+DTEND:20261204T115900Z
+SUMMARY:CHI 2027: Author response
+DESCRIPTION:Found on the official page. https://chi2027.acm.org/
+URL:https://chi2027.acm.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:chi-2027-notification-1@ayanzadeh.com
+DTSTAMP:20261130T113529Z
+DTSTART:20261218T115900Z
+DTEND:20261218T115900Z
+SUMMARY:CHI 2027: Notification
+DESCRIPTION:Found on the official page. https://chi2027.acm.org/
+URL:https://chi2027.acm.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:colt-2027-paper-0@ayanzadeh.com
+DTSTAMP:20261130T113529Z
+DTSTART:20270130T115900Z
+DTEND:20270130T115900Z
+SUMMARY:COLT 2027: Paper
+DESCRIPTION:Not confirmed on the official page. https://learningtheory.or
+ g/colt2027/
+URL:https://learningtheory.org/colt2027/
+END:VEVENT
+BEGIN:VEVENT
+UID:colt-2027-rebuttal-1@ayanzadeh.com
+DTSTAMP:20261130T113529Z
+DTSTART:20270403T115900Z
+DTEND:20270403T115900Z
+SUMMARY:COLT 2027: Author response
+DESCRIPTION:Not confirmed on the official page. https://learningtheory.or
+ g/colt2027/
+URL:https://learningtheory.org/colt2027/
+END:VEVENT
+BEGIN:VEVENT
+UID:colt-2027-notification-2@ayanzadeh.com
+DTSTAMP:20261130T113529Z
+DTSTART:20270504T115900Z
+DTEND:20270504T115900Z
+SUMMARY:COLT 2027: Notification
+DESCRIPTION:Not confirmed on the official page. https://learningtheory.or
+ g/colt2027/
+URL:https://learningtheory.org/colt2027/
+END:VEVENT
+BEGIN:VEVENT
+UID:conext-2027-abstract-0@ayanzadeh.com
+DTSTAMP:20261130T113529Z
+DTSTART:20261128T115900Z
+DTEND:20261128T115900Z
+SUMMARY:CoNEXT 2027: Abstract
+DESCRIPTION:Not confirmed on the official page. https://conferences.sigco
+ mm.org/co-next/2027/#!/home
+URL:https://conferences.sigcomm.org/co-next/2027/#!/home
+END:VEVENT
+BEGIN:VEVENT
+UID:conext-2027-paper-1@ayanzadeh.com
+DTSTAMP:20261130T113529Z
+DTSTART:20261205T115900Z
+DTEND:20261205T115900Z
+SUMMARY:CoNEXT 2027: Paper
+DESCRIPTION:Not confirmed on the official page. https://conferences.sigco
+ mm.org/co-next/2027/#!/home
+URL:https://conferences.sigcomm.org/co-next/2027/#!/home
+END:VEVENT
+BEGIN:VEVENT
+UID:conext-2027-abstract-2@ayanzadeh.com
+DTSTAMP:20261130T113529Z
+DTSTART:20270529T115900Z
+DTEND:20270529T115900Z
+SUMMARY:CoNEXT 2027: Abstract
+DESCRIPTION:Not confirmed on the official page. https://conferences.sigco
+ mm.org/co-next/2027/#!/home
+URL:https://conferences.sigcomm.org/co-next/2027/#!/home
+END:VEVENT
+BEGIN:VEVENT
+UID:conext-2027-paper-3@ayanzadeh.com
+DTSTAMP:20261130T113529Z
+DTSTART:20270605T115900Z
+DTEND:20270605T115900Z
+SUMMARY:CoNEXT 2027: Paper
+DESCRIPTION:Not confirmed on the official page. https://conferences.sigco
+ mm.org/co-next/2027/#!/home
+URL:https://conferences.sigcomm.org/co-next/2027/#!/home
+END:VEVENT
+BEGIN:VEVENT
+UID:cvpr-2027-paper-0@ayanzadeh.com
+DTSTAMP:20261130T113529Z
+DTSTART:20261117T115900Z
+DTEND:20261117T115900Z
+SUMMARY:CVPR 2027: Paper
+DESCRIPTION:Found on the official page. https://cvpr.thecvf.com/Conferenc
+ es/2027
+URL:https://cvpr.thecvf.com/Conferences/2027
+END:VEVENT
+BEGIN:VEVENT
+UID:cvpr-2027-rebuttal-1@ayanzadeh.com
+DTSTAMP:20261130T113529Z
+DTSTART:20270202T115900Z
+DTEND:20270202T115900Z
+SUMMARY:CVPR 2027: Author response
+DESCRIPTION:Found on the official page. https://cvpr.thecvf.com/Conferenc
+ es/2027
+URL:https://cvpr.thecvf.com/Conferences/2027
+END:VEVENT
+BEGIN:VEVENT
+UID:cvpr-2027-notification-2@ayanzadeh.com
+DTSTAMP:20261130T113529Z
+DTSTART:20270226T115900Z
+DTEND:20270226T115900Z
+SUMMARY:CVPR 2027: Notification
+DESCRIPTION:Found on the official page. https://cvpr.thecvf.com/Conferenc
+ es/2027
+URL:https://cvpr.thecvf.com/Conferences/2027
+END:VEVENT
+BEGIN:VEVENT
+UID:dac-2027-paper-0@ayanzadeh.com
+DTSTAMP:20261130T113529Z
+DTSTART:20261119T010000Z
+DTEND:20261119T010000Z
+SUMMARY:DAC 2027: Paper
+DESCRIPTION:Found on the official page. https://dac.com/2027/authors/call
+ -for-contributions
+URL:https://dac.com/2027/authors/call-for-contributions
+END:VEVENT
+BEGIN:VEVENT
+UID:dac-2027-notification-1@ayanzadeh.com
+DTSTAMP:20261130T113529Z
+DTSTART:20270309T115900Z
+DTEND:20270309T115900Z
+SUMMARY:DAC 2027: Notification
+DESCRIPTION:Not confirmed on the official page. https://dac.com/2027/auth
+ ors/call-for-contributions
+URL:https://dac.com/2027/authors/call-for-contributions
+END:VEVENT
+BEGIN:VEVENT
+UID:date-2027-notification-0@ayanzadeh.com
+DTSTAMP:20261130T113529Z
+DTSTART:20261124T115900Z
+DTEND:20261124T115900Z
+SUMMARY:DATE 2027: Notification
+DESCRIPTION:Found on the official page. https://www.date-conference.com/c
+ all-for-papers
+URL:https://www.date-conference.com/call-for-papers
+END:VEVENT
+BEGIN:VEVENT
+UID:dis-2027-abstract-0@ayanzadeh.com
+DTSTAMP:20261130T113529Z
+DTSTART:20270112T115900Z
+DTEND:20270112T115900Z
+SUMMARY:DIS 2027: Abstract
+DESCRIPTION:Found on the official page. https://dis.acm.org/2027/
+URL:https://dis.acm.org/2027/
+END:VEVENT
+BEGIN:VEVENT
+UID:dis-2027-paper-1@ayanzadeh.com
+DTSTAMP:20261130T113529Z
+DTSTART:20270119T115900Z
+DTEND:20270119T115900Z
+SUMMARY:DIS 2027: Paper
+DESCRIPTION:Found on the official page. https://dis.acm.org/2027/
+URL:https://dis.acm.org/2027/
+END:VEVENT
+BEGIN:VEVENT
+UID:eurocrypt-2027-rebuttal-0@ayanzadeh.com
+DTSTAMP:20261130T113529Z
+DTSTART:20261206T115900Z
+DTEND:20261206T115900Z
+SUMMARY:Eurocrypt 2027: Author response
+DESCRIPTION:Found on the official page. https://eurocrypt.iacr.org/2027/
+URL:https://eurocrypt.iacr.org/2027/
+END:VEVENT
+BEGIN:VEVENT
+UID:eurocrypt-2027-notification-1@ayanzadeh.com
+DTSTAMP:20261130T113529Z
+DTSTART:20270119T115900Z
+DTEND:20270119T115900Z
+SUMMARY:Eurocrypt 2027: Notification
+DESCRIPTION:Found on the official page. https://eurocrypt.iacr.org/2027/
+URL:https://eurocrypt.iacr.org/2027/
+END:VEVENT
+BEGIN:VEVENT
+UID:fast-2027-rebuttal-0@ayanzadeh.com
+DTSTAMP:20261130T113529Z
+DTSTART:20261120T115900Z
+DTEND:20261120T115900Z
+SUMMARY:FAST 2027: Author response
+DESCRIPTION:Found on the official page. https://www.usenix.org/conference
+ /fast27
+URL:https://www.usenix.org/conference/fast27
+END:VEVENT
+BEGIN:VEVENT
+UID:fast-2027-notification-1@ayanzadeh.com
+DTSTAMP:20261130T113529Z
+DTSTART:20261209T115900Z
+DTEND:20261209T115900Z
+SUMMARY:FAST 2027: Notification
+DESCRIPTION:Found on the official page. https://www.usenix.org/conference
+ /fast27
+URL:https://www.usenix.org/conference/fast27
+END:VEVENT
+BEGIN:VEVENT
+UID:fpga-2027-rebuttal-0@ayanzadeh.com
+DTSTAMP:20261130T113529Z
+DTSTART:20261126T115900Z
+DTEND:20261126T115900Z
+SUMMARY:FPGA 2027: Author response
+DESCRIPTION:Not confirmed on the official page. https://www.isfpga.org/
+URL:https://www.isfpga.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:fpga-2027-notification-1@ayanzadeh.com
+DTSTAMP:20261130T113529Z
+DTSTART:20261209T115900Z
+DTEND:20261209T115900Z
+SUMMARY:FPGA 2027: Notification
+DESCRIPTION:Found on the official page. https://www.isfpga.org/
+URL:https://www.isfpga.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:fse-2027-rebuttal-0@ayanzadeh.com
+DTSTAMP:20261130T113529Z
+DTSTART:20261219T115900Z
+DTEND:20261219T115900Z
+SUMMARY:FSE 2027: Author response
+DESCRIPTION:Found on the official page. https://conf.researchr.org/home/f
+ se-2027
+URL:https://conf.researchr.org/home/fse-2027
+END:VEVENT
+BEGIN:VEVENT
+UID:fse-2027-notification-1@ayanzadeh.com
+DTSTAMP:20261130T113529Z
+DTSTART:20270401T115900Z
+DTEND:20270401T115900Z
+SUMMARY:FSE 2027: Notification
+DESCRIPTION:Found on the official page. https://conf.researchr.org/home/f
+ se-2027
+URL:https://conf.researchr.org/home/fse-2027
+END:VEVENT
+BEGIN:VEVENT
+UID:hpdc-2027-abstract-0@ayanzadeh.com
+DTSTAMP:20261130T113529Z
+DTSTART:20270112T115900Z
+DTEND:20270112T115900Z
+SUMMARY:HPDC 2027: Abstract
+DESCRIPTION:Found on the official page. https://hpdc.sci.utah.edu/2027/
+URL:https://hpdc.sci.utah.edu/2027/
+END:VEVENT
+BEGIN:VEVENT
+UID:hpdc-2027-paper-1@ayanzadeh.com
+DTSTAMP:20261130T113529Z
+DTSTART:20270119T115900Z
+DTEND:20270119T115900Z
+SUMMARY:HPDC 2027: Paper
+DESCRIPTION:Found on the official page. https://hpdc.sci.utah.edu/2027/
+URL:https://hpdc.sci.utah.edu/2027/
+END:VEVENT
+BEGIN:VEVENT
+UID:hpdc-2027-notification-2@ayanzadeh.com
+DTSTAMP:20261130T113529Z
+DTSTART:20270331T115900Z
+DTEND:20270331T115900Z
+SUMMARY:HPDC 2027: Notification
+DESCRIPTION:Found on the official page. https://hpdc.sci.utah.edu/2027/
+URL:https://hpdc.sci.utah.edu/2027/
+END:VEVENT
+BEGIN:VEVENT
+UID:icalp-2027-notification-0@ayanzadeh.com
+DTSTAMP:20261130T113529Z
+DTSTART:20261209T115900Z
+DTEND:20261209T115900Z
+SUMMARY:ICALP 2027: Notification
+DESCRIPTION:Not confirmed on the official page. https://icalp.uj.edu.pl/
+URL:https://icalp.uj.edu.pl/
+END:VEVENT
+BEGIN:VEVENT
+UID:icaps-2027-abstract-0@ayanzadeh.com
+DTSTAMP:20261130T113529Z
+DTSTART:20261208T115900Z
+DTEND:20261208T115900Z
+SUMMARY:ICAPS 2027: Abstract
+DESCRIPTION:Found on the official page. https://icaps27.icaps-conference.
+ org/
+URL:https://icaps27.icaps-conference.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:icaps-2027-paper-1@ayanzadeh.com
+DTSTAMP:20261130T113529Z
+DTSTART:20261215T115900Z
+DTEND:20261215T115900Z
+SUMMARY:ICAPS 2027: Paper
+DESCRIPTION:Found on the official page. https://icaps27.icaps-conference.
+ org/
+URL:https://icaps27.icaps-conference.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:icaps-2027-rebuttal-2@ayanzadeh.com
+DTSTAMP:20261130T113529Z
+DTSTART:20270209T115900Z
+DTEND:20270209T115900Z
+SUMMARY:ICAPS 2027: Author response
+DESCRIPTION:Not confirmed on the official page. https://icaps27.icaps-con
+ ference.org/
+URL:https://icaps27.icaps-conference.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:icaps-2027-notification-3@ayanzadeh.com
+DTSTAMP:20261130T113529Z
+DTSTART:20270227T115900Z
+DTEND:20270227T115900Z
+SUMMARY:ICAPS 2027: Notification
+DESCRIPTION:Found on the official page. https://icaps27.icaps-conference.
+ org/
+URL:https://icaps27.icaps-conference.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:icde-2027-rebuttal-0@ayanzadeh.com
+DTSTAMP:20261130T113529Z
+DTSTART:20270116T010000Z
+DTEND:20270116T010000Z
+SUMMARY:ICDE 2027: Author response
+DESCRIPTION:Not confirmed on the official page. https://icde2027.github.i
+ o/
+URL:https://icde2027.github.io/
+END:VEVENT
+BEGIN:VEVENT
+UID:icde-2027-notification-1@ayanzadeh.com
+DTSTAMP:20261130T113529Z
+DTSTART:20270211T010000Z
+DTEND:20270211T010000Z
+SUMMARY:ICDE 2027: Notification
+DESCRIPTION:Found on the official page. https://icde2027.github.io/
+URL:https://icde2027.github.io/
+END:VEVENT
+BEGIN:VEVENT
+UID:icdm-2027-paper-0@ayanzadeh.com
+DTSTAMP:20261130T113529Z
+DTSTART:20270607T115900Z
+DTEND:20270607T115900Z
+SUMMARY:ICDM 2027: Paper
+DESCRIPTION:Found on the official page. https://icdm2027-website.onrender
+ .com/
+URL:https://icdm2027-website.onrender.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:icdm-2027-notification-1@ayanzadeh.com
+DTSTAMP:20261130T113529Z
+DTSTART:20270817T115900Z
+DTEND:20270817T115900Z
+SUMMARY:ICDM 2027: Notification
+DESCRIPTION:Found on the official page. https://icdm2027-website.onrender
+ .com/
+URL:https://icdm2027-website.onrender.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:iclr-2027-rebuttal-0@ayanzadeh.com
+DTSTAMP:20261130T113529Z
+DTSTART:20261119T115900Z
+DTEND:20261119T115900Z
+SUMMARY:ICLR 2027: Author response
+DESCRIPTION:Found on the official page. https://iclr.cc/Conferences/2027
+URL:https://iclr.cc/Conferences/2027
+END:VEVENT
+BEGIN:VEVENT
+UID:iclr-2027-notification-1@ayanzadeh.com
+DTSTAMP:20261130T113529Z
+DTSTART:20261217T115900Z
+DTEND:20261217T115900Z
+SUMMARY:ICLR 2027: Notification
+DESCRIPTION:Found on the official page. https://iclr.cc/Conferences/2027
+URL:https://iclr.cc/Conferences/2027
+END:VEVENT
+BEGIN:VEVENT
+UID:icml-2027-abstract-0@ayanzadeh.com
+DTSTAMP:20261130T113529Z
+DTSTART:20270115T115900Z
+DTEND:20270115T115900Z
+SUMMARY:ICML 2027: Abstract
+DESCRIPTION:Found on the official page. https://icml.cc/Conferences/2027
+URL:https://icml.cc/Conferences/2027
+END:VEVENT
+BEGIN:VEVENT
+UID:icml-2027-paper-1@ayanzadeh.com
+DTSTAMP:20261130T113529Z
+DTSTART:20270123T115900Z
+DTEND:20270123T115900Z
+SUMMARY:ICML 2027: Paper
+DESCRIPTION:Found on the official page. https://icml.cc/Conferences/2027
+URL:https://icml.cc/Conferences/2027
+END:VEVENT
+BEGIN:VEVENT
+UID:icml-2027-notification-2@ayanzadeh.com
+DTSTAMP:20261130T113529Z
+DTSTART:20270504T115900Z
+DTEND:20270504T115900Z
+SUMMARY:ICML 2027: Notification
+DESCRIPTION:Found on the official page. https://icml.cc/Conferences/2027
+URL:https://icml.cc/Conferences/2027
+END:VEVENT
+BEGIN:VEVENT
+UID:icra-2027-notification-0@ayanzadeh.com
+DTSTAMP:20261130T113529Z
+DTSTART:20270201T115900Z
+DTEND:20270201T115900Z
+SUMMARY:ICRA 2027: Notification
+DESCRIPTION:Not confirmed on the official page. https://2027.ieee-icra.or
+ g/
+URL:https://2027.ieee-icra.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:ics-2027-abstract-0@ayanzadeh.com
+DTSTAMP:20261130T113529Z
+DTSTART:20261202T115900Z
+DTEND:20261202T115900Z
+SUMMARY:ICS 2027: Abstract
+DESCRIPTION:Found on the official page. https://klab-ai3.github.io/ics202
+ 7/
+URL:https://klab-ai3.github.io/ics2027/
+END:VEVENT
+BEGIN:VEVENT
+UID:ics-2027-paper-1@ayanzadeh.com
+DTSTAMP:20261130T113529Z
+DTSTART:20261208T115900Z
+DTEND:20261208T115900Z
+SUMMARY:ICS 2027: Paper
+DESCRIPTION:Found on the official page. https://klab-ai3.github.io/ics202
+ 7/
+URL:https://klab-ai3.github.io/ics2027/
+END:VEVENT
+BEGIN:VEVENT
+UID:ics-2027-notification-2@ayanzadeh.com
+DTSTAMP:20261130T113529Z
+DTSTART:20270313T115900Z
+DTEND:20270313T115900Z
+SUMMARY:ICS 2027: Notification
+DESCRIPTION:Found on the official page. https://klab-ai3.github.io/ics202
+ 7/
+URL:https://klab-ai3.github.io/ics2027/
+END:VEVENT
+BEGIN:VEVENT
+UID:icse-2027-notification-0@ayanzadeh.com
+DTSTAMP:20261130T113529Z
+DTSTART:20261219T115900Z
+DTEND:20261219T115900Z
+SUMMARY:ICSE 2027: Notification
+DESCRIPTION:Found on the official page. https://conf.researchr.org/home/i
+ cse-2027
+URL:https://conf.researchr.org/home/icse-2027
+END:VEVENT
+BEGIN:VEVENT
+UID:sp-2027-paper-0@ayanzadeh.com
+DTSTAMP:20261130T113529Z
+DTSTART:20261118T115900Z
+DTEND:20261118T115900Z
+SUMMARY:IEEE S&P 2027: Paper
+DESCRIPTION:Found on the official page. https://sp2027.ieee-security.org/
+ index.html
+URL:https://sp2027.ieee-security.org/index.html
+END:VEVENT
+BEGIN:VEVENT
+UID:sp-2027-rebuttal-1@ayanzadeh.com
+DTSTAMP:20261130T113529Z
+DTSTART:20270217T115900Z
+DTEND:20270217T115900Z
+SUMMARY:IEEE S&P 2027: Author response
+DESCRIPTION:Found on the official page. https://sp2027.ieee-security.org/
+ index.html
+URL:https://sp2027.ieee-security.org/index.html
+END:VEVENT
+BEGIN:VEVENT
+UID:sp-2027-notification-2@ayanzadeh.com
+DTSTAMP:20261130T113529Z
+DTSTART:20270306T115900Z
+DTEND:20270306T115900Z
+SUMMARY:IEEE S&P 2027: Notification
+DESCRIPTION:Found on the official page. https://sp2027.ieee-security.org/
+ index.html
+URL:https://sp2027.ieee-security.org/index.html
+END:VEVENT
+BEGIN:VEVENT
+UID:vr-2027-notification-0@ayanzadeh.com
+DTSTAMP:20261130T113529Z
+DTSTART:20270108T115900Z
+DTEND:20270108T115900Z
+SUMMARY:IEEE VR 2027: Notification
+DESCRIPTION:Found on the official page. https://ieeevr.org/2027/
+URL:https://ieeevr.org/2027/
+END:VEVENT
+BEGIN:VEVENT
+UID:ijcai-2027-abstract-0@ayanzadeh.com
+DTSTAMP:20261130T113529Z
+DTSTART:20270105T115900Z
+DTEND:20270105T115900Z
+SUMMARY:IJCAI 2027: Abstract
+DESCRIPTION:Found on the official page. https://2027.ijcai.org/
+URL:https://2027.ijcai.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:ijcai-2027-paper-1@ayanzadeh.com
+DTSTAMP:20261130T113529Z
+DTSTART:20270112T115900Z
+DTEND:20270112T115900Z
+SUMMARY:IJCAI 2027: Paper
+DESCRIPTION:Found on the official page. https://2027.ijcai.org/
+URL:https://2027.ijcai.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:ijcai-2027-rebuttal-2@ayanzadeh.com
+DTSTAMP:20261130T113529Z
+DTSTART:20270403T115900Z
+DTEND:20270403T115900Z
+SUMMARY:IJCAI 2027: Author response
+DESCRIPTION:Found on the official page. https://2027.ijcai.org/
+URL:https://2027.ijcai.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:ijcai-2027-notification-3@ayanzadeh.com
+DTSTAMP:20261130T113529Z
+DTSTART:20270422T115900Z
+DTEND:20270422T115900Z
+SUMMARY:IJCAI 2027: Notification
+DESCRIPTION:Found on the official page. https://2027.ijcai.org/
+URL:https://2027.ijcai.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:iros-2027-paper-0@ayanzadeh.com
+DTSTAMP:20261130T113529Z
+DTSTART:20270302T115900Z
+DTEND:20270302T115900Z
+SUMMARY:IROS 2027: Paper
+DESCRIPTION:Not confirmed on the official page. https://2027.ieee-iros.or
+ g/
+URL:https://2027.ieee-iros.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:isca-2027-paper-0@ayanzadeh.com
+DTSTAMP:20261130T113529Z
+DTSTART:20261117T115900Z
+DTEND:20261117T115900Z
+SUMMARY:ISCA 2027: Paper
+DESCRIPTION:Found on the official page. https://iscaconf.org/isca2027/
+URL:https://iscaconf.org/isca2027/
+END:VEVENT
+BEGIN:VEVENT
+UID:isca-2027-abstract-1@ayanzadeh.com
+DTSTAMP:20261130T113529Z
+DTSTART:20261207T115900Z
+DTEND:20261207T115900Z
+SUMMARY:ISCA 2027: Abstract
+DESCRIPTION:Found on the official page. https://iscaconf.org/isca2027/
+URL:https://iscaconf.org/isca2027/
+END:VEVENT
+BEGIN:VEVENT
+UID:isca-2027-paper-2@ayanzadeh.com
+DTSTAMP:20261130T113529Z
+DTSTART:20261214T115900Z
+DTEND:20261214T115900Z
+SUMMARY:ISCA 2027: Paper
+DESCRIPTION:Found on the official page. https://iscaconf.org/isca2027/
+URL:https://iscaconf.org/isca2027/
+END:VEVENT
+BEGIN:VEVENT
+UID:isca-2027-rebuttal-3@ayanzadeh.com
+DTSTAMP:20261130T113529Z
+DTSTART:20270227T115900Z
+DTEND:20270227T115900Z
+SUMMARY:ISCA 2027: Author response
+DESCRIPTION:Not confirmed on the official page. https://iscaconf.org/isca
+ 2027/
+URL:https://iscaconf.org/isca2027/
+END:VEVENT
+BEGIN:VEVENT
+UID:isca-2027-rebuttal-4@ayanzadeh.com
+DTSTAMP:20261130T113529Z
+DTSTART:20270309T115900Z
+DTEND:20270309T115900Z
+SUMMARY:ISCA 2027: Author response
+DESCRIPTION:Found on the official page. https://iscaconf.org/isca2027/
+URL:https://iscaconf.org/isca2027/
+END:VEVENT
+BEGIN:VEVENT
+UID:isca-2027-notification-5@ayanzadeh.com
+DTSTAMP:20261130T113529Z
+DTSTART:20270327T115900Z
+DTEND:20270327T115900Z
+SUMMARY:ISCA 2027: Notification
+DESCRIPTION:Found on the official page. https://iscaconf.org/isca2027/
+URL:https://iscaconf.org/isca2027/
+END:VEVENT
+BEGIN:VEVENT
+UID:isca-2027-notification-6@ayanzadeh.com
+DTSTAMP:20261130T113529Z
+DTSTART:20270327T115900Z
+DTEND:20270327T115900Z
+SUMMARY:ISCA 2027: Notification
+DESCRIPTION:Found on the official page. https://iscaconf.org/isca2027/
+URL:https://iscaconf.org/isca2027/
+END:VEVENT
+BEGIN:VEVENT
+UID:iui-2027-notification-0@ayanzadeh.com
+DTSTAMP:20261130T113529Z
+DTSTART:20261124T115900Z
+DTEND:20261124T115900Z
+SUMMARY:IUI 2027: Notification
+DESCRIPTION:Not confirmed on the official page. https://iui.hosting.acm.o
+ rg/2027/
+URL:https://iui.hosting.acm.org/2027/
+END:VEVENT
+BEGIN:VEVENT
+UID:kr-2027-abstract-0@ayanzadeh.com
+DTSTAMP:20261130T113529Z
+DTSTART:20270424T115900Z
+DTEND:20270424T115900Z
+SUMMARY:KR 2027: Abstract
+DESCRIPTION:Not confirmed on the official page. https://kr.org/KR2027/
+URL:https://kr.org/KR2027/
+END:VEVENT
+BEGIN:VEVENT
+UID:kr-2027-paper-1@ayanzadeh.com
+DTSTAMP:20261130T113529Z
+DTSTART:20270429T115900Z
+DTEND:20270429T115900Z
+SUMMARY:KR 2027: Paper
+DESCRIPTION:Not confirmed on the official page. https://kr.org/KR2027/
+URL:https://kr.org/KR2027/
+END:VEVENT
+BEGIN:VEVENT
+UID:kr-2027-rebuttal-2@ayanzadeh.com
+DTSTAMP:20261130T113529Z
+DTSTART:20270619T115900Z
+DTEND:20270619T115900Z
+SUMMARY:KR 2027: Author response
+DESCRIPTION:Not confirmed on the official page. https://kr.org/KR2027/
+URL:https://kr.org/KR2027/
+END:VEVENT
+BEGIN:VEVENT
+UID:kr-2027-notification-3@ayanzadeh.com
+DTSTAMP:20261130T113529Z
+DTSTART:20270701T115900Z
+DTEND:20270701T115900Z
+SUMMARY:KR 2027: Notification
+DESCRIPTION:Not confirmed on the official page. https://kr.org/KR2027/
+URL:https://kr.org/KR2027/
+END:VEVENT
+BEGIN:VEVENT
+UID:lics-2027-abstract-0@ayanzadeh.com
+DTSTAMP:20261130T113529Z
+DTSTART:20270115T115900Z
+DTEND:20270115T115900Z
+SUMMARY:LICS 2027: Abstract
+DESCRIPTION:Found on the official page. https://lics.siglog.org/lics27/
+URL:https://lics.siglog.org/lics27/
+END:VEVENT
+BEGIN:VEVENT
+UID:lics-2027-paper-1@ayanzadeh.com
+DTSTAMP:20261130T113529Z
+DTSTART:20270122T115900Z
+DTEND:20270122T115900Z
+SUMMARY:LICS 2027: Paper
+DESCRIPTION:Found on the official page. https://lics.siglog.org/lics27/
+URL:https://lics.siglog.org/lics27/
+END:VEVENT
+BEGIN:VEVENT
+UID:lics-2027-rebuttal-2@ayanzadeh.com
+DTSTAMP:20261130T113529Z
+DTSTART:20270329T115900Z
+DTEND:20270329T115900Z
+SUMMARY:LICS 2027: Author response
+DESCRIPTION:Found on the official page. https://lics.siglog.org/lics27/
+URL:https://lics.siglog.org/lics27/
+END:VEVENT
+BEGIN:VEVENT
+UID:lics-2027-notification-3@ayanzadeh.com
+DTSTAMP:20261130T113529Z
+DTSTART:20270416T115900Z
+DTEND:20270416T115900Z
+SUMMARY:LICS 2027: Notification
+DESCRIPTION:Found on the official page. https://lics.siglog.org/lics27/
+URL:https://lics.siglog.org/lics27/
+END:VEVENT
+BEGIN:VEVENT
+UID:middleware-2027-abstract-0@ayanzadeh.com
+DTSTAMP:20261130T113529Z
+DTSTART:20261128T115900Z
+DTEND:20261128T115900Z
+SUMMARY:Middleware 2027: Abstract
+DESCRIPTION:Found on the official page. https://middleware-conf.github.io
+ /2027/
+URL:https://middleware-conf.github.io/2027/
+END:VEVENT
+BEGIN:VEVENT
+UID:middleware-2027-paper-1@ayanzadeh.com
+DTSTAMP:20261130T113529Z
+DTSTART:20261205T115900Z
+DTEND:20261205T115900Z
+SUMMARY:Middleware 2027: Paper
+DESCRIPTION:Found on the official page. https://middleware-conf.github.io
+ /2027/
+URL:https://middleware-conf.github.io/2027/
+END:VEVENT
+BEGIN:VEVENT
+UID:middleware-2027-rebuttal-2@ayanzadeh.com
+DTSTAMP:20261130T113529Z
+DTSTART:20270308T115900Z
+DTEND:20270308T115900Z
+SUMMARY:Middleware 2027: Author response
+DESCRIPTION:Not confirmed on the official page. https://middleware-conf.g
+ ithub.io/2027/
+URL:https://middleware-conf.github.io/2027/
+END:VEVENT
+BEGIN:VEVENT
+UID:middleware-2027-abstract-3@ayanzadeh.com
+DTSTAMP:20261130T113529Z
+DTSTART:20270529T115900Z
+DTEND:20270529T115900Z
+SUMMARY:Middleware 2027: Abstract
+DESCRIPTION:Found on the official page. https://middleware-conf.github.io
+ /2027/
+URL:https://middleware-conf.github.io/2027/
+END:VEVENT
+BEGIN:VEVENT
+UID:middleware-2027-paper-4@ayanzadeh.com
+DTSTAMP:20261130T113529Z
+DTSTART:20270605T115900Z
+DTEND:20270605T115900Z
+SUMMARY:Middleware 2027: Paper
+DESCRIPTION:Found on the official page. https://middleware-conf.github.io
+ /2027/
+URL:https://middleware-conf.github.io/2027/
+END:VEVENT
+BEGIN:VEVENT
+UID:middleware-2027-rebuttal-5@ayanzadeh.com
+DTSTAMP:20261130T113529Z
+DTSTART:20270823T115900Z
+DTEND:20270823T115900Z
+SUMMARY:Middleware 2027: Author response
+DESCRIPTION:Not confirmed on the official page. https://middleware-conf.g
+ ithub.io/2027/
+URL:https://middleware-conf.github.io/2027/
+END:VEVENT
+BEGIN:VEVENT
+UID:mmsys-2027-abstract-0@ayanzadeh.com
+DTSTAMP:20261130T113529Z
+DTSTART:20261120T115900Z
+DTEND:20261120T115900Z
+SUMMARY:MMSys 2027: Abstract
+DESCRIPTION:Not confirmed on the official page. https://2027.acmmmsys.org
+URL:https://2027.acmmmsys.org
+END:VEVENT
+BEGIN:VEVENT
+UID:mmsys-2027-paper-1@ayanzadeh.com
+DTSTAMP:20261130T113529Z
+DTSTART:20261120T115900Z
+DTEND:20261120T115900Z
+SUMMARY:MMSys 2027: Paper
+DESCRIPTION:Not confirmed on the official page. https://2027.acmmmsys.org
+URL:https://2027.acmmmsys.org
+END:VEVENT
+BEGIN:VEVENT
+UID:mmsys-2027-notification-2@ayanzadeh.com
+DTSTAMP:20261130T113529Z
+DTSTART:20261223T115900Z
+DTEND:20261223T115900Z
+SUMMARY:MMSys 2027: Notification
+DESCRIPTION:Found on the official page. https://2027.acmmmsys.org
+URL:https://2027.acmmmsys.org
+END:VEVENT
+BEGIN:VEVENT
+UID:mobicom-2027-notification-0@ayanzadeh.com
+DTSTAMP:20261130T113529Z
+DTSTART:20261120T115900Z
+DTEND:20261120T115900Z
+SUMMARY:MobiCom 2027: Notification
+DESCRIPTION:Found on the official page. https://www.sigmobile.org/mobicom
+ /2027/
+URL:https://www.sigmobile.org/mobicom/2027/
+END:VEVENT
+BEGIN:VEVENT
+UID:mobisys-2027-abstract-0@ayanzadeh.com
+DTSTAMP:20261130T113529Z
+DTSTART:20261128T115900Z
+DTEND:20261128T115900Z
+SUMMARY:MobiSys 2027: Abstract
+DESCRIPTION:Found on the official page. https://www.sigmobile.org/mobisys
+ /2027/
+URL:https://www.sigmobile.org/mobisys/2027/
+END:VEVENT
+BEGIN:VEVENT
+UID:mobisys-2027-paper-1@ayanzadeh.com
+DTSTAMP:20261130T113529Z
+DTSTART:20261205T115900Z
+DTEND:20261205T115900Z
+SUMMARY:MobiSys 2027: Paper
+DESCRIPTION:Found on the official page. https://www.sigmobile.org/mobisys
+ /2027/
+URL:https://www.sigmobile.org/mobisys/2027/
+END:VEVENT
+BEGIN:VEVENT
+UID:mobisys-2027-rebuttal-2@ayanzadeh.com
+DTSTAMP:20261130T113529Z
+DTSTART:20270213T115900Z
+DTEND:20270213T115900Z
+SUMMARY:MobiSys 2027: Author response
+DESCRIPTION:Not confirmed on the official page. https://www.sigmobile.org
+ /mobisys/2027/
+URL:https://www.sigmobile.org/mobisys/2027/
+END:VEVENT
+BEGIN:VEVENT
+UID:mobisys-2027-notification-3@ayanzadeh.com
+DTSTAMP:20261130T113529Z
+DTSTART:20270307T115900Z
+DTEND:20270307T115900Z
+SUMMARY:MobiSys 2027: Notification
+DESCRIPTION:Found on the official page. https://www.sigmobile.org/mobisys
+ /2027/
+URL:https://www.sigmobile.org/mobisys/2027/
+END:VEVENT
+BEGIN:VEVENT
+UID:naacl-2027-rebuttal-0@ayanzadeh.com
+DTSTAMP:20261130T113529Z
+DTSTART:20261201T115900Z
+DTEND:20261201T115900Z
+SUMMARY:NAACL 2027: Author response
+DESCRIPTION:Not confirmed on the official page. https://2027.naacl.org/
+URL:https://2027.naacl.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:naacl-2027-paper-1@ayanzadeh.com
+DTSTAMP:20261130T113529Z
+DTSTART:20261224T115900Z
+DTEND:20261224T115900Z
+SUMMARY:NAACL 2027: Paper
+DESCRIPTION:Found on the official page. https://2027.naacl.org/
+URL:https://2027.naacl.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:naacl-2027-notification-2@ayanzadeh.com
+DTSTAMP:20261130T113529Z
+DTSTART:20270211T115900Z
+DTEND:20270211T115900Z
+SUMMARY:NAACL 2027: Notification
+DESCRIPTION:Found on the official page. https://2027.naacl.org/
+URL:https://2027.naacl.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:ndss-2027-rebuttal-0@ayanzadeh.com
+DTSTAMP:20261130T113529Z
+DTSTART:20261122T115900Z
+DTEND:20261122T115900Z
+SUMMARY:NDSS 2027: Author response
+DESCRIPTION:Not confirmed on the official page. https://www.ndss-symposiu
+ m.org/ndss2027/
+URL:https://www.ndss-symposium.org/ndss2027/
+END:VEVENT
+BEGIN:VEVENT
+UID:ndss-2027-notification-1@ayanzadeh.com
+DTSTAMP:20261130T113529Z
+DTSTART:20270126T115900Z
+DTEND:20270126T115900Z
+SUMMARY:NDSS 2027: Notification
+DESCRIPTION:Not confirmed on the official page. https://www.ndss-symposiu
+ m.org/ndss2027/
+URL:https://www.ndss-symposium.org/ndss2027/
+END:VEVENT
+BEGIN:VEVENT
+UID:oopsla-2027-rebuttal-0@ayanzadeh.com
+DTSTAMP:20261130T113529Z
+DTSTART:20261206T115900Z
+DTEND:20261206T115900Z
+SUMMARY:OOPSLA 2027: Author response
+DESCRIPTION:Found on the official page. https://2027.splashcon.org/track/
+ splashoopsla2027
+URL:https://2027.splashcon.org/track/splashoopsla2027
+END:VEVENT
+BEGIN:VEVENT
+UID:oopsla-2027-notification-1@ayanzadeh.com
+DTSTAMP:20261130T113529Z
+DTSTART:20270213T115900Z
+DTEND:20270213T115900Z
+SUMMARY:OOPSLA 2027: Notification
+DESCRIPTION:Found on the official page. https://2027.splashcon.org/track/
+ splashoopsla2027
+URL:https://2027.splashcon.org/track/splashoopsla2027
+END:VEVENT
+BEGIN:VEVENT
+UID:oopsla-2027-paper-2@ayanzadeh.com
+DTSTAMP:20261130T113529Z
+DTSTART:20270408T115900Z
+DTEND:20270408T115900Z
+SUMMARY:OOPSLA 2027: Paper
+DESCRIPTION:Found on the official page. https://2027.splashcon.org/track/
+ splashoopsla2027
+URL:https://2027.splashcon.org/track/splashoopsla2027
+END:VEVENT
+BEGIN:VEVENT
+UID:oopsla-2027-rebuttal-3@ayanzadeh.com
+DTSTAMP:20261130T113529Z
+DTSTART:20270620T115900Z
+DTEND:20270620T115900Z
+SUMMARY:OOPSLA 2027: Author response
+DESCRIPTION:Found on the official page. https://2027.splashcon.org/track/
+ splashoopsla2027
+URL:https://2027.splashcon.org/track/splashoopsla2027
+END:VEVENT
+BEGIN:VEVENT
+UID:oopsla-2027-notification-4@ayanzadeh.com
+DTSTAMP:20261130T113529Z
+DTSTART:20270814T115900Z
+DTEND:20270814T115900Z
+SUMMARY:OOPSLA 2027: Notification
+DESCRIPTION:Found on the official page. https://2027.splashcon.org/track/
+ splashoopsla2027
+URL:https://2027.splashcon.org/track/splashoopsla2027
+END:VEVENT
+BEGIN:VEVENT
+UID:osdi-2027-abstract-0@ayanzadeh.com
+DTSTAMP:20261130T113529Z
+DTSTART:20261201T225900Z
+DTEND:20261201T225900Z
+SUMMARY:OSDI 2027: Abstract
+DESCRIPTION:Found on the official page. https://www.usenix.org/conference
+ /osdi27
+URL:https://www.usenix.org/conference/osdi27
+END:VEVENT
+BEGIN:VEVENT
+UID:osdi-2027-paper-1@ayanzadeh.com
+DTSTAMP:20261130T113529Z
+DTSTART:20261208T225900Z
+DTEND:20261208T225900Z
+SUMMARY:OSDI 2027: Paper
+DESCRIPTION:Found on the official page. https://www.usenix.org/conference
+ /osdi27
+URL:https://www.usenix.org/conference/osdi27
+END:VEVENT
+BEGIN:VEVENT
+UID:percom-2027-rebuttal-0@ayanzadeh.com
+DTSTAMP:20261130T113529Z
+DTSTART:20261128T115900Z
+DTEND:20261128T115900Z
+SUMMARY:PerCom 2027: Author response
+DESCRIPTION:Not confirmed on the official page. https://percom.org/
+URL:https://percom.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:percom-2027-notification-1@ayanzadeh.com
+DTSTAMP:20261130T113529Z
+DTSTART:20261219T115900Z
+DTEND:20261219T115900Z
+SUMMARY:PerCom 2027: Notification
+DESCRIPTION:Not confirmed on the official page. https://percom.org/
+URL:https://percom.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:pldi-2027-rebuttal-0@ayanzadeh.com
+DTSTAMP:20261130T113529Z
+DTSTART:20270219T115900Z
+DTEND:20270219T115900Z
+SUMMARY:PLDI 2027: Author response
+DESCRIPTION:Found on the official page. https://pldi27.sigplan.org/
+URL:https://pldi27.sigplan.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:pldi-2027-notification-1@ayanzadeh.com
+DTSTAMP:20261130T113529Z
+DTSTART:20270402T115900Z
+DTEND:20270402T115900Z
+SUMMARY:PLDI 2027: Notification
+DESCRIPTION:Found on the official page. https://pldi27.sigplan.org/
+URL:https://pldi27.sigplan.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:pods-2027-abstract-0@ayanzadeh.com
+DTSTAMP:20261130T113529Z
+DTSTART:20261204T115900Z
+DTEND:20261204T115900Z
+SUMMARY:PODS 2027: Abstract
+DESCRIPTION:Found on the official page. https://2027.sigmod.org/
+URL:https://2027.sigmod.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:pods-2027-paper-1@ayanzadeh.com
+DTSTAMP:20261130T113529Z
+DTSTART:20261211T115900Z
+DTEND:20261211T115900Z
+SUMMARY:PODS 2027: Paper
+DESCRIPTION:Found on the official page. https://2027.sigmod.org/
+URL:https://2027.sigmod.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:pods-2027-rebuttal-2@ayanzadeh.com
+DTSTAMP:20261130T113529Z
+DTSTART:20270130T115900Z
+DTEND:20270130T115900Z
+SUMMARY:PODS 2027: Author response
+DESCRIPTION:Not confirmed on the official page. https://2027.sigmod.org/
+URL:https://2027.sigmod.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:pods-2027-notification-3@ayanzadeh.com
+DTSTAMP:20261130T113529Z
+DTSTART:20270302T115900Z
+DTEND:20270302T115900Z
+SUMMARY:PODS 2027: Notification
+DESCRIPTION:Found on the official page. https://2027.sigmod.org/
+URL:https://2027.sigmod.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:rss-2027-paper-0@ayanzadeh.com
+DTSTAMP:20261130T113529Z
+DTSTART:20261205T115900Z
+DTEND:20261205T115900Z
+SUMMARY:RSS 2027: Paper
+DESCRIPTION:Found on the official page. https://roboticsconference.org/
+URL:https://roboticsconference.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:rss-2027-rebuttal-1@ayanzadeh.com
+DTSTAMP:20261130T113529Z
+DTSTART:20270213T115900Z
+DTEND:20270213T115900Z
+SUMMARY:RSS 2027: Author response
+DESCRIPTION:Found on the official page. https://roboticsconference.org/
+URL:https://roboticsconference.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:rss-2027-notification-2@ayanzadeh.com
+DTSTAMP:20261130T113529Z
+DTSTART:20270501T115900Z
+DTEND:20270501T115900Z
+SUMMARY:RSS 2027: Notification
+DESCRIPTION:Found on the official page. https://roboticsconference.org/
+URL:https://roboticsconference.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:sigcomm-2027-paper-0@ayanzadeh.com
+DTSTAMP:20261130T113529Z
+DTSTART:20270203T115900Z
+DTEND:20270203T115900Z
+SUMMARY:SIGCOMM 2027: Paper
+DESCRIPTION:Found on the official page. https://conferences.sigcomm.org/s
+ igcomm/2027/
+URL:https://conferences.sigcomm.org/sigcomm/2027/
+END:VEVENT
+BEGIN:VEVENT
+UID:siggraph-2027-abstract-0@ayanzadeh.com
+DTSTAMP:20261130T113529Z
+DTSTART:20270121T220000Z
+DTEND:20270121T220000Z
+SUMMARY:SIGGRAPH 2027: Abstract
+DESCRIPTION:Not confirmed on the official page. https://s2027.siggraph.or
+ g/
+URL:https://s2027.siggraph.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:siggraph-2027-paper-1@ayanzadeh.com
+DTSTAMP:20261130T113529Z
+DTSTART:20270128T220000Z
+DTEND:20270128T220000Z
+SUMMARY:SIGGRAPH 2027: Paper
+DESCRIPTION:Not confirmed on the official page. https://s2027.siggraph.or
+ g/
+URL:https://s2027.siggraph.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:siggraph-2027-rebuttal-2@ayanzadeh.com
+DTSTAMP:20261130T113529Z
+DTSTART:20270315T220000Z
+DTEND:20270315T220000Z
+SUMMARY:SIGGRAPH 2027: Author response
+DESCRIPTION:Not confirmed on the official page. https://s2027.siggraph.or
+ g/
+URL:https://s2027.siggraph.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:sigir-2027-abstract-0@ayanzadeh.com
+DTSTAMP:20261130T113529Z
+DTSTART:20270115T115900Z
+DTEND:20270115T115900Z
+SUMMARY:SIGIR 2027: Abstract
+DESCRIPTION:Found on the official page. https://sigir2027.org/
+URL:https://sigir2027.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:sigir-2027-paper-1@ayanzadeh.com
+DTSTAMP:20261130T113529Z
+DTSTART:20270122T115900Z
+DTEND:20270122T115900Z
+SUMMARY:SIGIR 2027: Paper
+DESCRIPTION:Found on the official page. https://sigir2027.org/
+URL:https://sigir2027.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:sigir-2027-notification-2@ayanzadeh.com
+DTSTAMP:20261130T113529Z
+DTSTART:20270406T115900Z
+DTEND:20270406T115900Z
+SUMMARY:SIGIR 2027: Notification
+DESCRIPTION:Found on the official page. https://sigir2027.org/
+URL:https://sigir2027.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:sigmetrics-2027-abstract-0@ayanzadeh.com
+DTSTAMP:20261130T113529Z
+DTSTART:20270105T115900Z
+DTEND:20270105T115900Z
+SUMMARY:SIGMETRICS 2027: Abstract
+DESCRIPTION:Found on the official page. https://www.sigmetrics.org/sigmet
+ rics2027/
+URL:https://www.sigmetrics.org/sigmetrics2027/
+END:VEVENT
+BEGIN:VEVENT
+UID:sigmetrics-2027-paper-1@ayanzadeh.com
+DTSTAMP:20261130T113529Z
+DTSTART:20270112T115900Z
+DTEND:20270112T115900Z
+SUMMARY:SIGMETRICS 2027: Paper
+DESCRIPTION:Found on the official page. https://www.sigmetrics.org/sigmet
+ rics2027/
+URL:https://www.sigmetrics.org/sigmetrics2027/
+END:VEVENT
+BEGIN:VEVENT
+UID:sigmod-2027-notification-0@ayanzadeh.com
+DTSTAMP:20261130T113529Z
+DTSTART:20261213T115900Z
+DTEND:20261213T115900Z
+SUMMARY:SIGMOD 2027: Notification
+DESCRIPTION:Found on the official page. https://2027.sigmod.org/
+URL:https://2027.sigmod.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:sigmod-2027-rebuttal-1@ayanzadeh.com
+DTSTAMP:20261130T113529Z
+DTSTART:20261218T115900Z
+DTEND:20261218T115900Z
+SUMMARY:SIGMOD 2027: Author response
+DESCRIPTION:Not confirmed on the official page. https://2027.sigmod.org/
+URL:https://2027.sigmod.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:sigmod-2027-notification-2@ayanzadeh.com
+DTSTAMP:20261130T113529Z
+DTSTART:20270313T115900Z
+DTEND:20270313T115900Z
+SUMMARY:SIGMOD 2027: Notification
+DESCRIPTION:Found on the official page. https://2027.sigmod.org/
+URL:https://2027.sigmod.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:socg-2027-paper-0@ayanzadeh.com
+DTSTAMP:20261130T113529Z
+DTSTART:20261203T115900Z
+DTEND:20261203T115900Z
+SUMMARY:SoCG 2027: Paper
+DESCRIPTION:Not confirmed on the official page. https://cgweek27.computat
+ ional-geometry.org/
+URL:https://cgweek27.computational-geometry.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:socg-2027-notification-1@ayanzadeh.com
+DTSTAMP:20261130T113529Z
+DTSTART:20270206T115900Z
+DTEND:20270206T115900Z
+SUMMARY:SoCG 2027: Notification
+DESCRIPTION:Not confirmed on the official page. https://cgweek27.computat
+ ional-geometry.org/
+URL:https://cgweek27.computational-geometry.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:stoc-2027-notification-0@ayanzadeh.com
+DTSTAMP:20261130T113529Z
+DTSTART:20270202T115900Z
+DTEND:20270202T115900Z
+SUMMARY:STOC 2027: Notification
+DESCRIPTION:Found on the official page. https://acm-stoc.org/stoc2027/
+URL:https://acm-stoc.org/stoc2027/
+END:VEVENT
+BEGIN:VEVENT
+UID:www-2027-rebuttal-0@ayanzadeh.com
+DTSTAMP:20261130T113529Z
+DTSTART:20261221T115900Z
+DTEND:20261221T115900Z
+SUMMARY:The Web Conference 2027: Author response
+DESCRIPTION:Found on the official page. https://www2027.thewebconf.org/
+URL:https://www2027.thewebconf.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:www-2027-notification-1@ayanzadeh.com
+DTSTAMP:20261130T113529Z
+DTSTART:20270105T115900Z
+DTEND:20270105T115900Z
+SUMMARY:The Web Conference 2027: Notification
+DESCRIPTION:Found on the official page. https://www2027.thewebconf.org/
+URL:https://www2027.thewebconf.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:uist-2027-abstract-0@ayanzadeh.com
+DTSTAMP:20261130T113529Z
+DTSTART:20270401T115900Z
+DTEND:20270401T115900Z
+SUMMARY:UIST 2027: Abstract
+DESCRIPTION:Not confirmed on the official page. https://uist.acm.org/2027
+ /
+URL:https://uist.acm.org/2027/
+END:VEVENT
+BEGIN:VEVENT
+UID:uist-2027-paper-1@ayanzadeh.com
+DTSTAMP:20261130T113529Z
+DTSTART:20270408T115900Z
+DTEND:20270408T115900Z
+SUMMARY:UIST 2027: Paper
+DESCRIPTION:Not confirmed on the official page. https://uist.acm.org/2027
+ /
+URL:https://uist.acm.org/2027/
+END:VEVENT
+BEGIN:VEVENT
+UID:usenix-security-2027-notification-0@ayanzadeh.com
+DTSTAMP:20261130T113529Z
+DTSTART:20261204T115900Z
+DTEND:20261204T115900Z
+SUMMARY:USENIX Security 2027: Notification
+DESCRIPTION:Found on the official page. https://www.usenix.org/conference
+ /usenixsecurity27
+URL:https://www.usenix.org/conference/usenixsecurity27
+END:VEVENT
+BEGIN:VEVENT
+UID:usenix-security-2027-abstract-1@ayanzadeh.com
+DTSTAMP:20261130T113529Z
+DTSTART:20270120T115900Z
+DTEND:20270120T115900Z
+SUMMARY:USENIX Security 2027: Abstract
+DESCRIPTION:Found on the official page. https://www.usenix.org/conference
+ /usenixsecurity27
+URL:https://www.usenix.org/conference/usenixsecurity27
+END:VEVENT
+BEGIN:VEVENT
+UID:usenix-security-2027-paper-2@ayanzadeh.com
+DTSTAMP:20261130T113529Z
+DTSTART:20270127T115900Z
+DTEND:20270127T115900Z
+SUMMARY:USENIX Security 2027: Paper
+DESCRIPTION:Found on the official page. https://www.usenix.org/conference
+ /usenixsecurity27
+URL:https://www.usenix.org/conference/usenixsecurity27
+END:VEVENT
+BEGIN:VEVENT
+UID:usenix-security-2027-rebuttal-3@ayanzadeh.com
+DTSTAMP:20261130T113529Z
+DTSTART:20270416T115900Z
+DTEND:20270416T115900Z
+SUMMARY:USENIX Security 2027: Author response
+DESCRIPTION:Not confirmed on the official page. https://www.usenix.org/co
+ nference/usenixsecurity27
+URL:https://www.usenix.org/conference/usenixsecurity27
+END:VEVENT
+BEGIN:VEVENT
+UID:usenix-security-2027-notification-4@ayanzadeh.com
+DTSTAMP:20261130T113529Z
+DTSTART:20270507T115900Z
+DTEND:20270507T115900Z
+SUMMARY:USENIX Security 2027: Notification
+DESCRIPTION:Found on the official page. https://www.usenix.org/conference
+ /usenixsecurity27
+URL:https://www.usenix.org/conference/usenixsecurity27
+END:VEVENT
+BEGIN:VEVENT
+UID:vldb-2027-abstract-0@ayanzadeh.com
+DTSTAMP:20261130T113529Z
+DTSTART:20261126T010000Z
+DTEND:20261126T010000Z
+SUMMARY:VLDB 2027: Abstract
+DESCRIPTION:Not confirmed on the official page. https://www.vldb.org/2027
+ /
+URL:https://www.vldb.org/2027/
+END:VEVENT
+BEGIN:VEVENT
+UID:vldb-2027-paper-1@ayanzadeh.com
+DTSTAMP:20261130T113529Z
+DTSTART:20261202T010000Z
+DTEND:20261202T010000Z
+SUMMARY:VLDB 2027: Paper
+DESCRIPTION:Not confirmed on the official page. https://www.vldb.org/2027
+ /
+URL:https://www.vldb.org/2027/
+END:VEVENT
+BEGIN:VEVENT
+UID:vldb-2027-abstract-2@ayanzadeh.com
+DTSTAMP:20261130T113529Z
+DTSTART:20261226T010000Z
+DTEND:20261226T010000Z
+SUMMARY:VLDB 2027: Abstract
+DESCRIPTION:Not confirmed on the official page. https://www.vldb.org/2027
+ /
+URL:https://www.vldb.org/2027/
+END:VEVENT
+BEGIN:VEVENT
+UID:vldb-2027-paper-3@ayanzadeh.com
+DTSTAMP:20261130T113529Z
+DTSTART:20270102T010000Z
+DTEND:20270102T010000Z
+SUMMARY:VLDB 2027: Paper
+DESCRIPTION:Not confirmed on the official page. https://www.vldb.org/2027
+ /
+URL:https://www.vldb.org/2027/
+END:VEVENT
+BEGIN:VEVENT
+UID:vldb-2027-abstract-4@ayanzadeh.com
+DTSTAMP:20261130T113529Z
+DTSTART:20270126T010000Z
+DTEND:20270126T010000Z
+SUMMARY:VLDB 2027: Abstract
+DESCRIPTION:Not confirmed on the official page. https://www.vldb.org/2027
+ /
+URL:https://www.vldb.org/2027/
+END:VEVENT
+BEGIN:VEVENT
+UID:vldb-2027-paper-5@ayanzadeh.com
+DTSTAMP:20261130T113529Z
+DTSTART:20270202T010000Z
+DTEND:20270202T010000Z
+SUMMARY:VLDB 2027: Paper
+DESCRIPTION:Not confirmed on the official page. https://www.vldb.org/2027
+ /
+URL:https://www.vldb.org/2027/
+END:VEVENT
+BEGIN:VEVENT
+UID:vldb-2027-abstract-6@ayanzadeh.com
+DTSTAMP:20261130T113529Z
+DTSTART:20270226T010000Z
+DTEND:20270226T010000Z
+SUMMARY:VLDB 2027: Abstract
+DESCRIPTION:Not confirmed on the official page. https://www.vldb.org/2027
+ /
+URL:https://www.vldb.org/2027/
+END:VEVENT
+BEGIN:VEVENT
+UID:vldb-2027-paper-7@ayanzadeh.com
+DTSTAMP:20261130T113529Z
+DTSTART:20270302T010000Z
+DTEND:20270302T010000Z
+SUMMARY:VLDB 2027: Paper
+DESCRIPTION:Found on the official page. https://www.vldb.org/2027/
+URL:https://www.vldb.org/2027/
+END:VEVENT
+BEGIN:VEVENT
+UID:wsdm-2027-paper-0@ayanzadeh.com
+DTSTAMP:20261130T113529Z
+DTSTART:20261118T115900Z
+DTEND:20261118T115900Z
+SUMMARY:WSDM 2027: Paper
+DESCRIPTION:Not confirmed on the official page. https://wsdm-conference.o
+ rg/2027/
+URL:https://wsdm-conference.org/2027/
+END:VEVENT
+BEGIN:VEVENT
+UID:wsdm-2027-notification-1@ayanzadeh.com
+DTSTAMP:20261130T113529Z
+DTSTART:20261219T115900Z
+DTEND:20261219T115900Z
+SUMMARY:WSDM 2027: Notification
+DESCRIPTION:Not confirmed on the official page. https://wsdm-conference.o
+ rg/2027/
+URL:https://wsdm-conference.org/2027/
+END:VEVENT
+END:VCALENDAR
