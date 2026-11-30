@@ -49,17 +49,20 @@ icaps	ICAPS	ai	conference	A*	A*	A*	A*	A*	B	58	stored
 iccv	ICCV	vision	conference	A*	A*	A*	A*	A*	A	57	stored
 icde	ICDE	data	conference	A*	A*	A*	A*	A*	A	35	live
 icdm	ICDM	data	conference	A*	A*	A*	A*	A*	B	36	live
+icfp	ICFP	plse	conference	A*	A*	A	A	A	B	28	stored
 iclr	ICLR	ml	conference	-	-	A*	A*	A*	A	57	stored
 icml	ICML	ml	conference	A*	A*	A*	A*	A*	A	57	stored
 icra	ICRA	robotics	conference	B	B	B (needs review)	A*	A*	B	58	live
 ics	ICS	systems	conference	A	A	A	A	A	B	7	stored
 icse	ICSE	plse	conference	A*	A*	A*	A*	A*	A	27	stored
 ijcai	IJCAI	ai	conference	A*	A*	A*	A*	A*	B	58	live
+imc	IMC	networks	conference	A	A	A	A	A	B	14	stored
 imwut	IMWUT	hci	journal	-	-	-	-	-	-	-	stored
 infocom	INFOCOM	networks	conference	A*	A*	A*	A*	A*	A	13	live
 iros	IROS	robotics	conference	A	A	A	A	A	C	59	stored
 isca	ISCA	systems	conference	A*	A*	A*	A*	A*	A	5	stored
 ismar	ISMAR	graphics	conference	A*	A*	A*	A*	A*	B	48	live
+issta	ISSTA	plse	conference	A	A	A	A	A	A	27	stored
 iui	IUI	hci	conference	A	A	A	A	A	B	65	live
 kdd	KDD	data	conference	A*	A*	A*	A*	A*	A	35	stored
 kr	KR	ai	conference	A*	A*	A*	A*	A*	B	58	live
@@ -76,6 +79,7 @@ neurips	NeurIPS	ml	conference	A*	A*	A*	A*	A*	A	57	stored
 oopsla	OOPSLA	plse	conference	A*	A*	A	A	A	A	27	stored
 osdi	OSDI	systems	conference	A*	A*	A*	A*	A*	A	27	stored
 percom	PerCom	networks	conference	A*	A*	A*	A*	A*	B	65	live
+pets	PETS	security	conference	B	B	A	A	A	C	23	stored
 pldi	PLDI	plse	conference	A*	A*	A*	A*	A*	A	27	live
 podc	PODC	theory	conference	A*	A*	A*	A*	A*	B	6	live
 pods	PODS	data	conference	A*	A*	A*	A*	A*	B	36	live
