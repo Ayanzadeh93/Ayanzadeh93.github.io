@@ -1,0 +1,21 @@
+{
+  "name": "esop-conference-skills",
+  "version": "0.1.0",
+  "description": "Conference skills for ESOP.",
+  "skills": [
+    "./skills/esop-topic-selection",
+    "./skills/esop-workflow",
+    "./skills/esop-writing-style",
+    "./skills/esop-related-work",
+    "./skills/esop-experiments",
+    "./skills/esop-reproducibility",
+    "./skills/esop-supplementary",
+    "./skills/esop-artifact",
+    "./skills/esop-submission",
+    "./skills/esop-review-process",
+    "./skills/esop-author-response",
+    "./skills/esop-camera-ready",
+    "./skills/esop-oral",
+    "./skills/esop-poster"
+  ]
+}

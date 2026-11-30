@@ -1,0 +1,21 @@
+{
+  "name": "eurosys-conference-skills",
+  "version": "0.1.0",
+  "description": "Conference skills for EuroSys.",
+  "skills": [
+    "./skills/eurosys-topic-selection",
+    "./skills/eurosys-workflow",
+    "./skills/eurosys-writing-style",
+    "./skills/eurosys-related-work",
+    "./skills/eurosys-experiments",
+    "./skills/eurosys-reproducibility",
+    "./skills/eurosys-supplementary",
+    "./skills/eurosys-artifact",
+    "./skills/eurosys-submission",
+    "./skills/eurosys-review-process",
+    "./skills/eurosys-author-response",
+    "./skills/eurosys-camera-ready",
+    "./skills/eurosys-oral",
+    "./skills/eurosys-poster"
+  ]
+}

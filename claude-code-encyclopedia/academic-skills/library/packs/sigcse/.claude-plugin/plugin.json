@@ -1,0 +1,21 @@
+{
+  "name": "sigcse-conference-skills",
+  "version": "0.1.0",
+  "description": "Conference skills for SIGCSE.",
+  "skills": [
+    "./skills/sigcse-topic-selection",
+    "./skills/sigcse-workflow",
+    "./skills/sigcse-writing-style",
+    "./skills/sigcse-related-work",
+    "./skills/sigcse-experiments",
+    "./skills/sigcse-reproducibility",
+    "./skills/sigcse-supplementary",
+    "./skills/sigcse-artifact",
+    "./skills/sigcse-submission",
+    "./skills/sigcse-review-process",
+    "./skills/sigcse-author-response",
+    "./skills/sigcse-camera-ready",
+    "./skills/sigcse-oral",
+    "./skills/sigcse-poster"
+  ]
+}
