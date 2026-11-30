@@ -276,11 +276,11 @@ const tests = {
     async 'encyclopedia: venues are found and do not swamp commands'() {
         const page = await open('/claude-code-encyclopedia/'); await page.waitForFunction(() => !document.querySelector('[data-fam="sk"]').disabled && !document.querySelector('[data-fam="gh"]').disabled);
         const rows = async (q) => { await page.fill('#q', q); await page.waitForTimeout(160); return page.$$eval('#results .row', (n) => n.map((x) => x.id)); };
-        for (const q of ['review', 'plan', 'commit', 'workflow', 'submit', 'template', 'release', 'auth', 'format', 'checklist', 'schedule', 'artifact', 'search', 'text', 'gh pr'])
+        for (const q of ['review', 'plan', 'commit', 'workflow', 'submit', 'template', 'release', 'auth', 'format', 'checklist', 'schedule', 'artifact', 'search', 'text', 'gh pr', 'fast', 'date', 'fast mode', 'middleware'])
             ok((await rows(q)).filter((id) => id.startsWith('sk-') && !id.startsWith('sk-shared')).length <= 4, `${q}: venues stay out of it`);
         for (const [q, id] of [['cvpr', 'sk-cvpr'], ['CHI', 'sk-chi'], ['micro', 'sk-micro'], ['acl', 'sk-acl'], ['ieee s&p', 'sk-sp'], ['nips', 'sk-neurips'], ['cvpr rebuttal', 'sk-cvpr'], ['the web conference', 'sk-www'], ['cvpr 2026', 'sk-cvpr']])
             same((await rows(q))[0], id, q);
-        for (const [q, n] of [['core a*', 62], ['core a', 22], ['core b', 0], ['ccf a', 48], ['ccf b', 25], ['ccf c', 6], ['A*', 62], ['core:A* security', 6]])
+        for (const [q, n] of [['core a*', 62], ['core a', 29], ['core b', 0], ['ccf a', 49], ['ccf b', 30], ['ccf c', 7], ['A*', 62], ['core:A* security', 6]])
             same((await rows(q)).filter((id) => id.startsWith('sk-')).length, n, q);
         ok((await rows('计算')).length === 0 && await page.$('#results .empty a[href^="academic-skills/?q="]'), 'the empty page points at the finder');
         await done(page, 'encyclopedia');

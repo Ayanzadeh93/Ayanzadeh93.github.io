@@ -6,8 +6,10 @@ id	name	area	kind	2018	2020	2021	2023	2026	ccf	ccf_page	length
 aaai	AAAI	ai	conference	A*	A*	A*	A*	A*	A	57	stored
 acl	ACL	nlp	conference	A*	A*	A*	A*	A*	A	57	stored
 acmmm	ACM Multimedia	vision	conference	A*	A*	A*	A*	A*	A	47	stored
+acsac	ACSAC	security	conference	A	National: usa	National: usa	A	A	B	21	stored
 arr	ARR	nlp	process	-	-	-	-	-	-	-	stored
 ase	ASE	plse	conference	A	A	A*	A*	A*	A	27	stored
+asiaccs	AsiaCCS	security	conference	B	B	A	A	A	C	22	stored
 asplos	ASPLOS	systems	conference	A*	A*	A*	A*	A*	A	5	stored
 assets	ASSETS	hci	conference	-	-	A	A	A	C	66	stored
 bmvc	BMVC	vision	conference	-	-	-	A	A	C	59	live
@@ -15,6 +17,7 @@ cav	CAV	plse	conference	A*	A*	A*	A*	A*	A	41	stored
 ccs	CCS	security	conference	A*	A*	A*	A*	A*	A	20	live
 chi	CHI	hci	conference	A*	A*	A*	A*	A*	A	64	stored
 chi-access	CHI accessibility	hci	subset	-	-	-	-	-	-	-	live
+cidr	CIDR	data	conference	A	A	A	A	A	B	36	stored
 cikm	CIKM	data	conference	A	A	A	A	A	B	36	stored
 colt	COLT	ml	conference	A*	A*	A*	A*	A*	B	58	stored
 conext	CoNEXT	networks	conference	A	A	A	A	A	B	14	stored
@@ -23,6 +26,7 @@ crypto	CRYPTO	security	conference	A*	A*	A*	A*	A*	A	20	live
 cscw	CSCW	hci	conference	A	A	A	A	A	A	64	live
 cvpr	CVPR	vision	conference	A*	A*	A*	A*	A*	A	57	stored
 dac	DAC	systems	conference	A	-	-	TBR	A*	A	5	live
+date	DATE	systems	conference	B	B	B	B	A	B	6	stored
 dis	DIS	hci	conference	B	B	A	A	A	C	66	live
 eacl	EACL	nlp	conference	A	A	A	A	A	-	-	stored
 ec	EC	theory	conference	A*	A*	A*	A*	A*	-	-	stored
@@ -30,6 +34,7 @@ eccv	ECCV	vision	conference	A	A	A*	A*	A*	B	58	stored
 emnlp	EMNLP	nlp	conference	A	A	A	A*	A*	B	58	stored
 eurocrypt	Eurocrypt	security	conference	A*	A*	A*	A*	A*	A	20	stored
 facct	FAccT	hci	conference	-	-	-	-	-	-	-	stored
+fast	FAST	systems	conference	A	A	A	A	A	A	5	stored
 focs	FOCS	theory	conference	A*	A*	A*	A*	A*	A	41	stored
 fpga	FPGA	systems	conference	-	-	-	TBR	A	B	6	stored
 fse	FSE	plse	conference	A*	A*	A*	A*	A*	A	27	live
@@ -58,6 +63,7 @@ kr	KR	ai	conference	A*	A*	A*	A*	A*	B	58	live
 lics	LICS	theory	conference	A*	A*	A*	A*	A*	A	41	live
 miccai	MICCAI	vision	conference	A	A	A	A	A	B	71	stored
 micro	MICRO	systems	conference	A	-	-	TBR	A*	A	5	live
+middleware	Middleware	systems	conference	A	A	A	A	A	B	29	stored
 mmsys	MMSys	vision	conference	-	-	-	-	A	-	-	stored
 mobicom	MobiCom	networks	conference	A*	A*	A*	A*	A*	A	13	live
 mobisys	MobiSys	networks	conference	B	B	B	A	A	B	14	stored
@@ -71,7 +77,7 @@ pldi	PLDI	plse	conference	A*	A*	A*	A*	A*	A	27	live
 podc	PODC	theory	conference	A*	A*	A*	A*	A*	B	6	live
 pods	PODS	data	conference	A*	A*	A*	A*	A*	B	36	live
 popl	POPL	plse	conference	A*	A*	A*	A*	A*	A	27	live
-recsys	RecSys	data	conference	B	B	A	A	A	B	36	live
+recsys	RecSys	data	conference	B	B	A	A	A	B	36	stored
 rss	RSS	robotics	conference	A*	-	-	TBR	-	-	-	stored
 sigcomm	SIGCOMM	networks	conference	A*	A*	A*	A*	A*	A	13	live
 siggraph	SIGGRAPH	graphics	conference	A*	A*	A*	A*	A*	A	47	stored
@@ -86,6 +92,7 @@ sosp	SOSP	systems	conference	A*	A*	A*	A*	A*	A	27	live
 sp	IEEE S&P	security	conference	A*	A*	A*	A*	A*	A	20	live
 stoc	STOC	theory	conference	A*	A*	A*	A*	A*	A	41	live
 taccess	TACCESS	hci	journal	-	-	-	-	-	-	-	live
+uai	UAI	ai	conference	A*	A*	A	A	A	B	58	stored
 uist	UIST	hci	conference	A	A	A*	A*	A*	A	64	live
 usenix-security	USENIX Security	security	conference	A*	A*	A*	A*	A*	A	20	live
 vis	IEEE VIS	graphics	conference	A	A	A	A	A	A	47	stored
