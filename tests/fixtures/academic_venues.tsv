@@ -33,7 +33,7 @@ ec	EC	theory	conference	A*	A*	A*	A*	A*	-	-	stored
 eccv	ECCV	vision	conference	A	A	A*	A*	A*	B	58	stored
 ecoop	ECOOP	plse	conference	A	A	A	A	A	B	28	stored
 emnlp	EMNLP	nlp	conference	A	A	A	A*	A*	B	58	stored
-esop	ESOP	plse	conference	A	A	A	A	A	-	-	live
+esop	ESOP	plse	conference	A	A	A	A	A	-	-	stored
 eurocrypt	Eurocrypt	security	conference	A*	A*	A*	A*	A*	A	20	stored
 eurosys	EuroSys	systems	conference	A	A	A	A	A	A	5	stored
 facct	FAccT	hci	conference	-	-	-	-	-	-	-	stored
