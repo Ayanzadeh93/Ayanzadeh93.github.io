@@ -90,6 +90,9 @@ No pack in this repository is CORE B yet. The B list is large, and it is not sta
 | DATE | [date](../date/) |
 | DIS | [dis](../dis/) |
 | EACL | [eacl](../eacl/) |
+| ECOOP | [ecoop](../ecoop/) |
+| ESOP | [esop](../esop/) |
+| EuroSys | [eurosys](../eurosys/) |
 | FAST | [fast](../fast/) |
 | FPGA | [fpga](../fpga/) |
 | HPDC | [hpdc](../hpdc/) |
@@ -104,6 +107,7 @@ No pack in this repository is CORE B yet. The B list is large, and it is not sta
 | OOPSLA | [oopsla](../oopsla/) |
 | IEEE VIS | [vis](../vis/) |
 | RecSys | [recsys](../recsys/) |
+| SIGCSE | [sigcse](../sigcse/) |
 | SIGSPATIAL | [sigspatial](../sigspatial/) |
 | UAI | [uai](../uai/) |
 | WACV | [wacv](../wacv/) |

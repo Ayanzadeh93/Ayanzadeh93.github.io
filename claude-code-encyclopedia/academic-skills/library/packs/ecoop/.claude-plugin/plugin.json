@@ -1,0 +1,21 @@
+{
+  "name": "ecoop-conference-skills",
+  "version": "0.1.0",
+  "description": "Conference skills for ECOOP.",
+  "skills": [
+    "./skills/ecoop-topic-selection",
+    "./skills/ecoop-workflow",
+    "./skills/ecoop-writing-style",
+    "./skills/ecoop-related-work",
+    "./skills/ecoop-experiments",
+    "./skills/ecoop-reproducibility",
+    "./skills/ecoop-supplementary",
+    "./skills/ecoop-artifact",
+    "./skills/ecoop-submission",
+    "./skills/ecoop-review-process",
+    "./skills/ecoop-author-response",
+    "./skills/ecoop-camera-ready",
+    "./skills/ecoop-oral",
+    "./skills/ecoop-poster"
+  ]
+}

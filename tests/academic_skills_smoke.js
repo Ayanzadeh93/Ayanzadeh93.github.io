@@ -232,7 +232,7 @@ const tests = {
         page = await open(HOME + '?q=cvpr', {}, (p) => p.route(PART, (r) => r.abort()));
         await page.waitForSelector('.empty .btn');
         same([await page.text('#live'), await page.$$eval('a[data-v]', (n) => n.filter((a) => a.getAttribute('href').startsWith('venues/')).length)],
-            ['The library could not be loaded', 100], 'a part is missing: the message, and the venue table still links');
+            ['The library could not be loaded', 104], 'a part is missing: the message, and the venue table still links');
         await done(page, 'part missing');
 
         /* The old part comes from a browser's cache, so only the first answer for each URL is wrong. */
@@ -350,7 +350,7 @@ const tests = {
             ok((await rows(q)).filter((id) => id.startsWith('sk-') && !id.startsWith('sk-shared')).length <= 4, `${q}: venues stay out of it`);
         for (const [q, id] of [['cvpr', 'sk-cvpr'], ['CHI', 'sk-chi'], ['micro', 'sk-micro'], ['acl', 'sk-acl'], ['ieee s&p', 'sk-sp'], ['nips', 'sk-neurips'], ['cvpr rebuttal', 'sk-cvpr'], ['the web conference', 'sk-www'], ['cvpr 2026', 'sk-cvpr']])
             same((await rows(q))[0], id, q);
-        for (const [q, n] of [['core a*', 62], ['core a', 29], ['core b', 0], ['ccf a', 49], ['ccf b', 30], ['ccf c', 7], ['A*', 62], ['core:A* security', 6]])
+        for (const [q, n] of [['core a*', 62], ['core a', 33], ['core b', 0], ['ccf a', 50], ['ccf b', 31], ['ccf c', 7], ['A*', 62], ['core:A* security', 6]])
             same((await rows(q)).filter((id) => id.startsWith('sk-')).length, n, q);
         ok((await rows('计算')).length === 0 && await page.$('#results .empty a[href^="academic-skills/?q="]'), 'the empty page points at the finder');
         await done(page, 'encyclopedia');
