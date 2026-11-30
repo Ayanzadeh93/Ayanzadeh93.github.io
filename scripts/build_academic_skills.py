@@ -12,7 +12,8 @@ Inputs, under claude-code-encyclopedia/academic-skills/:
     data/stages.json        hand-kept: the paper stages and the words people search for
 
 Outputs:
-    data/index.json         what the finder loads
+    data/index.json         what the finder loads first: everything but the venues and the skills
+    data/index-N.json       the venues and the skills, in parts of at most PART bytes
     data/encyclopedia.json  the short venue list the encyclopedia page loads
     data/SOURCE.json        which upstream commit the library is, and its checksum
     index.html              the regions between <!-- build:NAME --> markers
@@ -42,6 +43,7 @@ SITE = "https://www.ayanzadeh.com"
 URL = f"{SITE}/claude-code-encyclopedia/academic-skills/"
 UPSTREAM = "https://github.com/Ayanzadeh93/awesome-academic-skills"
 SKIP_UPSTREAM = (".github/",)
+PART = 160 * 1024
 SAFE_ID = re.compile(r"[a-z0-9-]+")
 SAFE_PATH = re.compile(r"[a-z0-9-]+(?:/[a-z0-9-]+)*")
 # Files an operating system leaves behind. Git ignores them, so the mirror does too.
@@ -560,6 +562,26 @@ def render_sitemap(index: dict, existing: str) -> str:
             + "\n".join(kept) + "\n</urlset>\n")
 
 
+def split(index: dict) -> tuple[dict, list[dict]]:
+    """The finder loads the venues and skills in parts, so no one file grows with the library.
+
+    Concatenating the parts gives both lists back in order (joinIndex in assets/load.js). Every part carries the id of
+    the index it was cut from, so the finder can tell when a browser or a half-finished deploy hands it a mixture.
+    """
+    digest = hashlib.sha256(dump(index).encode("utf-8")).hexdigest()[:12]
+    units = [("venues", v) for v in index["venues"]] + [("skills", r) for r in index["skills"]]
+    parts, size = [], PART
+    for key, item in units:
+        cost = len(dump(item).encode("utf-8"))  # dump's newline stands for the comma
+        if size + cost > PART - 64:  # 64: the part's own brackets, keys and id
+            parts.append({"id": digest, "venues": [], "skills": []})
+            size = 0
+        parts[-1][key].append(item)
+        size += cost
+    head = {k: v for k, v in index.items() if k not in ("venues", "skills")}
+    return {"id": digest, "parts": len(parts), **head}, parts
+
+
 def region(page: str, name: str, body: str) -> str:
     pattern = re.compile(rf"(<!-- build:{name} -->\n).*?([ \t]*<!-- /build:{name} -->)", re.S)
     if not pattern.search(page):
@@ -570,12 +592,16 @@ def region(page: str, name: str, body: str) -> str:
 def outputs() -> dict[Path, str]:
     index = load()
     page = (BASE / "index.html").read_text(encoding="utf-8")
+    head, parts = split(index)
+    if [v for p in parts for v in p["venues"]] != index["venues"] or [r for p in parts for r in p["skills"]] != index["skills"]:
+        sys.exit("the parts of the index do not add up to it")
     for name, body in (("jsonld", render_jsonld(index)), ("hero", render_hero(index)),
                        ("table", render_table(index)), ("about", render_about(index))):
         page = region(page, name, body)
     sitemap = ROOT / "sitemap.xml"
     out = {
-        BASE / "data" / "index.json": dump(index),
+        BASE / "data" / "index.json": dump(head),
+        **{BASE / "data" / f"index-{n}.json": dump(part) for n, part in enumerate(parts, 1)},
         BASE / "data" / "encyclopedia.json": dump(render_encyclopedia(index)),
         BASE / "index.html": page,
         sitemap: render_sitemap(index, sitemap.read_text(encoding="utf-8")),
@@ -602,18 +628,21 @@ def main() -> int:
     wanted = outputs()
     pages = BASE / "venues"
     extra = [p for p in pages.glob("*/index.html") if p not in wanted] if pages.exists() else []
+    old_parts = [p for p in (BASE / "data").glob("index-*.json") if p not in wanted]
     stale = [p for p, text in wanted.items() if not p.is_file() or p.read_text(encoding="utf-8") != text]
     if args.check:
-        for path in stale + extra:
+        for path in stale + extra + old_parts:
             print(f"STALE {path.relative_to(ROOT)}")
-        print(f"academic skills: {'FAIL, run scripts/build_academic_skills.py' if stale or extra else 'up to date'}")
-        return 1 if stale or extra else 0
+        print(f"academic skills: {'FAIL, run scripts/build_academic_skills.py' if stale or extra or old_parts else 'up to date'}")
+        return 1 if stale or extra or old_parts else 0
     for path in stale:
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(wanted[path], encoding="utf-8", newline="\n")
     for path in extra:
         shutil.rmtree(path.parent)
-    print(f"academic skills: {len(stale)} written, {len(extra)} removed, {len(wanted)} total")
+    for path in old_parts:
+        path.unlink()
+    print(f"academic skills: {len(stale)} written, {len(extra) + len(old_parts)} removed, {len(wanted)} total")
     return 0
 
 

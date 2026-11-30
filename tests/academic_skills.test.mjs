@@ -17,7 +17,11 @@ const asset = file => readFileSync(join(base, "assets", file), "utf8");
 const load = file => import("data:text/javascript;base64," + Buffer.from(asset(file)).toString("base64"));
 const core = await load("core.js");
 const md = await load("markdown.js");
-const index = JSON.parse(readFileSync(join(base, "data", "index.json"), "utf8"));
+const loader = await load("load.js");
+const dataFile = name => JSON.parse(readFileSync(join(base, "data", name), "utf8"));
+const head = dataFile("index.json");
+const parts = Array.from({ length: head.parts }, (_, i) => dataFile(`index-${i + 1}.json`));
+const index = loader.joinIndex(head, parts);
 const stageData = JSON.parse(readFileSync(join(base, "data", "stages.json"), "utf8"));
 const encyclopedia = JSON.parse(readFileSync(join(base, "data", "encyclopedia.json"), "utf8"));
 const lib = core.buildLibrary(index);
@@ -34,6 +38,52 @@ const venues = (q, f) => run(q, f).groups.sort(core.SORTS.best).map(g => g.venue
 const stages = (q, f) => new Set(run(q, f).skills.map(s => s.stage && s.stage.id));
 const same = (a, b, message) => assert.deepEqual([...a].sort(), [...b].sort(), message);
 const where = test => FIX.filter(test).map(v => v.id);
+
+/* ---------- loading ---------- */
+/* Runs loadIndex against made-up files, and returns what it fetched as well. */
+async function loadWith(answer) {
+  const real = globalThis.fetch, asked = [];
+  globalThis.fetch = async (path, { cache }) => {
+    asked.push(`${cache} ${path}`);
+    const body = answer(path, cache);
+    return { ok: body !== null, status: body === null ? 404 : 200, json: async () => structuredClone(body) };
+  };
+  try { return { asked, index: await loader.loadIndex() }; }
+  catch (error) { return { asked, error: String(error.message) }; }
+  finally { globalThis.fetch = real; }
+}
+const served = path => path === "data/index.json" ? head : parts[Number(/^data\/index-(\d+)\.json/.exec(path)[1]) - 1];
+const other = part => ({ ...part, id: "0123456789ab" });
+
+test("the parts are asked for once each, under the id of the index, and joined in order", async () => {
+  const got = await loadWith(served);
+  assert.deepEqual(got.asked, ["default data/index.json", ...parts.map((_, i) => `default data/index-${i + 1}.json?v=${head.id}`)]);
+  assert.deepEqual(got.index, index);
+  assert.ok(head.parts > 1 && !head.venues && !head.skills, "the head holds neither list");
+  assert.equal(index.venues.length, 100);
+});
+test("a missing part, or a part of another build, is fetched again past the cache", async () => {
+  for (const bad of [null, other(parts[1])]) {
+    const got = await loadWith((path, cache) => cache === "default" && path.startsWith("data/index-2") ? bad : served(path));
+    assert.deepEqual(got.index, index);
+    assert.equal(got.asked.filter(line => line.startsWith("reload")).length, parts.length + 1, "everything is asked for again");
+  }
+});
+test("an old cached head is replaced together with its parts", async () => {
+  const got = await loadWith((path, cache) => path === "data/index.json" && cache === "default" ? { ...head, id: "0123456789ab" } : served(path));
+  assert.deepEqual(got.index, index);
+});
+test("parts that never match are never joined", async () => {
+  assert.match((await loadWith(path => path === "data/index.json" ? head : other(served(path)))).error, /do not match/);
+  assert.match((await loadWith(path => path.startsWith("data/index-2") ? null : served(path))).error, /404/);
+  assert.throws(() => loader.joinIndex(head, parts.slice(1)), /do not match/);
+});
+test("the one-file index of before the split, still in a browser's cache, is used as it is", async () => {
+  const { id, parts: count, ...old } = index;
+  const got = await loadWith(() => old);
+  assert.deepEqual(got.index, old);
+  assert.deepEqual(got.asked, ["default data/index.json"]);
+});
 
 /* ---------- data ---------- */
 test("the index agrees with the venue fixture", () => {

@@ -1,6 +1,7 @@
 /* The finder page: filters, three views, reader, address-bar state. */
 import { buildLibrary, search, facetCounts, coreFacet, ccfFacet, kindOf, suggest, resolveLink,
   CORE_FACET, CCF_FACET, SORTS, MAX_QUERY_LENGTH } from "./core.js";
+import { loadIndex } from "./load.js";
 import { parse, render as renderMarkdown, splitFrontmatter } from "./markdown.js";
 import { h, icon, store, toast, placeToast, copy, wireCopyButtons, wireChrome, installBox } from "./ui.js";
 
@@ -755,9 +756,7 @@ const BASE_TITLE = document.title;
 async function start() {
   wireShell();
   try {
-    const res = await fetch("data/index.json");
-    if (!res.ok) throw new Error("HTTP " + res.status);
-    lib = buildLibrary(await res.json());
+    lib = buildLibrary(await loadIndex());
   } catch (e) {
     const message = "The library could not be loaded";
     $("results-h").textContent = message;

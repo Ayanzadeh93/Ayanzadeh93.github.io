@@ -61,12 +61,13 @@ claude-code-encyclopedia/academic-skills/
 ├── library/                 Byte-for-byte mirror of awesome-academic-skills, same folders. Never edit here.
 ├── data/venues.json         Hand-kept: names, aliases, fields, and every rank with its source
 ├── data/stages.json         Hand-kept: the paper stages and the words people search for
-├── data/index.json          What the finder loads                         ← generated
+├── data/index.json          What the finder loads first                   ← generated
+├── data/index-N.json        The venues and the skills, in parts           ← generated
 ├── data/encyclopedia.json   The short venue list the encyclopedia loads   ← generated
 ├── data/SOURCE.json         Upstream commit and checksum of the mirror    ← generated
 ├── index.html               The finder (hand-written, with generated regions)
 ├── venues/<id>/             One static page per venue                     ← generated
-└── assets/                  core.js (search), markdown.js, ui.js, app.js, finder.css
+└── assets/                  core.js (search), load.js, markdown.js, ui.js, app.js, finder.css
 ```
 
 Edit a skill in [awesome-academic-skills](https://github.com/Ayanzadeh93/awesome-academic-skills), then re-mirror it:
