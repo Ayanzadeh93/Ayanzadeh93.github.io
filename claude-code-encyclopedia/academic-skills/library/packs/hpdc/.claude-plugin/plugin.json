@@ -1,0 +1,21 @@
+{
+  "name": "hpdc-conference-skills",
+  "version": "0.1.0",
+  "description": "Conference skills for HPDC.",
+  "skills": [
+    "./skills/hpdc-topic-selection",
+    "./skills/hpdc-workflow",
+    "./skills/hpdc-writing-style",
+    "./skills/hpdc-related-work",
+    "./skills/hpdc-experiments",
+    "./skills/hpdc-reproducibility",
+    "./skills/hpdc-supplementary",
+    "./skills/hpdc-artifact",
+    "./skills/hpdc-submission",
+    "./skills/hpdc-review-process",
+    "./skills/hpdc-author-response",
+    "./skills/hpdc-camera-ready",
+    "./skills/hpdc-oral",
+    "./skills/hpdc-poster"
+  ]
+}

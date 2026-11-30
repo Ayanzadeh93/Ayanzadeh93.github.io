@@ -1,0 +1,21 @@
+{
+  "name": "sigspatial-conference-skills",
+  "version": "0.1.0",
+  "description": "Conference skills for SIGSPATIAL.",
+  "skills": [
+    "./skills/sigspatial-topic-selection",
+    "./skills/sigspatial-workflow",
+    "./skills/sigspatial-writing-style",
+    "./skills/sigspatial-related-work",
+    "./skills/sigspatial-experiments",
+    "./skills/sigspatial-reproducibility",
+    "./skills/sigspatial-supplementary",
+    "./skills/sigspatial-artifact",
+    "./skills/sigspatial-submission",
+    "./skills/sigspatial-review-process",
+    "./skills/sigspatial-author-response",
+    "./skills/sigspatial-camera-ready",
+    "./skills/sigspatial-oral",
+    "./skills/sigspatial-poster"
+  ]
+}

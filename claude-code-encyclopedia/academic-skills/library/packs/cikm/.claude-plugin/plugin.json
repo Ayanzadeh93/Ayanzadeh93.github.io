@@ -1,0 +1,21 @@
+{
+  "name": "cikm-conference-skills",
+  "version": "0.1.0",
+  "description": "Conference skills for CIKM.",
+  "skills": [
+    "./skills/cikm-topic-selection",
+    "./skills/cikm-workflow",
+    "./skills/cikm-writing-style",
+    "./skills/cikm-related-work",
+    "./skills/cikm-experiments",
+    "./skills/cikm-reproducibility",
+    "./skills/cikm-supplementary",
+    "./skills/cikm-artifact",
+    "./skills/cikm-submission",
+    "./skills/cikm-review-process",
+    "./skills/cikm-author-response",
+    "./skills/cikm-camera-ready",
+    "./skills/cikm-oral",
+    "./skills/cikm-poster"
+  ]
+}

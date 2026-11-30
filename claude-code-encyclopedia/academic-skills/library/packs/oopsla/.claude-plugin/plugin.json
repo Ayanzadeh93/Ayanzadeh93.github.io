@@ -1,0 +1,21 @@
+{
+  "name": "oopsla-conference-skills",
+  "version": "0.1.0",
+  "description": "Conference skills for OOPSLA.",
+  "skills": [
+    "./skills/oopsla-topic-selection",
+    "./skills/oopsla-workflow",
+    "./skills/oopsla-writing-style",
+    "./skills/oopsla-related-work",
+    "./skills/oopsla-experiments",
+    "./skills/oopsla-reproducibility",
+    "./skills/oopsla-supplementary",
+    "./skills/oopsla-artifact",
+    "./skills/oopsla-submission",
+    "./skills/oopsla-review-process",
+    "./skills/oopsla-author-response",
+    "./skills/oopsla-camera-ready",
+    "./skills/oopsla-oral",
+    "./skills/oopsla-poster"
+  ]
+}
