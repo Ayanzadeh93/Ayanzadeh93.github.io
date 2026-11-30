@@ -222,6 +222,43 @@ const tests = {
         same([await page.inputValue('#q'), await page.$eval('#q', (n) => n.disabled), await page.text('#live')], ['cvpr', true, 'The library could not be loaded'], 'index missing');
         await done(page, 'index missing');
     },
+    async 'index parts: slow, missing, of another build'() {
+        const PART = /\/data\/index-2\.json/;
+        let page = await open(HOME, {}, (p) => p.route(PART, async (r) => { await new Promise((f) => setTimeout(f, 900)); await r.continue(); }));
+        await page.fill('#q', 'cvpr rebuttal'); await page.ready();
+        same(await page.text('#results-h'), '1 venue, 1 skill', 'typed while a part loads');
+        await done(page, 'slow part');
+
+        page = await open(HOME + '?q=cvpr', {}, (p) => p.route(PART, (r) => r.abort()));
+        await page.waitForSelector('.empty .btn');
+        same([await page.text('#live'), await page.$$eval('a[data-v]', (n) => n.filter((a) => a.getAttribute('href').startsWith('venues/')).length)],
+            ['The library could not be loaded', 100], 'a part is missing: the message, and the venue table still links');
+        await done(page, 'part missing');
+
+        /* The old part comes from a browser's cache, so only the first answer for each URL is wrong. */
+        const stale = () => { let asked = 0; return async (r) => {
+            const res = await r.fetch(), body = await res.json();
+            await r.fulfill({ response: res, json: asked++ ? body : { ...body, id: '0123456789ab' } });
+        }; };
+        const want = await (async () => { const p = await open(HOME + '?q=cvpr'); await p.ready(); const t = await p.text('#results-h'); await p.context().close(); return t; })();
+        page = await open(HOME + '?q=cvpr', {}, (p) => p.route(PART, stale()));
+        await page.ready();
+        same(await page.text('#results-h'), want, 'a part of another build is fetched again');
+        await done(page, 'stale part');
+
+        page = await open(HOME + '?q=cvpr', {}, (p) => p.route(PART, async (r) => { const res = await r.fetch(); await r.fulfill({ response: res, json: { ...(await res.json()), id: '0123456789ab' } }); }));
+        await page.waitForSelector('.empty .btn');
+        same(await page.text('#live'), 'The library could not be loaded', 'parts of two builds are never joined');
+        await done(page, 'mixed builds');
+
+        /* Preloading only helps if the finder then uses what was preloaded. */
+        const seen = [], warned = [];
+        page = await open('/404.html', {}, (p) => { p.on('request', (r) => { if (/data\/index/.test(r.url())) seen.push(r.url().replace(/.*data\//, '')); }); p.on('console', (m) => { if (/preload/.test(m.text())) warned.push(m.text()); }); });
+        await page.goto(BASE + HOME); await page.ready(); await page.waitForTimeout(4000);
+        const asked = [...seen], files = 1 + await page.evaluate(async () => (await (await fetch('data/index.json')).json()).parts);
+        same([asked.length, new Set(asked).size, warned], [files, files, []], 'the index and each part are asked for once');
+        await done(page, 'preload');
+    },
     async 'phone: drawer, folded table, no sideways scroll'() {
         for (const width of [320, 375, 720, 1000]) {
             const page = await open(HOME, { viewport: { width, height: 700 } }); await page.ready();

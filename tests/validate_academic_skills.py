@@ -36,13 +36,25 @@ KB = 1024
 BUDGETS = {
     "index.html": 48 * KB, "assets/app.js": 48 * KB, "assets/core.js": 36 * KB, "assets/markdown.js": 16 * KB,
     "assets/ui.js": 14 * KB, "assets/venue.js": 2 * KB, "assets/boot.js": 1 * KB, "assets/finder.css": 40 * KB,
-    "data/index.json": 320 * KB, "data/encyclopedia.json": 40 * KB, "data/venues.json": 90 * KB, "data/stages.json": 12 * KB,
+    "assets/load.js": 2 * KB, "data/index.json": 48 * KB, "data/encyclopedia.json": 40 * KB, "data/venues.json": 90 * KB, "data/stages.json": 12 * KB,
     "data/SOURCE.json": 1 * KB,
 }
 VENUE_PAGE = 24 * KB
+# The venues and skills come in parts. About 430 venues fit; past that the finder needs something better than loading all.
+PART = 160 * KB
+MAX_PARTS = 10
 JUNK = {".DS_Store", "Thumbs.db"}
 # Read on 2026-11-29: answers 200, but shows an online-gambling site.
 LOST_HOSTS = {"socg.org"}
+
+
+def read_index() -> dict:
+    """The index as the finder sees it: the head with the parts put back."""
+    data = BASE / "data"
+    head = json.loads((data / "index.json").read_text(encoding="utf-8"))
+    parts = [json.loads((data / f"index-{n}.json").read_text(encoding="utf-8")) for n in range(1, head["parts"] + 1)]
+    return {**head, "venues": [v for p in parts for v in p["venues"]], "skills": [r for p in parts for r in p["skills"]],
+            "partIds": [p["id"] for p in parts]}
 
 
 def fixture() -> dict[str, dict]:
@@ -252,8 +264,43 @@ def venue_page_errors(vid: str, text: str, index: dict) -> list[str]:
     return errors
 
 
+def part_errors(index: dict, sizes: dict[str, int], finder: str) -> list[str]:
+    names = [f"index-{n}.json" for n in range(1, index["parts"] + 1)]
+    errors = [f"data/{name}: {size // KB} KB is over the {PART // KB} KB budget" for name, size in sizes.items() if size > PART]
+    if set(sizes) != set(names):
+        errors.append(f"data/index.json lists {len(names)} parts, the folder has {sorted(sizes)}")
+    if len(names) > MAX_PARTS:
+        errors.append(f"{len(names)} index parts, at most {MAX_PARTS} may be loaded")
+    if set(index["partIds"]) != {index["id"]}:
+        errors.append("the index and its parts are from different builds")
+    # The parts are left out on purpose: preloading them held back the first paint on a slow line.
+    if re.findall(r'<link rel="preload" as="fetch" crossorigin href="([^"]+)">', finder) != ["data/index.json"]:
+        errors.append("index.html should preload data/index.json and no other data")
+    return errors
+
+
+def growth_errors(index: dict, venues: int = 430) -> list[str]:
+    """Cut an index the size of every CORE A*, A and B conference, and check that it still loads within the budgets."""
+    sys.path.insert(0, str(ROOT / "scripts"))
+    import build_academic_skills as build
+    times = -(-venues // len(index["venues"]))
+    whole = {k: v for k, v in index.items() if k not in ("id", "parts", "partIds")}
+    whole["venues"] = (index["venues"] * times)[:venues]
+    per_copy = [[r[0], r[1] + copy_at * len(index["venues"]), *r[2:]] for copy_at in range(times) for r in index["skills"] if r[1] >= 0]
+    whole["skills"] = [r for r in per_copy if r[1] < venues] + [r for r in index["skills"] if r[1] < 0]
+    whole["files"] = index["files"] * times
+    head, parts = build.split(whole)
+    sizes = [len(build.dump(p).encode()) for p in parts]
+    errors = []
+    if [v for p in parts for v in p["venues"]] != whole["venues"] or [r for p in parts for r in p["skills"]] != whole["skills"]:
+        errors.append(f"{venues} venues: the parts do not add up")
+    if len(build.dump(head).encode()) > BUDGETS["data/index.json"] or max(sizes) > PART or len(parts) > MAX_PARTS:
+        errors.append(f"{venues} venues: {len(parts)} parts, the largest {max(sizes)} bytes, the head {len(build.dump(head).encode())}")
+    return errors
+
+
 def page_errors() -> list[str]:
-    index = json.loads((BASE / "data" / "index.json").read_text(encoding="utf-8"))
+    index = read_index()
     skill_keys, venue_ids = keys(index)
     errors = []
     finder = (BASE / "index.html").read_text(encoding="utf-8")
@@ -288,8 +335,9 @@ def page_errors() -> list[str]:
         size = (BASE / relative).stat().st_size
         if size > limit:
             errors.append(f"{relative}: {size // KB} KB is over the {limit // KB} KB budget")
+    errors += part_errors(index, {p.name: p.stat().st_size for p in (BASE / "data").glob("index-*.json")}, finder)
     # Nothing else may sit next to the generated files.
-    expected = {BASE / p for p in BUDGETS} | {BASE / "venues" / vid / "index.html" for vid in want}
+    expected = {BASE / p for p in BUDGETS} | {BASE / "data" / f"index-{n}.json" for n in range(1, index["parts"] + 1)} | {BASE / "venues" / vid / "index.html" for vid in want}
     for path in BASE.rglob("*"):
         if LIB in path.parents or path == LIB or path.name in JUNK:
             continue
@@ -326,7 +374,7 @@ def site_errors() -> list[str]:
         errors.append(f"sitemap.xml: missing or unknown finder pages: {sorted(set(mine) ^ wanted)[:3]}")
     if set(mine.values()) != {source["committed"]}:
         errors.append("sitemap.xml: the finder pages should carry the date of the mirrored commit")
-    index = json.loads((BASE / "data" / "index.json").read_text(encoding="utf-8"))
+    index = read_index()
     packs = sum(1 for r in index["skills"] if len(r) < 7 or not r[6])
     count = re.compile(r"([\d,]+) agent skills in (\d+) (?:computer science )?venue packs")
     for name in ("data/projects.json", "llms.txt"):
@@ -421,7 +469,24 @@ def self_test() -> list[str]:
     if rank_errors(load()):
         missed.append("the real data does not pass")
 
-    index = json.loads((BASE / "data" / "index.json").read_text(encoding="utf-8"))
+    index = read_index()
+    sizes = {p.name: p.stat().st_size for p in (BASE / "data").glob("index-*.json")}
+    finder = (BASE / "index.html").read_text(encoding="utf-8")
+    if part_errors(index, sizes, finder):
+        missed.append("the real parts of the index do not pass")
+    for label, args in {
+        "a part left over": (index, {**sizes, "index-99.json": 1}, finder),
+        "a missing part": (index, {k: v for k, v in sizes.items() if k != "index-1.json"}, finder),
+        "a part over budget": (index, {**sizes, "index-1.json": PART + 1}, finder),
+        "a part of another build": ({**index, "partIds": [*index["partIds"][1:], "0123456789ab"]}, sizes, finder),
+        "a head of another build": ({**index, "id": "0123456789ab"}, sizes, finder),
+        "too many parts": ({**index, "parts": 11, "partIds": [index["id"]] * 11}, {f"index-{n}.json": 1 for n in range(1, 12)}, finder),
+        "a lost preload": (index, sizes, finder.replace('rel="preload"', 'rel="prefetch"')),
+    }.items():
+        if not part_errors(*args):
+            missed.append(f"not caught: {label}")
+    missed += growth_errors(index)
+
     skill_keys, venue_ids = keys(index)
     home = BASE / "venues" / "cvpr"
     text = (home / "index.html").read_text(encoding="utf-8")
