@@ -406,3 +406,23 @@ html:not(.js) :is(#menubtn,.searchwrap,#themebtn,.tries,.status,#install){displa
   .ptkey i,.el{border-width:2px}
 }
 @media print{.bar,.rail,.layer,.toast,.vtools,.rowtools{display:none!important}.shell{display:block}}
+
+/* Deadlines */
+.dl{max-width:1440px;margin:0 auto;padding:10px 24px}
+.dl summary{cursor:pointer;padding:9px 0;color:var(--text-2);font-size:14px}
+.dl summary b{color:var(--text)}
+.dltools{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin:4px 0 10px;font-size:13.5px;color:var(--text-2)}
+.dltools select{font:inherit;color:var(--text);background:var(--surface);border:1px solid var(--control);border-radius:7px;padding:6px 8px}
+.dltools input{accent-color:var(--accent)}
+.dllist{list-style:none;margin:0;padding:0;border:1px solid var(--border);border-radius:10px;background:var(--surface);overflow:auto}
+.dl .dllist{max-height:380px}
+.dllist li{display:grid;grid-template-columns:minmax(120px,1.1fr) minmax(0,1.6fr) 150px 104px minmax(150px,1.3fr);gap:4px 14px;padding:9px 14px;font-size:13.5px;align-items:baseline}
+.dllist li+li{border-top:1px solid var(--border)}
+.dllist span{overflow-wrap:anywhere;color:var(--text-2)}
+.dllist .left{color:var(--text)}
+.dllist .soon .left{color:var(--danger);font-weight:600}
+.dlst.ok{color:var(--ok)}
+.dlnote{font-size:13px;color:var(--muted);max-width:90ch}
+.dlnote a{text-decoration:underline}
+.dlnote.old{color:var(--danger)}
+@media (max-width:760px){.dl{padding:6px 16px}.dllist li{grid-template-columns:1fr auto}.dllist li>b,.dllist li>.dlst{grid-column:1/-1}}

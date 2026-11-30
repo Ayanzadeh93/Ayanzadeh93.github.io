@@ -29,14 +29,14 @@ BASE = ROOT / "claude-code-encyclopedia" / "academic-skills"
 LIB = BASE / "library"
 URL = "https://www.ayanzadeh.com/claude-code-encyclopedia/academic-skills/"
 CSP = ("default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline' "
-       "https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; "
+       "https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://raw.githubusercontent.com; "
        "form-action 'self'; frame-src 'none'")
 EDITIONS = ["CORE2018", "CORE2020", "CORE2021", "CORE2023", "ICORE2026"]
 KB = 1024
 BUDGETS = {
     "index.html": 48 * KB, "assets/app.js": 48 * KB, "assets/core.js": 36 * KB, "assets/markdown.js": 16 * KB,
     "assets/ui.js": 14 * KB, "assets/venue.js": 2 * KB, "assets/boot.js": 1 * KB, "assets/finder.css": 40 * KB,
-    "assets/load.js": 2 * KB, "data/index.json": 48 * KB, "data/encyclopedia.json": 40 * KB, "data/venues.json": 90 * KB, "data/stages.json": 12 * KB,
+    "assets/load.js": 2 * KB, "assets/deadlines.js": 10 * KB, "data/deadlines.json": 128 * KB, "data/index.json": 48 * KB, "data/encyclopedia.json": 40 * KB, "data/venues.json": 90 * KB, "data/stages.json": 12 * KB,
     "data/SOURCE.json": 1 * KB,
 }
 VENUE_PAGE = 24 * KB
@@ -407,6 +407,11 @@ def generated_errors() -> list[str]:
     return errors
 
 
+def deadline_errors() -> list[str]:
+    run = subprocess.run([sys.executable, "-B", str(ROOT / "tests" / "test_deadlines.py")], capture_output=True, text=True)
+    return [] if run.returncode == 0 else [run.stdout[-2000:] + run.stderr[-4000:]]
+
+
 def node_errors() -> list[str]:
     node = shutil.which("node")
     if not node:
@@ -425,7 +430,7 @@ def load() -> dict:
 
 
 def run() -> list[str]:
-    return rank_errors(load()) + generated_errors() + page_errors() + site_errors() + node_errors()
+    return rank_errors(load()) + generated_errors() + page_errors() + site_errors() + node_errors() + deadline_errors()
 
 
 # ── Self-test ──────────────────────────────────────────────────────────────

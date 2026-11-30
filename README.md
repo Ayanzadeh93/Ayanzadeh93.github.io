@@ -63,6 +63,7 @@ claude-code-encyclopedia/academic-skills/
 ├── data/stages.json         Hand-kept: the paper stages and the words people search for
 ├── data/index.json          What the finder loads first                   ← generated
 ├── data/index-N.json        The venues and the skills, in parts           ← generated
+├── data/deadlines.json      Fallback copy of the deadlines (the live file is on the deadlines-data branch)
 ├── data/encyclopedia.json   The short venue list the encyclopedia loads   ← generated
 ├── data/SOURCE.json         Upstream commit and checksum of the mirror    ← generated
 ├── index.html               The finder (hand-written, with generated regions)
@@ -75,6 +76,16 @@ Edit a skill in [awesome-academic-skills](https://github.com/Ayanzadeh93/awesome
 ```bash
 python scripts/build_academic_skills.py --import ../awesome-academic-skills --ref main
 python tests/validate_academic_skills.py
+```
+
+Conference deadlines come from `scripts/deadlines/update.py`, run every six hours by
+`.github/workflows/update-deadlines.yml`. It reads CCFDDL and Hugging Face AI Deadlines (both MIT), looks each date up
+on the conference's own page, and publishes to the `deadlines-data` branch. Map a venue by hand in
+`scripts/deadlines/map.json`. To refresh the fallback copy:
+
+```bash
+uv run --script scripts/deadlines/update.py --out /tmp/deadlines
+cp /tmp/deadlines/deadlines.json claude-code-encyclopedia/academic-skills/data/
 ```
 
 A new venue also needs an entry in `data/venues.json` and a line in `tests/fixtures/academic_venues.tsv`. Take the

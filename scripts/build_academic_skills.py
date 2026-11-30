@@ -471,7 +471,7 @@ def render_venue(venue: dict, index: dict, position: int) -> str:
 <title>{name} skills: {esc(rank_bits)} | Academic Skills</title>
 <meta name="description" content="{esc(description)}">
 <meta name="color-scheme" content="light dark">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; form-action 'self'; frame-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://raw.githubusercontent.com; form-action 'self'; frame-src 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <link rel="canonical" href="{url}">
 <link rel="icon" type="image/svg+xml" href="../../../favicon.svg">
@@ -514,6 +514,7 @@ def render_venue(venue: dict, index: dict, position: int) -> str:
   <p class="lead">{esc(lead)}</p>{aliases}{warn}
   <div class="vtools">{call}<a class="btn" href="../../?view=folders&amp;venue={venue["id"]}">Folder</a><a class="btn" href="../../library/packs/{venue["id"]}/README.md" data-skill="packs/{venue["id"]}/README.md">Pack README</a></div>
   <div id="install" data-title="Install all {len(rows)}"></div>
+  <section id="deadlines" data-venue="{venue["id"]}" aria-label="Deadlines" hidden></section>
   <h2>{len(rows)} skills</h2>
 {chr(10).join(groups)}
   <h2>Other {esc(area["label"])} venues</h2>
@@ -526,6 +527,7 @@ def render_venue(venue: dict, index: dict, position: int) -> str:
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script type="application/json" id="pack">{pack}</script>
 <script type="module" src="../../assets/venue.js"></script>
+<script type="module" src="../../assets/deadlines.js"></script>
 </body>
 </html>
 '''
