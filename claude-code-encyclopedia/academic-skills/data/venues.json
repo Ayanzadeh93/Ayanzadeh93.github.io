@@ -995,6 +995,33 @@
       }
     },
     {
+      "id": "ecoop",
+      "name": "ECOOP",
+      "fullName": "European Conference on Object-Oriented Programming",
+      "aliases": [],
+      "area": "plse",
+      "field": "Programming languages and systems",
+      "kind": "conference",
+      "call": "https://2027.ecoop.org/track/ecoop-2027-technical-papers",
+      "core": {
+        "status": "ranked",
+        "rank": "A",
+        "id": 488,
+        "title": "European Conference on Object-Oriented Programming",
+        "history": {
+          "CORE2018": "A",
+          "CORE2020": "A",
+          "CORE2021": "A",
+          "CORE2023": "A",
+          "ICORE2026": "A"
+        }
+      },
+      "ccf": {
+        "rank": "B",
+        "page": 28
+      }
+    },
+    {
       "id": "emnlp",
       "name": "EMNLP",
       "fullName": "Conference on Empirical Methods in Natural Language Processing",
@@ -1019,6 +1046,32 @@
       "ccf": {
         "rank": "B",
         "page": 58
+      }
+    },
+    {
+      "id": "esop",
+      "name": "ESOP",
+      "fullName": "European Symposium on Programming",
+      "aliases": [],
+      "area": "plse",
+      "field": "Programming languages and systems",
+      "kind": "conference",
+      "call": "https://etaps.org/2027/conferences/esop/",
+      "core": {
+        "status": "ranked",
+        "rank": "A",
+        "id": 514,
+        "title": "European Symposium on Programming",
+        "history": {
+          "CORE2018": "A",
+          "CORE2020": "A",
+          "CORE2021": "A",
+          "CORE2023": "A",
+          "ICORE2026": "A"
+        }
+      },
+      "ccf": {
+        "note": "Not named in the CCF list, 7th edition (2026). That list has ETAPS, the joint conferences ESOP belongs to, as class B."
       }
     },
     {
@@ -1049,6 +1102,35 @@
       "ccf": {
         "rank": "A",
         "page": 20
+      }
+    },
+    {
+      "id": "eurosys",
+      "name": "EuroSys",
+      "fullName": "European Conference on Computer Systems",
+      "aliases": [
+        "ACM EuroSys"
+      ],
+      "area": "systems",
+      "field": "Computer systems",
+      "kind": "conference",
+      "call": "https://2027.eurosys.org/cfp.html",
+      "core": {
+        "status": "ranked",
+        "rank": "A",
+        "id": 525,
+        "title": "Eurosys Conference",
+        "history": {
+          "CORE2018": "A",
+          "CORE2020": "A",
+          "CORE2021": "A",
+          "CORE2023": "A",
+          "ICORE2026": "A"
+        }
+      },
+      "ccf": {
+        "rank": "A",
+        "page": 5
       }
     },
     {
@@ -2422,6 +2504,33 @@
         "rank": "A",
         "page": 13
       }
+    },
+    {
+      "id": "sigcse",
+      "name": "SIGCSE",
+      "fullName": "ACM Technical Symposium on Computer Science Education",
+      "aliases": [
+        "SIGCSE TS",
+        "ACM SIGCSE"
+      ],
+      "area": "hci",
+      "field": "Computing education",
+      "kind": "conference",
+      "call": "https://2027.sigcse-ts.acm.org/track/sigcse-ts-2027-Papers-1",
+      "core": {
+        "status": "ranked",
+        "rank": "A",
+        "id": 55,
+        "title": "ACM Special Interest Group on Computer Science Education Conference",
+        "history": {
+          "CORE2018": "A",
+          "CORE2020": "A",
+          "CORE2021": "A",
+          "CORE2023": "A",
+          "ICORE2026": "A"
+        }
+      },
+      "ccf": {}
     },
     {
       "id": "siggraph",

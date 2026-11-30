@@ -7,6 +7,8 @@ description: Use when auditing an ESOP file and EasyChair form: category, layout
 
 Use this on the last file before a firm deadline.
 
+Limits: an experience report or a fresh perspective has at most 15 pages. A research paper may be longer when submitted, and its final version has at most 25 pages. All are LNCS pages, without the bibliography.
+
 Call: https://etaps.org/2027/conferences/esop/ · Joint call: https://etaps.org/2027/cfp/
 
 ## Layout

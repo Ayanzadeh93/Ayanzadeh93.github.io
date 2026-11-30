@@ -4,5 +4,6 @@
   "www": {"ccfddl": "MX/www"}, "siggraph": {"ccfddl": "CG/sig", "hf": "siggraph"}, "siggrapha": {"ccfddl": "CG/siga"},
   "fse": {"ccfddl": "SE/fse"}, "facct": {"hf": "facct"}, "sigcomm": {"ccfddl": "NW/sigcomm"}, "sigmetrics": {"ccfddl": "DS/sigmetrics"}, "vr": {"ccfddl": "CG/vr"},
   "eurocrypt": {"ccfddl": "SC/eurocrypt"}, "vis": {"ccfddl": "CG/vis"}, "mmsys": {"ccfddl": "NW/mmsys"},
+  "esop": {"ccfddl": "SE/etaps"},
   "arr": null, "chi-access": null, "imwut": null, "taccess": null, "ec": null, "hri": null, "w4a": null
 }
