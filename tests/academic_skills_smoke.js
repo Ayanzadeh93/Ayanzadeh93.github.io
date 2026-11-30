@@ -255,7 +255,8 @@ const tests = {
         const seen = [], warned = [];
         page = await open('/404.html', {}, (p) => { p.on('request', (r) => { if (/data\/index/.test(r.url())) seen.push(r.url().replace(/.*data\//, '')); }); p.on('console', (m) => { if (/preload/.test(m.text())) warned.push(m.text()); }); });
         await page.goto(BASE + HOME); await page.ready(); await page.waitForTimeout(4000);
-        same([seen.length, new Set(seen).size, warned], [3, 3, []], 'the index and each part are asked for once');
+        const asked = [...seen], files = 1 + await page.evaluate(async () => (await (await fetch('data/index.json')).json()).parts);
+        same([asked.length, new Set(asked).size, warned], [files, files, []], 'the index and each part are asked for once');
         await done(page, 'preload');
     },
     async 'phone: drawer, folded table, no sideways scroll'() {
