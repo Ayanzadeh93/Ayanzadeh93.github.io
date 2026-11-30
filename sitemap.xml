@@ -532,6 +532,12 @@
         <priority>0.5</priority>
     </url>
     <url>
+        <loc>https://www.ayanzadeh.com/claude-code-encyclopedia/academic-skills/venues/icfp/</loc>
+        <lastmod>2026-11-30</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.5</priority>
+    </url>
+    <url>
         <loc>https://www.ayanzadeh.com/claude-code-encyclopedia/academic-skills/venues/iclr/</loc>
         <lastmod>2026-11-30</lastmod>
         <changefreq>monthly</changefreq>
@@ -586,6 +592,12 @@
         <priority>0.5</priority>
     </url>
     <url>
+        <loc>https://www.ayanzadeh.com/claude-code-encyclopedia/academic-skills/venues/imc/</loc>
+        <lastmod>2026-11-30</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.5</priority>
+    </url>
+    <url>
         <loc>https://www.ayanzadeh.com/claude-code-encyclopedia/academic-skills/venues/imwut/</loc>
         <lastmod>2026-11-30</lastmod>
         <changefreq>monthly</changefreq>
@@ -611,6 +623,12 @@
     </url>
     <url>
         <loc>https://www.ayanzadeh.com/claude-code-encyclopedia/academic-skills/venues/ismar/</loc>
+        <lastmod>2026-11-30</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.5</priority>
+    </url>
+    <url>
+        <loc>https://www.ayanzadeh.com/claude-code-encyclopedia/academic-skills/venues/issta/</loc>
         <lastmod>2026-11-30</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.5</priority>
@@ -707,6 +725,12 @@
     </url>
     <url>
         <loc>https://www.ayanzadeh.com/claude-code-encyclopedia/academic-skills/venues/percom/</loc>
+        <lastmod>2026-11-30</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.5</priority>
+    </url>
+    <url>
+        <loc>https://www.ayanzadeh.com/claude-code-encyclopedia/academic-skills/venues/pets/</loc>
         <lastmod>2026-11-30</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.5</priority>
