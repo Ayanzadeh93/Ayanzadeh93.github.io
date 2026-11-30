@@ -259,6 +259,39 @@ const tests = {
         same([asked.length, new Set(asked).size, warned], [files, files, []], 'the index and each part are asked for once');
         await done(page, 'preload');
     },
+    async 'deadlines: live file, copy, hostile file, phone'() {
+        const LIVE = 'https://raw.githubusercontent.com/**', snap = JSON.parse(require('fs').readFileSync(__dirname + '/../claude-code-encyclopedia/academic-skills/data/deadlines.json', 'utf8'));
+        const year = new Date().getUTCFullYear() + 1, at = (d) => new Date(Date.now() + d * 864e5);
+        const one = (days, extra) => ({ kind: 'paper', at: at(days).toISOString(), date: at(days).toISOString().slice(0, 10), zone: 'AoE', note: '', source: 'ccfddl', official: 'confirmed', ...extra });
+        const live = { ...snap, generated: new Date().toISOString(), venues: { cvpr: { name: 'CVPR', editions: [{ year, dates: 'June', place: 'Seattle', link: 'https://cvpr.thecvf.com/', items: [one(1.5), one(90, { official: 'not-found', differs: ['2027-01-01'] }), one(-3)] }] } } };
+        const serve = (body) => (p) => p.route(LIVE, (r) => r.fulfill({ json: body, headers: { 'access-control-allow-origin': '*' } }));
+        for (const width of [1440, 320]) {
+            let page = await open(HOME, { viewport: { width, height: 800 } }, serve(live)); await page.ready();
+            await page.waitForSelector('#deadlines:not([hidden])');
+            ok(/CVPR \d+ paper in 3\d hours/.test(await page.text('#deadlines summary')), 'the next deadline is in the summary');
+            await page.click('#deadlines summary');
+            same(await page.locator('.dllist li').count(), 2, 'past dates are left out');
+            ok(/Not found on the official page\. Another source says 1 Jan 2027/.test(await page.text('.dllist li:nth-child(2)')), 'doubt is shown');
+            await page.check('.dltools input'); same(await page.locator('.dllist li').count(), 1, 'only confirmed');
+            ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${width}px: no sideways scroll`);
+            await done(page, 'deadlines finder');
+            page = await open(HOME + 'venues/cvpr/', { viewport: { width, height: 800 } }, serve(live));
+            await page.waitForSelector('#deadlines li'); same(await page.locator('#deadlines li').count(), 2, 'venue page dates');
+            ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${width}px: venue page, no sideways scroll`);
+            await done(page, 'deadlines venue');
+        }
+        const evil = JSON.parse(JSON.stringify(live)); evil.venues.cvpr.name = '<img src=x onerror=window.pwned=1>'; evil.venues.cvpr.editions[0].items[0].note = '<script>window.pwned=1</script>';
+        evil.venues['"><img'] = evil.venues.cvpr;
+        let page = await open(HOME, {}, serve(evil)); await page.ready(); await page.waitForSelector('#deadlines:not([hidden])');
+        ok(await page.evaluate(() => !window.pwned && !document.querySelector('#deadlines img, #deadlines script')), 'a hostile file stays text');
+        await done(page, 'deadlines hostile');
+        for (const body of ['junk', { version: 9 }]) {
+            page = await open(HOME, {}, serve(body)); await page.ready(); await page.waitForTimeout(300);
+            same(page.errors, [], 'a broken live file falls back'); await page.context().close();
+        }
+        page = await open(HOME, {}, (p) => p.route(/deadlines/, (r) => /assets/.test(r.request().url()) ? r.continue() : r.abort())); await page.ready();
+        ok(await page.$eval('#deadlines', (n) => n.hidden), 'no file at all: nothing is shown'); await done(page, 'no deadlines');
+    },
     async 'phone: drawer, folded table, no sideways scroll'() {
         for (const width of [320, 375, 720, 1000]) {
             const page = await open(HOME, { viewport: { width, height: 700 } }); await page.ready();

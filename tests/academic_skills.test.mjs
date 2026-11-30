@@ -697,3 +697,37 @@ test("the address keeps every filter", () => {
   }
   assert.ok(source.includes("reader.showModal()"));
 });
+
+/* ---------- deadlines ---------- */
+const dl = await import("data:text/javascript;base64," + Buffer.from(asset("deadlines.js").replace(/import .*ui\.js";/, "const h = () => null;")).toString("base64"));
+const snapshot = dataFile("deadlines.json");
+test("the deadline snapshot is read in order, and one bad entry does not lose the others", () => {
+  const all = dl.read(snapshot).rows;
+  assert.ok(all.length > 50 && all.every((r, i) => !i || all[i - 1].at <= r.at));
+  for (const edit of [i => { i.kind = "constructor"; }, i => { i.official = "toString"; }, i => { i.at = "x"; }, i => { i.date = "<b>"; }]) {
+    const bad = structuredClone(snapshot);
+    edit(Object.values(bad.venues)[0].editions[0].items[0]);
+    assert.equal(dl.read(bad).rows.length, all.length - 1);
+  }
+  const link = structuredClone(snapshot);
+  Object.values(link.venues)[0].editions[0].link = "javascript:alert(1)";
+  assert.ok(dl.read(link).rows.length < all.length && dl.read(link).rows.every(r => r.link.startsWith("https://")));
+  for (const junk of [null, [], {}, { version: 2 }, { version: 1, generated: "x", venues: {} }]) assert.throws(() => dl.read(junk));
+});
+test("the newer deadline file wins, and either one alone is enough", async () => {
+  const real = globalThis.fetch, older = { ...snapshot, generated: "2026-01-01T00:00:00Z" };
+  const use = async (live, local) => {
+    globalThis.fetch = async url => { const body = String(url).startsWith("https://raw.githubusercontent.com/") ? live : local; if (!body) throw new Error("down"); return { ok: true, json: async () => body }; };
+    try { return (await dl.load("data/deadlines.json")).made; } finally { globalThis.fetch = real; }
+  };
+  const fresh = Date.parse(snapshot.generated);
+  assert.equal(await use(snapshot, older), fresh);
+  assert.equal(await use(older, snapshot), fresh);
+  assert.equal(await use(null, snapshot), fresh);
+  assert.equal(await use({ version: 9 }, snapshot), fresh);
+  await assert.rejects(use(null, null));
+});
+test("time left is said plainly", () => {
+  const now = Date.parse("2026-11-30T00:00:00Z"), at = h => now + h * 36e5;
+  assert.deepEqual([72, 47, 1, .5, 0, -5].map(h => dl.left(at(h), now)), ["in 3 days", "in 47 hours", "in 1 hour", "within the hour", "passed", "passed"]);
+});

@@ -6,7 +6,7 @@
 <title>Academic Skills by Venue and Rank | Claude Code Encyclopedia</title>
 <meta name="description" content="Find agent skills for computer science venues by conference name, CORE rank, CCF class, field or paper stage. Read each SKILL.md and copy an install command for Claude Code, Codex or Antigravity.">
 <meta name="color-scheme" content="light dark">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; form-action 'self'; frame-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://raw.githubusercontent.com; form-action 'self'; frame-src 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <link rel="canonical" href="https://www.ayanzadeh.com/claude-code-encyclopedia/academic-skills/">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
@@ -233,6 +233,8 @@
   </div>
 </section>
 
+<details class="dl" id="deadlines" hidden><summary>Deadlines</summary></details>
+
 <div class="railmask" id="railmask"></div>
 <div class="shell">
   <aside class="rail" id="rail" aria-label="Filters">
@@ -292,5 +294,6 @@
 <dialog id="reader" aria-labelledby="rd-title"></dialog>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script type="module" src="assets/app.js"></script>
+<script type="module" src="assets/deadlines.js"></script>
 </body>
 </html>
