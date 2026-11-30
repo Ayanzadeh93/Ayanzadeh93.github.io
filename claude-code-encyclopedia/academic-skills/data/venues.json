@@ -311,6 +311,35 @@
       }
     },
     {
+      "id": "acsac",
+      "name": "ACSAC",
+      "fullName": "Annual Computer Security Applications Conference",
+      "aliases": [
+        "IEEE ACSAC"
+      ],
+      "area": "security",
+      "field": "Applied computer security",
+      "kind": "conference",
+      "call": "https://www.acsac.org/2026/submissions/papers/",
+      "core": {
+        "status": "ranked",
+        "rank": "A",
+        "id": 117,
+        "title": "Annual Computer Security Applications Conference",
+        "history": {
+          "CORE2018": "A",
+          "CORE2020": "National: usa",
+          "CORE2021": "National: usa",
+          "CORE2023": "A",
+          "ICORE2026": "A"
+        }
+      },
+      "ccf": {
+        "rank": "B",
+        "page": 21
+      }
+    },
+    {
       "id": "arr",
       "name": "ARR",
       "fullName": "ACL Rolling Review",
@@ -356,6 +385,36 @@
       "ccf": {
         "rank": "A",
         "page": 27
+      }
+    },
+    {
+      "id": "asiaccs",
+      "name": "AsiaCCS",
+      "fullName": "ACM Asia Conference on Computer and Communications Security",
+      "aliases": [
+        "ACM AsiaCCS",
+        "ACM ASIA CCS"
+      ],
+      "area": "security",
+      "field": "Computer and communications security",
+      "kind": "conference",
+      "call": "https://asiaccs2027.cityu.edu.mo/call-for-papers/",
+      "core": {
+        "status": "ranked",
+        "rank": "A",
+        "id": 61,
+        "title": "Asia Conference on Information, Computer and Communications Security",
+        "history": {
+          "CORE2018": "B",
+          "CORE2020": "B",
+          "CORE2021": "A",
+          "CORE2023": "A",
+          "ICORE2026": "A"
+        }
+      },
+      "ccf": {
+        "rank": "C",
+        "page": 22
       }
     },
     {
@@ -553,6 +612,33 @@
       },
       "ccf": {
         "note": "CCF lists CHI, not its subcommittees."
+      }
+    },
+    {
+      "id": "cidr",
+      "name": "CIDR",
+      "fullName": "Conference on Innovative Data Systems Research",
+      "aliases": [],
+      "area": "data",
+      "field": "Innovative data systems",
+      "kind": "conference",
+      "call": "https://www.cidrdb.org/cidr2027/cfp.html",
+      "core": {
+        "status": "ranked",
+        "rank": "A",
+        "id": 369,
+        "title": "Conference on Innovative Data Systems Research",
+        "history": {
+          "CORE2018": "A",
+          "CORE2020": "A",
+          "CORE2021": "A",
+          "CORE2023": "A",
+          "ICORE2026": "A"
+        }
+      },
+      "ccf": {
+        "rank": "B",
+        "page": 36
       }
     },
     {
@@ -774,6 +860,35 @@
       }
     },
     {
+      "id": "date",
+      "name": "DATE",
+      "fullName": "Design, Automation and Test in Europe Conference",
+      "aliases": [
+        "IEEE DATE"
+      ],
+      "area": "systems",
+      "field": "Electronic design automation and test",
+      "kind": "conference",
+      "call": "https://www.date-conference.com/call-for-papers",
+      "core": {
+        "status": "ranked",
+        "rank": "A",
+        "id": 421,
+        "title": "Design, Automation and Test in Europe Conference",
+        "history": {
+          "CORE2018": "B",
+          "CORE2020": "B",
+          "CORE2021": "B",
+          "CORE2023": "B",
+          "ICORE2026": "A"
+        }
+      },
+      "ccf": {
+        "rank": "B",
+        "page": 6
+      }
+    },
+    {
       "id": "dis",
       "name": "DIS",
       "fullName": "ACM Conference on Designing Interactive Systems",
@@ -953,6 +1068,35 @@
         "why": "Not in the ICORE 2026 list."
       },
       "ccf": {}
+    },
+    {
+      "id": "fast",
+      "name": "FAST",
+      "fullName": "USENIX Conference on File and Storage Technologies",
+      "aliases": [
+        "USENIX FAST"
+      ],
+      "area": "systems",
+      "field": "File and storage systems",
+      "kind": "conference",
+      "call": "https://www.usenix.org/conference/fast27/call-for-papers",
+      "core": {
+        "status": "ranked",
+        "rank": "A",
+        "id": 1839,
+        "title": "Conference on File and Storage Technologies",
+        "history": {
+          "CORE2018": "A",
+          "CORE2020": "A",
+          "CORE2021": "A",
+          "CORE2023": "A",
+          "ICORE2026": "A"
+        }
+      },
+      "ccf": {
+        "rank": "A",
+        "page": 5
+      }
     },
     {
       "id": "focs",
@@ -1809,6 +1953,35 @@
       }
     },
     {
+      "id": "middleware",
+      "name": "Middleware",
+      "fullName": "ACM/IFIP International Middleware Conference",
+      "aliases": [
+        "ACM Middleware"
+      ],
+      "area": "systems",
+      "field": "Middleware and distributed systems",
+      "kind": "conference",
+      "call": "https://middleware-conf.github.io/2027/call-for-papers/",
+      "core": {
+        "status": "ranked",
+        "rank": "A",
+        "id": 79,
+        "title": "ACM/IFIP/USENIX International Middleware Conference",
+        "history": {
+          "CORE2018": "A",
+          "CORE2020": "A",
+          "CORE2021": "A",
+          "CORE2023": "A",
+          "ICORE2026": "A"
+        }
+      },
+      "ccf": {
+        "rank": "B",
+        "page": 29
+      }
+    },
+    {
       "id": "mmsys",
       "name": "MMSys",
       "fullName": "ACM Multimedia Systems Conference",
@@ -2580,6 +2753,33 @@
       "ccf": {
         "rank": "A",
         "page": 70
+      }
+    },
+    {
+      "id": "uai",
+      "name": "UAI",
+      "fullName": "Conference on Uncertainty in Artificial Intelligence",
+      "aliases": [],
+      "area": "ai",
+      "field": "Uncertainty in artificial intelligence",
+      "kind": "conference",
+      "call": "https://auai.org/uai2026/call_for_papers",
+      "core": {
+        "status": "ranked",
+        "rank": "A",
+        "id": 346,
+        "title": "Conference in Uncertainty in Artificial Intelligence",
+        "history": {
+          "CORE2018": "A*",
+          "CORE2020": "A*",
+          "CORE2021": "A",
+          "CORE2023": "A",
+          "ICORE2026": "A"
+        }
+      },
+      "ccf": {
+        "rank": "B",
+        "page": 58
       }
     },
     {

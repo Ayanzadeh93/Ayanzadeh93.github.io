@@ -77,6 +77,8 @@ const RANKS = {
 const NO_RANK = { core: "other", ccf: "none" };
 const FIELD = /^(core|icore|rank|ranked|ccf|stage|area|field|venue|conf|conference|type|kind|new):(.*)$/;
 const LISTS = /[,/|;]+/;
+/* Venue names that are also everyday words. */
+const COMMON_NAMES = new Set(["date", "fast"]);
 
 /* Split a raw query into words and rank filters. With a library it also knows
    venue names, so "cvpr/iccv", "CVPR'26" and "The Web Conference" are read as
@@ -195,7 +197,22 @@ export function parseQuery(raw, library) {
     pieces.forEach(add);
   }
   out.terms = joinNames(words, names).filter(term => term.name || !term.stop);
+  if (library) out.terms = out.terms.filter(term => !COMMON_NAMES.has(term.text) || meansVenue(term, out.terms, raw, library));
   return out;
+}
+
+/* "FAST" and "DATE" are venues; "fast algorithm" and "cvpr date" are not about them.
+   In small letters such a name counts in a list, alone, or with words of its own venue
+   or of a stage: "fast storage", "date poster". */
+function meansVenue(term, terms, raw, library) {
+  if (!term.name) return true;
+  const name = term.text, typed = String(raw);
+  if (new RegExp("(^|[^A-Za-z0-9])" + name.toUpperCase() + "(?![A-Za-z0-9])").test(typed)) return true;
+  /* "fast/osdi" and "osdi, fast" are lists of names. */
+  if (new RegExp("[,/|;+&]\\s*" + name + "(?![a-z0-9])|(^|[^a-z0-9])" + name + "\\s*[,/|;+&]").test(fold(typed))) return true;
+  const own = Array.from(library.names.get(term.text).keys()).map(i => library.venues[i].tokens);
+  return terms.every(other => other === term || (!other.name &&
+    (own.some(map => hit(map, other.text)) || library.stageTokens.some(map => hit(map, other.text)))));
 }
 
 /* Longest first: "chi accessibility", "siggraph asia", "The Web Conference" and
