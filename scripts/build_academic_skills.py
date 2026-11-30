@@ -361,7 +361,7 @@ def render_about(index: dict) -> str:
     </section>'''
 
 
-SHORT_RANK = {"B (needs review)": "B?", "journal published": "Jnl", "Unranked": "Unr."}
+SHORT_RANK = {"B (needs review)": "B?", "journal published": "Jnl", "Unranked": "Unr.", "National: USA": "Nat."}
 
 
 def history_html(venue: dict, editions: list[dict]) -> str:

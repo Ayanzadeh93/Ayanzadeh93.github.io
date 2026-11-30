@@ -1453,7 +1453,7 @@ async function loadGithub(){
 
 /* Academic skills: one row per venue. The full finder lives in academic-skills/.
    These rows are matched by whole words of the name, full name, field and rank,
-   never by substring, so 82 venues do not land under every command search. */
+   never by substring, so the venues do not land under every command search. */
 const skFold = v => String(v || "").normalize("NFKD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
 const skWords = v => skFold(v).split(/[^a-z0-9]+/).filter(Boolean);
 const SK_STOP = new Set(["a", "an", "the", "for", "of", "to", "in", "at", "and", "or", "paper", "papers", "skill", "skills"]);
