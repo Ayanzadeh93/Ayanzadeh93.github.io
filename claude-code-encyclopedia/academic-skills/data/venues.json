@@ -6,7 +6,7 @@
       "label": "CORE",
       "edition": "ICORE 2026",
       "url": "https://portal.core.edu.au/conf-ranks/?search=&by=all&source=ICORE2026&sort=atitle&page=1",
-      "note": "Ranks come from the ICORE 2026 export of the CORE portal, matched on the portal's row id. The history strip reads the 2018, 2020, 2021 and 2023 editions the same way. A dash means the edition does not list the venue, TBR means to be reviewed, B? is B with a review pending, and Jnl means the venue was published as a journal.",
+      "note": "Ranks come from the ICORE 2026 export of the CORE portal, matched on the portal's row id. The history strip reads the 2018, 2020, 2021 and 2023 editions the same way. A dash means the edition does not list the venue, TBR means to be reviewed, B? is B with a review pending, Nat. is a national conference, and Jnl means the venue was published as a journal.",
       "editions": [
         {
           "id": "CORE2018",
@@ -556,6 +556,35 @@
       }
     },
     {
+      "id": "cikm",
+      "name": "CIKM",
+      "fullName": "ACM International Conference on Information and Knowledge Management",
+      "aliases": [
+        "ACM CIKM"
+      ],
+      "area": "data",
+      "field": "Information and knowledge management",
+      "kind": "conference",
+      "call": "https://cikm2026.diag.uniroma1.it/full-research-papers/",
+      "core": {
+        "status": "ranked",
+        "rank": "A",
+        "id": 25,
+        "title": "ACM International Conference on Information and Knowledge Management",
+        "history": {
+          "CORE2018": "A",
+          "CORE2020": "A",
+          "CORE2021": "A",
+          "CORE2023": "A",
+          "ICORE2026": "A"
+        }
+      },
+      "ccf": {
+        "rank": "B",
+        "page": 36
+      }
+    },
+    {
       "id": "colt",
       "name": "COLT",
       "fullName": "Conference on Learning Theory",
@@ -580,6 +609,36 @@
       "ccf": {
         "rank": "B",
         "page": 58
+      }
+    },
+    {
+      "id": "conext",
+      "name": "CoNEXT",
+      "fullName": "ACM International Conference on Emerging Networking Experiments and Technologies",
+      "aliases": [
+        "ACM CoNEXT",
+        "PACMNET"
+      ],
+      "area": "networks",
+      "field": "Networking",
+      "kind": "conference",
+      "call": "https://conferences.sigcomm.org/co-next/2027/#!/cfp",
+      "core": {
+        "status": "ranked",
+        "rank": "A",
+        "id": 24,
+        "title": "ACM International Conference on Emerging Networking Experiments and Technologies",
+        "history": {
+          "CORE2018": "A",
+          "CORE2020": "A",
+          "CORE2021": "A",
+          "CORE2023": "A",
+          "ICORE2026": "A"
+        }
+      },
+      "ccf": {
+        "rank": "B",
+        "page": 14
       }
     },
     {
@@ -923,6 +982,32 @@
       }
     },
     {
+      "id": "fpga",
+      "name": "FPGA",
+      "fullName": "ACM/SIGDA International Symposium on Field-Programmable Gate Arrays",
+      "aliases": [
+        "ISFPGA"
+      ],
+      "area": "systems",
+      "field": "Reconfigurable computing",
+      "kind": "conference",
+      "call": "https://www.isfpga.org/call-for-papers/",
+      "core": {
+        "status": "ranked",
+        "rank": "A",
+        "id": 2319,
+        "title": "ACM Int'l Symposium on Field Programmable Gate Arrays",
+        "history": {
+          "CORE2023": "TBR",
+          "ICORE2026": "A"
+        }
+      },
+      "ccf": {
+        "rank": "B",
+        "page": 6
+      }
+    },
+    {
       "id": "fse",
       "name": "FSE",
       "fullName": "ACM International Conference on the Foundations of Software Engineering",
@@ -973,6 +1058,35 @@
           "CORE2021": "A*",
           "CORE2023": "A*",
           "ICORE2026": "A*"
+        }
+      },
+      "ccf": {
+        "rank": "A",
+        "page": 5
+      }
+    },
+    {
+      "id": "hpdc",
+      "name": "HPDC",
+      "fullName": "ACM International Symposium on High-Performance Parallel and Distributed Computing",
+      "aliases": [
+        "ACM HPDC"
+      ],
+      "area": "systems",
+      "field": "High-performance distributed computing",
+      "kind": "conference",
+      "call": "https://hpdc.sci.utah.edu/2027/calls-cfp.html",
+      "core": {
+        "status": "ranked",
+        "rank": "A",
+        "id": 33,
+        "title": "ACM International Symposium on High Performance Distributed Computing",
+        "history": {
+          "CORE2018": "A",
+          "CORE2020": "A",
+          "CORE2021": "A",
+          "CORE2023": "A",
+          "ICORE2026": "A"
         }
       },
       "ccf": {
@@ -1217,6 +1331,35 @@
       "ccf": {
         "rank": "B",
         "page": 58
+      }
+    },
+    {
+      "id": "ics",
+      "name": "ICS",
+      "fullName": "ACM International Conference on Supercomputing",
+      "aliases": [
+        "ACM ICS"
+      ],
+      "area": "systems",
+      "field": "High-performance computing",
+      "kind": "conference",
+      "call": "https://dipsa-qub.github.io/ICS2026-webpage/for-authors/information.html",
+      "core": {
+        "status": "ranked",
+        "rank": "A",
+        "id": 30,
+        "title": "ACM International Conference on Supercomputing",
+        "history": {
+          "CORE2018": "A",
+          "CORE2020": "A",
+          "CORE2021": "A",
+          "CORE2023": "A",
+          "ICORE2026": "A"
+        }
+      },
+      "ccf": {
+        "rank": "B",
+        "page": 7
       }
     },
     {
@@ -1666,6 +1809,30 @@
       }
     },
     {
+      "id": "mmsys",
+      "name": "MMSys",
+      "fullName": "ACM Multimedia Systems Conference",
+      "aliases": [
+        "ACM MMSys"
+      ],
+      "area": "vision",
+      "field": "Multimedia systems",
+      "kind": "conference",
+      "call": "https://2027.acmmmsys.org/research-track.html",
+      "core": {
+        "status": "ranked",
+        "rank": "A",
+        "id": 2336,
+        "title": "ACM Multimedia Systems Conference",
+        "history": {
+          "ICORE2026": "A"
+        }
+      },
+      "ccf": {
+        "note": "Not in the CCF list, 7th edition (2026). That list has Multimedia Systems, which is a journal."
+      }
+    },
+    {
       "id": "mobicom",
       "name": "MobiCom",
       "fullName": "ACM Annual International Conference on Mobile Computing and Networking",
@@ -1692,6 +1859,35 @@
       "ccf": {
         "rank": "A",
         "page": 13
+      }
+    },
+    {
+      "id": "mobisys",
+      "name": "MobiSys",
+      "fullName": "ACM International Conference on Mobile Systems, Applications, and Services",
+      "aliases": [
+        "ACM MobiSys"
+      ],
+      "area": "networks",
+      "field": "Mobile systems",
+      "kind": "conference",
+      "call": "https://www.sigmobile.org/mobisys/2027/call_for_papers/",
+      "core": {
+        "status": "ranked",
+        "rank": "A",
+        "id": 45,
+        "title": "ACM SIGMOBILE International Conference on Mobile Systems, Applications and Services",
+        "history": {
+          "CORE2018": "B",
+          "CORE2020": "B",
+          "CORE2021": "B",
+          "CORE2023": "A",
+          "ICORE2026": "A"
+        }
+      },
+      "ccf": {
+        "rank": "B",
+        "page": 14
       }
     },
     {
@@ -1777,6 +1973,36 @@
       "ccf": {
         "rank": "A",
         "page": 57
+      }
+    },
+    {
+      "id": "oopsla",
+      "name": "OOPSLA",
+      "fullName": "ACM SIGPLAN Conference on Object-Oriented Programming, Systems, Languages, and Applications",
+      "aliases": [
+        "SPLASH OOPSLA",
+        "PACMPL OOPSLA"
+      ],
+      "area": "plse",
+      "field": "Programming languages",
+      "kind": "conference",
+      "call": "https://2027.splashcon.org/track/splashoopsla2027",
+      "core": {
+        "status": "ranked",
+        "rank": "A",
+        "id": 18,
+        "title": "ACM Conference on Object Oriented Programming Systems Languages and Applications",
+        "history": {
+          "CORE2018": "A*",
+          "CORE2020": "A*",
+          "CORE2021": "A",
+          "CORE2023": "A",
+          "ICORE2026": "A"
+        }
+      },
+      "ccf": {
+        "rank": "A",
+        "page": 27
       }
     },
     {
@@ -1945,6 +2171,35 @@
       "ccf": {
         "rank": "A",
         "page": 27
+      }
+    },
+    {
+      "id": "recsys",
+      "name": "RecSys",
+      "fullName": "ACM Conference on Recommender Systems",
+      "aliases": [
+        "ACM RecSys"
+      ],
+      "area": "data",
+      "field": "Recommender systems",
+      "kind": "conference",
+      "call": "https://recsys.acm.org/recsys26/call/",
+      "core": {
+        "status": "ranked",
+        "rank": "A",
+        "id": 28,
+        "title": "ACM International Conference on Recommender Systems",
+        "history": {
+          "CORE2018": "B",
+          "CORE2020": "B",
+          "CORE2021": "A",
+          "CORE2023": "A",
+          "ICORE2026": "A"
+        }
+      },
+      "ccf": {
+        "rank": "B",
+        "page": 36
       }
     },
     {
@@ -2133,6 +2388,37 @@
       "ccf": {
         "rank": "A",
         "page": 35
+      }
+    },
+    {
+      "id": "sigspatial",
+      "name": "SIGSPATIAL",
+      "fullName": "ACM SIGSPATIAL International Conference on Advances in Geographic Information Systems",
+      "aliases": [
+        "ACM GIS",
+        "SIGSPATIAL GIS"
+      ],
+      "area": "data",
+      "field": "Geographic information systems",
+      "kind": "conference",
+      "call": "https://sigspatial2026.sigspatial.org/research-submission.html",
+      "core": {
+        "status": "ranked",
+        "rank": "A",
+        "id": 22,
+        "title": "ACM International Conference on Advances in Geographic Information Systems",
+        "history": {
+          "CORE2018": "A",
+          "CORE2020": "National: USA",
+          "CORE2021": "A",
+          "CORE2023": "A",
+          "ICORE2026": "A"
+        }
+      },
+      "ccf": {
+        "rank": "C",
+        "page": 72,
+        "note": "The CCF row is titled ACM Special Interest Group on Spatial Information."
       }
     },
     {
@@ -2428,6 +2714,35 @@
         }
       },
       "ccf": {}
+    },
+    {
+      "id": "wsdm",
+      "name": "WSDM",
+      "fullName": "ACM International Conference on Web Search and Data Mining",
+      "aliases": [
+        "ACM WSDM"
+      ],
+      "area": "data",
+      "field": "Web search and data mining",
+      "kind": "conference",
+      "call": "https://www.wsdm-conference.org/2027/cffp.html",
+      "core": {
+        "status": "ranked",
+        "rank": "A",
+        "id": 31,
+        "title": "ACM International Conference on Web Search and Data Mining",
+        "history": {
+          "CORE2018": "A*",
+          "CORE2020": "A*",
+          "CORE2021": "A*",
+          "CORE2023": "A",
+          "ICORE2026": "A"
+        }
+      },
+      "ccf": {
+        "rank": "B",
+        "page": 36
+      }
     }
   ]
 }

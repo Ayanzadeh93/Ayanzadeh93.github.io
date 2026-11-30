@@ -230,7 +230,7 @@ def venue_page_errors(vid: str, text: str, index: dict) -> list[str]:
         errors.append(f"venues/{vid}: the CORE sentence is missing or wrong")
     strip = page.find("ol", class_="hist")
     if want["core"]:
-        short = {"b (needs review)": "B?", "journal published": "Jnl", "unranked": "Unr.", "-": "–"}
+        short = {"b (needs review)": "B?", "journal published": "Jnl", "unranked": "Unr.", "national: usa": "Nat.", "-": "–"}
         cells = re.findall(r"<li[^>]*><b[^>]*>(.*?)</b>", text)
         check("history", cells, [short.get(h.lower(), h) for h in want["history"]])
         if not strip:
@@ -271,7 +271,7 @@ def page_errors() -> list[str]:
         errors.append("index.html: the table and the venue list differ")
     packs = sum(1 for r in index["skills"] if len(r) < 7 or not r[6])
     lead = page.find("p", class_="lead")[0][1]
-    for number in (f"{packs:,} agent skills in {len(want)} venue packs", "(62)", "with 11 more ranked A"):
+    for number in (f"{packs:,} agent skills in {len(want)} venue packs", "(62)", "with 22 more ranked A"):
         if number not in lead:
             errors.append(f"index.html: the lead should say {number!r}")
     for vid in want:
