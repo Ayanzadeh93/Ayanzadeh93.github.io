@@ -1,0 +1,21 @@
+{
+  "name": "ches-conference-skills",
+  "version": "0.1.0",
+  "description": "Conference skills for CHES.",
+  "skills": [
+    "./skills/ches-topic-selection",
+    "./skills/ches-workflow",
+    "./skills/ches-writing-style",
+    "./skills/ches-related-work",
+    "./skills/ches-experiments",
+    "./skills/ches-reproducibility",
+    "./skills/ches-supplementary",
+    "./skills/ches-artifact",
+    "./skills/ches-submission",
+    "./skills/ches-review-process",
+    "./skills/ches-author-response",
+    "./skills/ches-camera-ready",
+    "./skills/ches-oral",
+    "./skills/ches-poster"
+  ]
+}

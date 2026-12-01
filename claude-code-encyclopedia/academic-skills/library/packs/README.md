@@ -120,5 +120,9 @@ These packs are the unit we will publish later. They are not a marketplace packa
 | Privacy enhancing technologies | PETS | [packs/pets](pets/) | 14 |
 | Software testing and analysis | ISSTA | [packs/issta](issta/) | 14 |
 | Functional programming | ICFP | [packs/icfp](icfp/) | 14 |
+| Computer systems, position papers | HotOS | [packs/hotos](hotos/) | 14 |
+| Computational complexity | CCC | [packs/ccc](ccc/) | 14 |
+| Cryptographic hardware and embedded systems | CHES | [packs/ches](ches/) | 14 |
+| Empirical software engineering | EASE | [packs/ease](ease/) | 14 |
 
 ARR is the upload for ACL, EMNLP, NAACL, and EACL. Those conference packs do not replace it.
