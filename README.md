@@ -1,9 +1,18 @@
-## 157 upcoming dates for 66 of 108 venues
+## 166 upcoming dates for 70 of 112 venues
 
-confirmed: 118 · not-found: 38 · unreachable: 1 · unchecked: 0
+confirmed: 127 · not-found: 38 · unreachable: 1 · unchecked: 0
 
 | Changed | From | To |
 |---|---|---|
+| CCC 2027 paper | new | 2027-02-05 |
+| CCC 2027 notification | new | 2027-04-30 |
+| CHES 2027 paper | new | 2027-01-15 |
+| CHES 2027 paper | new | 2027-04-15 |
+| EASE 2027 abstract | new | 2027-01-15 |
+| EASE 2027 paper | new | 2027-01-22 |
+| EASE 2027 notification | new | 2027-03-12 |
+| HotOS 2027 paper | new | 2027-02-01 |
+| HotOS 2027 notification | new | 2027-04-09 |
 
 ### Sources disagree
 none
