@@ -78,7 +78,7 @@ const NO_RANK = { core: "other", ccf: "none" };
 const FIELD = /^(core|icore|rank|ranked|ccf|stage|area|field|venue|conf|conference|type|kind|new):(.*)$/;
 const LISTS = /[,/|;]+/;
 /* Venue names that are also everyday words. */
-const COMMON_NAMES = new Set(["date", "fast"]);
+const COMMON_NAMES = new Set(["date", "ease", "fast"]);
 
 /* Split a raw query into words and rank filters. With a library it also knows
    venue names, so "cvpr/iccv", "CVPR'26" and "The Web Conference" are read as
@@ -507,8 +507,8 @@ function queryPlan(library, rawQuery) {
   }
   if (!rows.length && nameTerms.length && freeTerms.length) {
     /* A long name that is not stored word for word may contain another venue's
-       alias. It still has to be one of the venue's own words. */
-    const own = skill => skill.venue && nameTerms.every(t => skill.venue.tokens.has(t.text)) ? 30 : -1;
+       alias. It still has to be one of the words of its name, not of its field. */
+    const own = skill => skill.venue && nameTerms.every(t => skill.venue.tokens.get(t.text) >= 28) ? 30 : -1;
     rows = scan(freeTerms, [], own);
   }
   if (!rows.length && freeTerms.length) {

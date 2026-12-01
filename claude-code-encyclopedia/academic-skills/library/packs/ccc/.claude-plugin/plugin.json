@@ -1,0 +1,21 @@
+{
+  "name": "ccc-conference-skills",
+  "version": "0.1.0",
+  "description": "Conference skills for CCC.",
+  "skills": [
+    "./skills/ccc-topic-selection",
+    "./skills/ccc-workflow",
+    "./skills/ccc-writing-style",
+    "./skills/ccc-related-work",
+    "./skills/ccc-experiments",
+    "./skills/ccc-reproducibility",
+    "./skills/ccc-supplementary",
+    "./skills/ccc-artifact",
+    "./skills/ccc-submission",
+    "./skills/ccc-review-process",
+    "./skills/ccc-author-response",
+    "./skills/ccc-camera-ready",
+    "./skills/ccc-oral",
+    "./skills/ccc-poster"
+  ]
+}

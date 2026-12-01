@@ -1,0 +1,21 @@
+{
+  "name": "hotos-conference-skills",
+  "version": "0.1.0",
+  "description": "Conference skills for HotOS.",
+  "skills": [
+    "./skills/hotos-topic-selection",
+    "./skills/hotos-workflow",
+    "./skills/hotos-writing-style",
+    "./skills/hotos-related-work",
+    "./skills/hotos-experiments",
+    "./skills/hotos-reproducibility",
+    "./skills/hotos-supplementary",
+    "./skills/hotos-artifact",
+    "./skills/hotos-submission",
+    "./skills/hotos-review-process",
+    "./skills/hotos-author-response",
+    "./skills/hotos-camera-ready",
+    "./skills/hotos-oral",
+    "./skills/hotos-poster"
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "name": "ease-conference-skills",
+  "version": "0.1.0",
+  "description": "Conference skills for EASE.",
+  "skills": [
+    "./skills/ease-topic-selection",
+    "./skills/ease-workflow",
+    "./skills/ease-writing-style",
+    "./skills/ease-related-work",
+    "./skills/ease-experiments",
+    "./skills/ease-reproducibility",
+    "./skills/ease-supplementary",
+    "./skills/ease-artifact",
+    "./skills/ease-submission",
+    "./skills/ease-review-process",
+    "./skills/ease-author-response",
+    "./skills/ease-camera-ready",
+    "./skills/ease-oral",
+    "./skills/ease-poster"
+  ]
+}

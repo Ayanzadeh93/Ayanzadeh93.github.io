@@ -83,6 +83,8 @@ No pack in this repository is CORE B yet. The B list is large, and it is not sta
 | AsiaCCS | [asiaccs](../asiaccs/) |
 | ASSETS | [assets](../assets/) |
 | BMVC | [bmvc](../bmvc/) |
+| CCC | [ccc](../ccc/) |
+| CHES | [ches](../ches/) |
 | CIDR | [cidr](../cidr/) |
 | CIKM | [cikm](../cikm/) |
 | CoNEXT | [conext](../conext/) |
@@ -90,11 +92,13 @@ No pack in this repository is CORE B yet. The B list is large, and it is not sta
 | DATE | [date](../date/) |
 | DIS | [dis](../dis/) |
 | EACL | [eacl](../eacl/) |
+| EASE | [ease](../ease/) |
 | ECOOP | [ecoop](../ecoop/) |
 | ESOP | [esop](../esop/) |
 | EuroSys | [eurosys](../eurosys/) |
 | FAST | [fast](../fast/) |
 | FPGA | [fpga](../fpga/) |
+| HotOS | [hotos](../hotos/) |
 | HPDC | [hpdc](../hpdc/) |
 | ICFP | [icfp](../icfp/) |
 | ICS | [ics](../ics/) |
