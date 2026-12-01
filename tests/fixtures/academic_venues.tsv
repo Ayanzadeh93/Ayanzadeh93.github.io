@@ -14,7 +14,9 @@ asplos	ASPLOS	systems	conference	A*	A*	A*	A*	A*	A	5	stored
 assets	ASSETS	hci	conference	-	-	A	A	A	C	66	stored
 bmvc	BMVC	vision	conference	-	-	-	A	A	C	59	live
 cav	CAV	plse	conference	A*	A*	A*	A*	A*	A	41	stored
+ccc	CCC	theory	conference	A	A	A	A	A	B	42	stored
 ccs	CCS	security	conference	A*	A*	A*	A*	A*	A	20	live
+ches	CHES	security	conference	A	A	A	A	A	B	21	stored
 chi	CHI	hci	conference	A*	A*	A*	A*	A*	A	64	stored
 chi-access	CHI accessibility	hci	subset	-	-	-	-	-	-	-	live
 cidr	CIDR	data	conference	A	A	A	A	A	B	36	stored
@@ -29,6 +31,7 @@ dac	DAC	systems	conference	A	-	-	TBR	A*	A	5	live
 date	DATE	systems	conference	B	B	B	B	A	B	6	stored
 dis	DIS	hci	conference	B	B	A	A	A	C	66	live
 eacl	EACL	nlp	conference	A	A	A	A	A	-	-	stored
+ease	EASE	plse	conference	A	A	A	A	A	C	30	stored
 ec	EC	theory	conference	A*	A*	A*	A*	A*	-	-	stored
 eccv	ECCV	vision	conference	A	A	A*	A*	A*	B	58	stored
 ecoop	ECOOP	plse	conference	A	A	A	A	A	B	28	stored
@@ -41,6 +44,7 @@ fast	FAST	systems	conference	A	A	A	A	A	A	5	stored
 focs	FOCS	theory	conference	A*	A*	A*	A*	A*	A	41	stored
 fpga	FPGA	systems	conference	-	-	-	TBR	A	B	6	stored
 fse	FSE	plse	conference	A*	A*	A*	A*	A*	A	27	live
+hotos	HotOS	systems	conference	A	A	A	A	A	B	29	stored
 hpca	HPCA	systems	conference	A*	A*	A*	A*	A*	A	5	stored
 hpdc	HPDC	systems	conference	A	A	A	A	A	A	5	stored
 hri	HRI	robotics	conference	-	-	-	A	A*	-	-	stored

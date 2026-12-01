@@ -530,6 +530,33 @@
       }
     },
     {
+      "id": "ccc",
+      "name": "CCC",
+      "fullName": "Computational Complexity Conference",
+      "aliases": [],
+      "area": "theory",
+      "field": "Computational complexity",
+      "kind": "conference",
+      "call": "https://computationalcomplexity.org/Archive/2027/cfp.html",
+      "core": {
+        "status": "ranked",
+        "rank": "A",
+        "id": 602,
+        "title": "IEEE Conference on Computational Complexity",
+        "history": {
+          "CORE2018": "A",
+          "CORE2020": "A",
+          "CORE2021": "A",
+          "CORE2023": "A",
+          "ICORE2026": "A"
+        }
+      },
+      "ccf": {
+        "rank": "B",
+        "page": 42
+      }
+    },
+    {
       "id": "ccs",
       "name": "CCS",
       "fullName": "ACM SIGSAC Conference on Computer and Communications Security",
@@ -557,6 +584,36 @@
       "ccf": {
         "rank": "A",
         "page": 20
+      }
+    },
+    {
+      "id": "ches",
+      "name": "CHES",
+      "fullName": "Conference on Cryptographic Hardware and Embedded Systems",
+      "aliases": [
+        "IACR CHES",
+        "TCHES"
+      ],
+      "area": "security",
+      "field": "Cryptographic hardware and embedded systems",
+      "kind": "conference",
+      "call": "https://ches.iacr.org/2027/callforpapers.php",
+      "core": {
+        "status": "ranked",
+        "rank": "A",
+        "id": 1894,
+        "title": "Workshop on Cryptographic Hardware and Embedded Systems",
+        "history": {
+          "CORE2018": "A",
+          "CORE2020": "A",
+          "CORE2021": "A",
+          "CORE2023": "A",
+          "ICORE2026": "A"
+        }
+      },
+      "ccf": {
+        "rank": "B",
+        "page": 21
       }
     },
     {
@@ -940,6 +997,33 @@
       "ccf": {}
     },
     {
+      "id": "ease",
+      "name": "EASE",
+      "fullName": "International Conference on Evaluation and Assessment in Software Engineering",
+      "aliases": [],
+      "area": "plse",
+      "field": "Empirical software engineering",
+      "kind": "conference",
+      "call": "https://conf.researchr.org/track/ease-2027/ease-2027-papers",
+      "core": {
+        "status": "ranked",
+        "rank": "A",
+        "id": 1022,
+        "title": "International Conference on Evaluation and Assessment in Software Engineering",
+        "history": {
+          "CORE2018": "A",
+          "CORE2020": "A",
+          "CORE2021": "A",
+          "CORE2023": "A",
+          "ICORE2026": "A"
+        }
+      },
+      "ccf": {
+        "rank": "C",
+        "page": 30
+      }
+    },
+    {
       "id": "ec",
       "name": "EC",
       "fullName": "ACM Conference on Economics and Computation",
@@ -1262,6 +1346,33 @@
       "ccf": {
         "rank": "A",
         "page": 27
+      }
+    },
+    {
+      "id": "hotos",
+      "name": "HotOS",
+      "fullName": "ACM SIGOPS Workshop on Hot Topics in Operating Systems",
+      "aliases": [],
+      "area": "systems",
+      "field": "Computer systems, position papers",
+      "kind": "conference",
+      "call": "https://sigops.org/s/conferences/hotos/2027/cfp.html",
+      "core": {
+        "status": "ranked",
+        "rank": "A",
+        "id": 1845,
+        "title": "USENIX Workshop on Hot Topics in Operating Systems",
+        "history": {
+          "CORE2018": "A",
+          "CORE2020": "A",
+          "CORE2021": "A",
+          "CORE2023": "A",
+          "ICORE2026": "A"
+        }
+      },
+      "ccf": {
+        "rank": "B",
+        "page": 29
       }
     },
     {
