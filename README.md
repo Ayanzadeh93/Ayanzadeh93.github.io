@@ -1,13 +1,9 @@
-## 163 upcoming dates for 71 of 112 venues
+## 158 upcoming dates for 71 of 112 venues
 
-confirmed: 122 · not-found: 40 · unreachable: 1 · unchecked: 0
+confirmed: 118 · not-found: 39 · unreachable: 1 · unchecked: 0
 
 | Changed | From | To |
 |---|---|---|
-| CCS 2027 abstract | new | 2027-01-11 |
-| CCS 2027 abstract | new | 2027-04-12 |
-| CCS 2027 paper | new | 2027-01-15 |
-| CCS 2027 paper | new | 2027-04-19 |
 
 ### Sources disagree
 none
