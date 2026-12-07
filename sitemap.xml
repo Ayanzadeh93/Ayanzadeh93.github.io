@@ -556,6 +556,12 @@
         <priority>0.5</priority>
     </url>
     <url>
+        <loc>https://www.ayanzadeh.com/claude-code-encyclopedia/academic-skills/venues/icdar/</loc>
+        <lastmod>2026-12-07</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.5</priority>
+    </url>
+    <url>
         <loc>https://www.ayanzadeh.com/claude-code-encyclopedia/academic-skills/venues/icde/</loc>
         <lastmod>2026-12-07</lastmod>
         <changefreq>monthly</changefreq>
@@ -652,6 +658,12 @@
         <priority>0.5</priority>
     </url>
     <url>
+        <loc>https://www.ayanzadeh.com/claude-code-encyclopedia/academic-skills/venues/interspeech/</loc>
+        <lastmod>2026-12-07</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.5</priority>
+    </url>
+    <url>
         <loc>https://www.ayanzadeh.com/claude-code-encyclopedia/academic-skills/venues/iros/</loc>
         <lastmod>2026-12-07</lastmod>
         <changefreq>monthly</changefreq>
@@ -665,6 +677,12 @@
     </url>
     <url>
         <loc>https://www.ayanzadeh.com/claude-code-encyclopedia/academic-skills/venues/ismar/</loc>
+        <lastmod>2026-12-07</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.5</priority>
+    </url>
+    <url>
+        <loc>https://www.ayanzadeh.com/claude-code-encyclopedia/academic-skills/venues/ismb/</loc>
         <lastmod>2026-12-07</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.5</priority>

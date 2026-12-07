@@ -1594,6 +1594,36 @@
       }
     },
     {
+      "id": "icdar",
+      "name": "ICDAR",
+      "fullName": "International Conference on Document Analysis and Recognition",
+      "aliases": [
+        "ICDAR 2027",
+        "IAPR ICDAR"
+      ],
+      "area": "vision",
+      "field": "Document analysis and recognition",
+      "kind": "conference",
+      "call": "https://icdar2027.org/call-for-papers",
+      "core": {
+        "status": "ranked",
+        "rank": "A",
+        "id": 2047,
+        "title": "IEEE International Conference on Document Analysis and Recognition",
+        "history": {
+          "CORE2018": "A",
+          "CORE2020": "A",
+          "CORE2021": "A",
+          "CORE2023": "A",
+          "ICORE2026": "A"
+        }
+      },
+      "ccf": {
+        "rank": "C",
+        "page": 60
+      }
+    },
+    {
       "id": "icde",
       "name": "ICDE",
       "fullName": "IEEE International Conference on Data Engineering",
@@ -2048,6 +2078,37 @@
       }
     },
     {
+      "id": "interspeech",
+      "name": "Interspeech",
+      "fullName": "Annual Conference of the International Speech Communication Association",
+      "aliases": [
+        "INTERSPEECH",
+        "Interspeech 2027",
+        "ISCA Interspeech"
+      ],
+      "area": "nlp",
+      "field": "Speech science and technology",
+      "kind": "conference",
+      "call": "https://interspeech2027.org/calls/call_for_papers/",
+      "core": {
+        "status": "ranked",
+        "rank": "A",
+        "id": 494,
+        "title": "Interspeech (combined EuroSpeech and ICSLP in 2000)",
+        "history": {
+          "CORE2018": "A",
+          "CORE2020": "A",
+          "CORE2021": "A",
+          "CORE2023": "A",
+          "ICORE2026": "A"
+        }
+      },
+      "ccf": {
+        "rank": "B",
+        "page": 48
+      }
+    },
+    {
       "id": "iros",
       "name": "IROS",
       "fullName": "IEEE/RSJ International Conference on Intelligent Robots and Systems",
@@ -2126,6 +2187,38 @@
       "ccf": {
         "rank": "B",
         "page": 48
+      }
+    },
+    {
+      "id": "ismb",
+      "name": "ISMB",
+      "fullName": "Intelligent Systems for Molecular Biology",
+      "aliases": [
+        "ISMB/ECCB",
+        "ISMB/ECCB 2027",
+        "ISMB 2027",
+        "Intelligent Systems for Molecular Biology"
+      ],
+      "area": "data",
+      "field": "Bioinformatics and computational biology",
+      "kind": "conference",
+      "call": "https://www.iscb.org/ismbeccb2027/call-for-submissions/proceedings",
+      "core": {
+        "status": "ranked",
+        "rank": "A",
+        "id": 847,
+        "title": "Intelligent Systems in Molecular Biology",
+        "history": {
+          "CORE2018": "A",
+          "CORE2020": "A",
+          "CORE2021": "journal published",
+          "CORE2023": "journal published",
+          "ICORE2026": "A"
+        }
+      },
+      "ccf": {
+        "rank": "B",
+        "page": 71
       }
     },
     {

@@ -1,0 +1,21 @@
+{
+  "name": "interspeech-conference-skills",
+  "version": "0.1.0",
+  "description": "Conference skills for Interspeech.",
+  "skills": [
+    "./skills/interspeech-topic-selection",
+    "./skills/interspeech-workflow",
+    "./skills/interspeech-writing-style",
+    "./skills/interspeech-related-work",
+    "./skills/interspeech-experiments",
+    "./skills/interspeech-reproducibility",
+    "./skills/interspeech-supplementary",
+    "./skills/interspeech-artifact",
+    "./skills/interspeech-submission",
+    "./skills/interspeech-review-process",
+    "./skills/interspeech-author-response",
+    "./skills/interspeech-camera-ready",
+    "./skills/interspeech-oral",
+    "./skills/interspeech-poster"
+  ]
+}

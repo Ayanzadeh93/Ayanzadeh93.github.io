@@ -1,0 +1,21 @@
+{
+  "name": "icdar-conference-skills",
+  "version": "0.1.0",
+  "description": "Conference skills for ICDAR.",
+  "skills": [
+    "./skills/icdar-topic-selection",
+    "./skills/icdar-workflow",
+    "./skills/icdar-writing-style",
+    "./skills/icdar-related-work",
+    "./skills/icdar-experiments",
+    "./skills/icdar-reproducibility",
+    "./skills/icdar-supplementary",
+    "./skills/icdar-artifact",
+    "./skills/icdar-submission",
+    "./skills/icdar-review-process",
+    "./skills/icdar-author-response",
+    "./skills/icdar-camera-ready",
+    "./skills/icdar-oral",
+    "./skills/icdar-poster"
+  ]
+}
