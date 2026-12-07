@@ -402,6 +402,35 @@
       }
     },
     {
+      "id": "approx-random",
+      "name": "APPROX/RANDOM",
+      "fullName": "International Conference on Approximation Algorithms for Combinatorial Optimization Problems and International Conference on Randomization and Computation",
+      "aliases": [
+        "APPROX",
+        "APPROX-RANDOM",
+        "International Conference on Randomization and Computation",
+        "APPROX RANDOM"
+      ],
+      "area": "theory",
+      "field": "Approximation and randomization",
+      "kind": "conference",
+      "call": "https://randomconference.com/wp-content/uploads/2026/04/approx_random_2026_cfp.pdf",
+      "core": {
+        "status": "ranked",
+        "rank": "A",
+        "id": 1451,
+        "title": "International Workshop on Approximation Algorithms for Combinatorial Optimization Problems and International Conference on Randomization and Computation",
+        "history": {
+          "CORE2018": "A",
+          "CORE2020": "A",
+          "CORE2021": "A",
+          "CORE2023": "A",
+          "ICORE2026": "A"
+        }
+      },
+      "ccf": {}
+    },
+    {
       "id": "arr",
       "name": "ARR",
       "fullName": "ACL Rolling Review",
@@ -1255,6 +1284,36 @@
       }
     },
     {
+      "id": "esa",
+      "name": "ESA",
+      "fullName": "European Symposium on Algorithms",
+      "aliases": [
+        "European Symposium on Algorithms",
+        "ALGO ESA"
+      ],
+      "area": "theory",
+      "field": "Algorithms",
+      "kind": "conference",
+      "call": "https://algo-conference.org/2026/esa/",
+      "core": {
+        "status": "ranked",
+        "rank": "A",
+        "id": 511,
+        "title": "European Symposium on Algorithms",
+        "history": {
+          "CORE2018": "A",
+          "CORE2020": "A",
+          "CORE2021": "A",
+          "CORE2023": "A",
+          "ICORE2026": "A"
+        }
+      },
+      "ccf": {
+        "rank": "B",
+        "page": 42
+      }
+    },
+    {
       "id": "esop",
       "name": "ESOP",
       "fullName": "European Symposium on Programming",
@@ -1720,6 +1779,36 @@
       "ccf": {
         "rank": "B",
         "page": 58
+      }
+    },
+    {
+      "id": "iccad",
+      "name": "ICCAD",
+      "fullName": "IEEE/ACM International Conference on Computer-Aided Design",
+      "aliases": [
+        "IEEE/ACM ICCAD",
+        "International Conference on Computer-Aided Design"
+      ],
+      "area": "systems",
+      "field": "Electronic design automation",
+      "kind": "conference",
+      "call": "https://iccad.com/2026/authors/call-for-papers",
+      "core": {
+        "status": "ranked",
+        "rank": "A",
+        "id": 783,
+        "title": "IEEE/ACM International Conference on Computer-Aided Design",
+        "history": {
+          "CORE2018": "A",
+          "CORE2020": "A",
+          "CORE2021": "A",
+          "CORE2023": "A",
+          "ICORE2026": "A"
+        }
+      },
+      "ccf": {
+        "rank": "B",
+        "page": 6
       }
     },
     {
@@ -3653,6 +3742,36 @@
       "ccf": {
         "rank": "A",
         "page": 27
+      }
+    },
+    {
+      "id": "stacs",
+      "name": "STACS",
+      "fullName": "International Symposium on Theoretical Aspects of Computer Science",
+      "aliases": [
+        "Symposium on Theoretical Aspects of Computer Science",
+        "STACS 2027"
+      ],
+      "area": "theory",
+      "field": "Theoretical computer science",
+      "kind": "conference",
+      "call": "https://events.gwdg.de/event/1460/page/476-submissions",
+      "core": {
+        "status": "ranked",
+        "rank": "A",
+        "id": 1426,
+        "title": "International Symposium on Theoretical Aspects of Computer Science",
+        "history": {
+          "CORE2018": "A",
+          "CORE2020": "A",
+          "CORE2021": "A",
+          "CORE2023": "A",
+          "ICORE2026": "A"
+        }
+      },
+      "ccf": {
+        "rank": "C",
+        "page": 43
       }
     },
     {

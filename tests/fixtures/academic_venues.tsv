@@ -8,6 +8,7 @@ acl	ACL	nlp	conference	A*	A*	A*	A*	A*	A	57	stored
 acmmm	ACM Multimedia	vision	conference	A*	A*	A*	A*	A*	A	47	stored
 acsac	ACSAC	security	conference	A	National: usa	National: usa	A	A	B	21	stored
 aistats	AISTATS	ml	conference	A	A	A	A	A	C	59	stored
+approx-random	APPROX/RANDOM	theory	conference	A	A	A	A	A	-	-	stored
 arr	ARR	nlp	process	-	-	-	-	-	-	-	stored
 ase	ASE	plse	conference	A	A	A*	A*	A*	A	27	stored
 asiaccs	AsiaCCS	security	conference	B	B	A	A	A	C	22	stored
@@ -39,6 +40,7 @@ ec	EC	theory	conference	A*	A*	A*	A*	A*	-	-	stored
 eccv	ECCV	vision	conference	A	A	A*	A*	A*	B	58	stored
 ecoop	ECOOP	plse	conference	A	A	A	A	A	B	28	stored
 emnlp	EMNLP	nlp	conference	A	A	A	A*	A*	B	58	stored
+esa	ESA	theory	conference	A	A	A	A	A	B	42	stored
 esop	ESOP	plse	conference	A	A	A	A	A	-	-	stored
 eurocrypt	Eurocrypt	security	conference	A*	A*	A*	A*	A*	A	20	stored
 eurosp	EuroS&P	security	conference	NEW	NEW	NEW	A	A	C	23	stored
@@ -56,6 +58,7 @@ hpdc	HPDC	systems	conference	A	A	A	A	A	A	5	stored
 hri	HRI	robotics	conference	-	-	-	A	A*	-	-	stored
 icalp	ICALP	theory	conference	A	A	A	A	A*	B	42	stored
 icaps	ICAPS	ai	conference	A*	A*	A*	A*	A*	B	58	stored
+iccad	ICCAD	systems	conference	A	A	A	A	A	B	6	stored
 iccv	ICCV	vision	conference	A*	A*	A*	A*	A*	A	57	stored
 icdar	ICDAR	vision	conference	A	A	A	A	A	C	60	stored
 icde	ICDE	data	conference	A*	A*	A*	A*	A*	A	35	live
@@ -123,6 +126,7 @@ socg	SoCG	theory	conference	A	A	A	A	A*	B	42	live
 soda	SODA	theory	conference	A*	A*	A*	A*	A*	A	41	live
 sosp	SOSP	systems	conference	A*	A*	A*	A*	A*	A	27	live
 sp	IEEE S&P	security	conference	A*	A*	A*	A*	A*	A	20	live
+stacs	STACS	theory	conference	A	A	A	A	A	C	43	stored
 stoc	STOC	theory	conference	A*	A*	A*	A*	A*	A	41	live
 taccess	TACCESS	hci	journal	-	-	-	-	-	-	-	live
 uai	UAI	ai	conference	A*	A*	A	A	A	B	58	stored
