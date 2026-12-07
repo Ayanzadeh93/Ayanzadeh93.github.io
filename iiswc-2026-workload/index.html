@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https:; connect-src 'self' https://formspree.io; form-action 'self' https://formspree.io; frame-src 'none'; manifest-src 'self'">
 <title>Characterizing an On-Device Depth-Aware Multimodal Workload in Assistive Navigation for Blind and Low-Vision Users | Aydin Ayanzadeh</title>
-<meta name="description" content="An on-device depth-aware multimodal workload for assistive indoor navigation for blind and low-vision users. Accepted at IISWC 2026.">
+<meta name="description" content="An on-device depth-aware multimodal workload for assistive indoor navigation for blind and low-vision users. Published in the IEEE IISWC 2026 proceedings.">
 <meta name="author" content="Aydin Ayanzadeh">
 <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
 <meta name="theme-color" content="#1c4f6b">
@@ -17,7 +17,7 @@
 <meta property="og:site_name" content="Aydin Ayanzadeh">
 <meta property="og:url" content="https://www.ayanzadeh.com/iiswc-2026-workload/">
 <meta property="og:title" content="Characterizing an On-Device Depth-Aware Multimodal Workload in Assistive Navigation for Blind and Low-Vision Users">
-<meta property="og:description" content="An on-device depth-aware multimodal workload for assistive indoor navigation for blind and low-vision users. Accepted at IISWC 2026.">
+<meta property="og:description" content="An on-device depth-aware multimodal workload for assistive indoor navigation for blind and low-vision users. Published in the IEEE IISWC 2026 proceedings.">
 <meta property="og:image" content="https://www.ayanzadeh.com/assets/og/iiswc-2026-workload.png">
 <meta property="og:image:alt" content="Characterizing an On-Device Depth-Aware Multimodal Workload in Assistive Navigation for Blind and Low-Vision Users — IISWC 2026">
 <meta name="twitter:card" content="summary_large_image">
@@ -37,6 +37,8 @@
 <meta name="citation_author" content="Tim Oates">
 <meta name="citation_publication_date" content="2026">
 <meta name="citation_conference_title" content="IEEE International Symposium on Workload Characterization (IISWC)">
+<meta name="citation_publisher" content="IEEE">
+<meta name="citation_doi" content="10.1109/IISWC71020.2026.00067">
 <meta name="citation_abstract_html_url" content="https://www.ayanzadeh.com/iiswc-2026-workload/">
 <meta property="article:author" content="https://www.ayanzadeh.com/">
 <script type="application/ld+json">
@@ -64,7 +66,16 @@
     "@type": "PublicationEvent",
     "name": "IEEE International Symposium on Workload Characterization (IISWC)"
   },
-  "creativeWorkStatus": "Accepted for publication",
+  "sameAs": [
+    "https://doi.org/10.1109/IISWC71020.2026.00067"
+  ],
+  "identifier": [
+    {
+      "@type": "PropertyValue",
+      "propertyID": "DOI",
+      "value": "10.1109/IISWC71020.2026.00067"
+    }
+  ],
   "abstract": "Assistive visual navigation for blind and low-vision users is shifting from geometry-only pipelines to detector-plus-small-multimodal-LLM (sMLLM) pipelines that deliver semantically grounded guidance. The resulting workload, however, has not been systematically characterized: prior studies emphasize API latency or natural-language quality and ignore on-device systems behaviour. We present the first end-to-end workload characterization of a two-stage YOLO + sMLLM pipeline operating under a hard 300 ms per-frame safety service-level objective (SLO). We expose all five execution phases—detector inference, vision-encoder embedding, MLLM prefill, autoregressive decode, and KV-cache materialization—and introduce a thirteen-group metric taxonomy that unifies compute, memory hierarchy, interconnect, energy, latency tails, throughput, LLM-phase, visual-token, scheduling, thermal/DVFS, SLO, quality, and robustness. The taxonomy is instantiated through NVML, DCGM, Nsight Systems/Compute, RAPL, pyJoules, and Linux perf. Across four detector × sMLLM configurations and three urgency-stratified scene suites, we identify two principal bottlenecks: decode-bound tail latency that produces an order-of-magnitude gap between mean and p99, and visual-token inflation that drives prefill cost super-linearly with input resolution. We further show that detector-side optimization is a low-leverage knob (4–6% of frame energy), whereas output-token capping, INT8 quantization, and visual-token pruning recover up to 27% of safety goodput. We release a per-frame CSV schema, instrumentation hooks, and figure-regenerating scripts as a reproducible IISWC artifact.",
   "description": "An end-to-end characterization of an on-device, depth-aware multimodal workload for assistive indoor navigation for blind and low-vision users.",
   "@context": "https://schema.org",
@@ -98,7 +109,7 @@
   ]
 }
 </script>
-<script type="application/json" id="pub-data">{"iiswc-2026-workload":{"title":"Characterizing an On-Device Depth-Aware Multimodal Workload in Assistive Navigation for Blind and Low-Vision Users","authors":["Aydin Ayanzadeh","Tim Oates"],"venue":"IEEE International Symposium on Workload Characterization (IISWC)","venueShort":"IISWC 2026","year":"2026","type":"inproceedings","url":"","status":"Accepted","bibtex":"@inproceedings{ayanzadeh2026characterizing,\n  title = {Characterizing an On-Device Depth-Aware Multimodal Workload in Assistive Navigation for Blind and Low-Vision Users},\n  author = {Ayanzadeh, Aydin and Oates, Tim},\n  booktitle = {Proceedings of the IEEE International Symposium on Workload Characterization (IISWC)},\n  year = {2026},\n  address = {Boulder, CO, USA}\n}","keywords":"Conference paper Accessible navigation An end-to-end characterization of an on-device, depth-aware multimodal workload for assistive indoor navigation for blind and low-vision users."},"cvpr-2026-floorplan-agentic":{"title":"LLM-Guided Agentic Floor Plan Parsing for Accessible Indoor Navigation of Blind and Low-Vision People","authors":["Aydin Ayanzadeh","Tim Oates"],"venue":"IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR) Workshops","venueShort":"CVPR 2026 Workshop (GRAIL-V)","year":"2026","type":"inproceedings","url":"https://openaccess.thecvf.com/content/CVPR2026W/GRAIL-V/papers/Ayanzadeh_LLM-Guided_Agentic_Floor_Plan_Parsing_for_Accessible_Indoor_Navigation_of_CVPRW_2026_paper.pdf","status":"","bibtex":"@inproceedings{ayanzadeh2026llm,\n  title = {LLM-Guided Agentic Floor Plan Parsing for Accessible Indoor Navigation of Blind and Low-Vision People},\n  author = {Ayanzadeh, Aydin and Oates, Tim},\n  booktitle = {Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR) Workshops},\n  year = {2026},\n  eprint = {2604.23970},\n  archivePrefix = {arXiv},\n  primaryClass = {cs.AI},\n  doi = {10.48550/arXiv.2604.23970},\n  url = {https://arxiv.org/abs/2604.23970}\n}","keywords":"Conference paper Accessible navigation An agentic framework that converts a single floor plan image into a structured, retrievable knowledge base for safe, accessible indoor navigation.","doi":"10.48550/arXiv.2604.23970","arxiv":"2604.23970"},"IEEEBigData2025":{"title":"Floorplan2Guide: LLM-Guided Floorplan Parsing for BLV Indoor Navigation","authors":["Aydin Ayanzadeh","Tim Oates"],"venue":"2025 IEEE International Conference on Big Data (BigData)","venueShort":"IEEE BigData 2025","year":"2025","type":"inproceedings","url":"https://arxiv.org/pdf/2512.12177","status":"","bibtex":"@inproceedings{ayanzadeh2025floorplan2guide,\n  title     = {Floorplan2Guide: LLM-Guided Floorplan Parsing for BLV Indoor Navigation},\n  author    = {Ayanzadeh, Aydin and Oates, Tim},\n  booktitle = {2025 IEEE International Conference on Big Data (BigData)},\n  pages     = {7477--7485},\n  year      = {2025},\n  doi       = {10.1109/BigData66926.2025.11401868}\n}","keywords":"Conference paper Accessible navigation Floorplan2Guide transforms floorplans into spatial knowledge graphs and language-guided indoor navigation for blind and low-vision users.","pages":"7477-7485","publisher":"IEEE","doi":"10.1109/BigData66926.2025.11401868","arxiv":"2512.12177"}}</script>
+<script type="application/json" id="pub-data">{"iiswc-2026-workload":{"title":"Characterizing an On-Device Depth-Aware Multimodal Workload in Assistive Navigation for Blind and Low-Vision Users","authors":["Aydin Ayanzadeh","Tim Oates"],"venue":"IEEE International Symposium on Workload Characterization (IISWC)","venueShort":"IISWC 2026","year":"2026","type":"inproceedings","url":"https://doi.org/10.1109/IISWC71020.2026.00067","status":"","bibtex":"@inproceedings{ayanzadeh2026characterizing,\n  title = {Characterizing an On-Device Depth-Aware Multimodal Workload in Assistive Navigation for Blind and Low-Vision Users},\n  author = {Ayanzadeh, Aydin and Oates, Tim},\n  booktitle = {Proceedings of the IEEE International Symposium on Workload Characterization (IISWC)},\n  year = {2026},\n  address = {Boulder, CO, USA},\n  doi = {10.1109/IISWC71020.2026.00067}\n}","keywords":"Conference paper Accessible navigation An end-to-end characterization of an on-device, depth-aware multimodal workload for assistive indoor navigation for blind and low-vision users.","publisher":"IEEE","doi":"10.1109/IISWC71020.2026.00067"},"cvpr-2026-floorplan-agentic":{"title":"LLM-Guided Agentic Floor Plan Parsing for Accessible Indoor Navigation of Blind and Low-Vision People","authors":["Aydin Ayanzadeh","Tim Oates"],"venue":"IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR) Workshops","venueShort":"CVPR 2026 Workshop (GRAIL-V)","year":"2026","type":"inproceedings","url":"https://openaccess.thecvf.com/content/CVPR2026W/GRAIL-V/papers/Ayanzadeh_LLM-Guided_Agentic_Floor_Plan_Parsing_for_Accessible_Indoor_Navigation_of_CVPRW_2026_paper.pdf","status":"","bibtex":"@inproceedings{ayanzadeh2026llm,\n  title = {LLM-Guided Agentic Floor Plan Parsing for Accessible Indoor Navigation of Blind and Low-Vision People},\n  author = {Ayanzadeh, Aydin and Oates, Tim},\n  booktitle = {Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR) Workshops},\n  year = {2026},\n  eprint = {2604.23970},\n  archivePrefix = {arXiv},\n  primaryClass = {cs.AI},\n  doi = {10.48550/arXiv.2604.23970},\n  url = {https://arxiv.org/abs/2604.23970}\n}","keywords":"Conference paper Accessible navigation An agentic framework that converts a single floor plan image into a structured, retrievable knowledge base for safe, accessible indoor navigation.","doi":"10.48550/arXiv.2604.23970","arxiv":"2604.23970"},"IEEEBigData2025":{"title":"Floorplan2Guide: LLM-Guided Floorplan Parsing for BLV Indoor Navigation","authors":["Aydin Ayanzadeh","Tim Oates"],"venue":"2025 IEEE International Conference on Big Data (BigData)","venueShort":"IEEE BigData 2025","year":"2025","type":"inproceedings","url":"https://arxiv.org/pdf/2512.12177","status":"","bibtex":"@inproceedings{ayanzadeh2025floorplan2guide,\n  title     = {Floorplan2Guide: LLM-Guided Floorplan Parsing for BLV Indoor Navigation},\n  author    = {Ayanzadeh, Aydin and Oates, Tim},\n  booktitle = {2025 IEEE International Conference on Big Data (BigData)},\n  pages     = {7477--7485},\n  year      = {2025},\n  doi       = {10.1109/BigData66926.2025.11401868}\n}","keywords":"Conference paper Accessible navigation Floorplan2Guide transforms floorplans into spatial knowledge graphs and language-guided indoor navigation for blind and low-vision users.","pages":"7477-7485","publisher":"IEEE","doi":"10.1109/BigData66926.2025.11401868","arxiv":"2512.12177"}}</script>
 </head>
 <body class="ds">
 <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" class="visually-hidden" aria-hidden="true" focusable="false">
@@ -172,7 +183,7 @@
       <ul class="paper-byline" aria-label="Authors"><li class="me">Aydin Ayanzadeh</li><li>Tim Oates</li></ul>
       <p class="paper-affil">University of Maryland, Baltimore County</p>
       <p class="paper-hero__brief"><span class="paper-hero__brief-k">In brief</span>An end-to-end characterization of an on-device, depth-aware multimodal workload for assistive indoor navigation for blind and low-vision users.</p>
-      <p class="paper-actions"><a class="button button--primary" href="https://github.com/Ayanzadeh93/IISWIC-2026-paper_" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-code"/></svg>Code</a><a class="button" href="#cite"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-quote"/></svg>Cite</a></p>
+      <p class="paper-actions"><a class="button button--primary" href="https://doi.org/10.1109/IISWC71020.2026.00067" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-external"/></svg>Publisher version</a><a class="button" href="https://github.com/Ayanzadeh93/IISWIC-2026-paper_" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-code"/></svg>Code</a><a class="button" href="#cite"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-quote"/></svg>Cite</a></p>
     </div>
   </header>
   <div class="wrap paper-layout">
@@ -203,7 +214,7 @@
       <section id="abstract" aria-labelledby="abstract-h">
         <h2 id="abstract-h">Abstract</h2>
         <p class="abstract">Assistive visual navigation for blind and low-vision users is shifting from geometry-only pipelines to detector-plus-small-multimodal-LLM (sMLLM) pipelines that deliver semantically grounded guidance. The resulting workload, however, has not been systematically characterized: prior studies emphasize API latency or natural-language quality and ignore on-device systems behaviour. We present the first end-to-end workload characterization of a two-stage YOLO + sMLLM pipeline operating under a hard 300 ms per-frame safety service-level objective (SLO). We expose all five execution phases—detector inference, vision-encoder embedding, MLLM prefill, autoregressive decode, and KV-cache materialization—and introduce a thirteen-group metric taxonomy that unifies compute, memory hierarchy, interconnect, energy, latency tails, throughput, LLM-phase, visual-token, scheduling, thermal/DVFS, SLO, quality, and robustness. The taxonomy is instantiated through NVML, DCGM, Nsight Systems/Compute, RAPL, pyJoules, and Linux perf. Across four detector × sMLLM configurations and three urgency-stratified scene suites, we identify two principal bottlenecks: decode-bound tail latency that produces an order-of-magnitude gap between mean and p99, and visual-token inflation that drives prefill cost super-linearly with input resolution. We further show that detector-side optimization is a low-leverage knob (4–6% of frame energy), whereas output-token capping, INT8 quantization, and visual-token pruning recover up to 27% of safety goodput. We release a per-frame CSV schema, instrumentation hooks, and figure-regenerating scripts as a reproducible IISWC artifact.</p>
-        <p class="note">Abstract from the manuscript in the author’s IISWC 2026 paper repository. The paper was accepted at the IEEE International Symposium on Workload Characterization (IISWC) 2026 in Boulder, Colorado; the proceedings record is not public yet, so no DOI or page numbers are listed here. They will be added once the proceedings version is available.</p>
+        <p class="note">The abstract above is from an earlier author manuscript. See IEEE Xplore for the published version of record, added November 4, 2026.</p>
         <p class="note">Note: the IISWC 2026 program lists this paper under a slightly different title, “Characterizing an On-Device Depth-Aware Multimodal Pipeline for Real-Time Assistive Navigation Assistance to Blind Users”.</p>
       </section>
       <section id="results" aria-labelledby="results-h">
@@ -218,6 +229,7 @@
       <section id="resources" aria-labelledby="resources-h">
         <h2 id="resources-h">Resources</h2>
         <dl class="kv">
+          <div><dt>Version of record</dt><dd><a href="https://ieeexplore.ieee.org/abstract/document/11766185" target="_blank" rel="noopener noreferrer">IEEE Xplore</a></dd></div>
           <div><dt>Conference program</dt><dd><a href="https://iiswc.org/iiswc2026/program.html" target="_blank" rel="noopener noreferrer">IISWC 2026 program</a></dd></div>
         </dl>
       </section>
@@ -229,7 +241,8 @@
   author = {Ayanzadeh, Aydin and Oates, Tim},
   booktitle = {Proceedings of the IEEE International Symposium on Workload Characterization (IISWC)},
   year = {2026},
-  address = {Boulder, CO, USA}
+  address = {Boulder, CO, USA},
+  doi = {10.1109/IISWC71020.2026.00067}
 }</pre>
           <p class="bibtex__actions">
             <button class="button button--sm button--primary" type="button" data-bibtex-copy hidden><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-copy"/></svg>Copy BibTeX</button>
@@ -273,6 +286,7 @@
           <div><dt>Year</dt><dd>2026</dd></div>
           <div><dt>Type</dt><dd>Conference paper</dd></div>
           <div><dt>Research thread</dt><dd><a href="/publications.html?topic=navigation">Accessible navigation</a></dd></div>
+          <div><dt>DOI</dt><dd><a href="https://doi.org/10.1109/IISWC71020.2026.00067" target="_blank" rel="noopener noreferrer">10.1109/IISWC71020.2026.00067</a></dd></div>
         </dl>
       </div>
       <nav class="aside-nav" aria-label="On this page">

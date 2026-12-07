@@ -135,13 +135,15 @@
       "venue": "IEEE International Symposium on Workload Characterization (IISWC)",
       "venue_short": "IISWC 2026",
       "venue_line": "IEEE International Symposium on Workload Characterization (IISWC) 2026",
-      "status": "accepted",
+      "status": "published",
+      "publisher": "IEEE",
+      "doi": "10.1109/IISWC71020.2026.00067",
       "topic": "navigation",
       "selected": true,
       "summary": "An end-to-end characterization of an on-device, depth-aware multimodal workload for assistive indoor navigation for blind and low-vision users.",
-      "bibtex": "@inproceedings{ayanzadeh2026characterizing,\n  title = {Characterizing an On-Device Depth-Aware Multimodal Workload in Assistive Navigation for Blind and Low-Vision Users},\n  author = {Ayanzadeh, Aydin and Oates, Tim},\n  booktitle = {Proceedings of the IEEE International Symposium on Workload Characterization (IISWC)},\n  year = {2026},\n  address = {Boulder, CO, USA}\n}",
+      "bibtex": "@inproceedings{ayanzadeh2026characterizing,\n  title = {Characterizing an On-Device Depth-Aware Multimodal Workload in Assistive Navigation for Blind and Low-Vision Users},\n  author = {Ayanzadeh, Aydin and Oates, Tim},\n  booktitle = {Proceedings of the IEEE International Symposium on Workload Characterization (IISWC)},\n  year = {2026},\n  address = {Boulder, CO, USA},\n  doi = {10.1109/IISWC71020.2026.00067}\n}",
       "page": {
-        "description": "An on-device depth-aware multimodal workload for assistive indoor navigation for blind and low-vision users. Accepted at IISWC 2026.",
+        "description": "An on-device depth-aware multimodal workload for assistive indoor navigation for blind and low-vision users. Published in the IEEE IISWC 2026 proceedings.",
         "figures": [
           {
             "caption": "Figure 2. Two-stage workload with the sMLLM split into vision-encoder, prefill, and decode sub-stages. The dashed region is wrapped with NVML/DCGM (GPU energy, clocks, throttle), RAPL+pyJoules (CPU and DRAM energy), Nsight Systems (kernel timeline), and perf (CPU IPC, DRAM bandwidth). Redraw of the paper’s Figure 2.",
@@ -161,10 +163,15 @@
           "Assistive visual navigation for blind and low-vision users is shifting from geometry-only pipelines to detector-plus-small-multimodal-LLM (sMLLM) pipelines that deliver semantically grounded guidance. The resulting workload, however, has not been systematically characterized: prior studies emphasize API latency or natural-language quality and ignore on-device systems behaviour. We present the first end-to-end workload characterization of a two-stage YOLO + sMLLM pipeline operating under a hard 300 ms per-frame safety service-level objective (SLO). We expose all five execution phases—detector inference, vision-encoder embedding, MLLM prefill, autoregressive decode, and KV-cache materialization—and introduce a thirteen-group metric taxonomy that unifies compute, memory hierarchy, interconnect, energy, latency tails, throughput, LLM-phase, visual-token, scheduling, thermal/DVFS, SLO, quality, and robustness. The taxonomy is instantiated through NVML, DCGM, Nsight Systems/Compute, RAPL, pyJoules, and Linux perf. Across four detector × sMLLM configurations and three urgency-stratified scene suites, we identify two principal bottlenecks: decode-bound tail latency that produces an order-of-magnitude gap between mean and p99, and visual-token inflation that drives prefill cost super-linearly with input resolution. We further show that detector-side optimization is a low-leverage knob (4–6% of frame energy), whereas output-token capping, INT8 quantization, and visual-token pruning recover up to 27% of safety goodput. We release a per-frame CSV schema, instrumentation hooks, and figure-regenerating scripts as a reproducible IISWC artifact."
         ],
         "notes": [
-          "Abstract from the manuscript in the author’s IISWC 2026 paper repository. The paper was accepted at the IEEE International Symposium on Workload Characterization (IISWC) 2026 in Boulder, Colorado; the proceedings record is not public yet, so no DOI or page numbers are listed here. They will be added once the proceedings version is available.",
+          "The abstract above is from an earlier author manuscript. See IEEE Xplore for the published version of record, added November 4, 2026.",
           "Note: the IISWC 2026 program lists this paper under a slightly different title, “Characterizing an On-Device Depth-Aware Multimodal Pipeline for Real-Time Assistive Navigation Assistance to Blind Users”."
         ],
         "resources": [
+          {
+            "label": "Version of record",
+            "text": "IEEE Xplore",
+            "url": "https://ieeexplore.ieee.org/abstract/document/11766185"
+          },
           {
             "label": "Conference program",
             "text": "IISWC 2026 program",
