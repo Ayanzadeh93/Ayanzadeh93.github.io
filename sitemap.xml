@@ -514,6 +514,12 @@
         <priority>0.5</priority>
     </url>
     <url>
+        <loc>https://www.ayanzadeh.com/claude-code-encyclopedia/academic-skills/venues/fc/</loc>
+        <lastmod>2026-12-07</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.5</priority>
+    </url>
+    <url>
         <loc>https://www.ayanzadeh.com/claude-code-encyclopedia/academic-skills/venues/focs/</loc>
         <lastmod>2026-12-07</lastmod>
         <changefreq>monthly</changefreq>
@@ -706,6 +712,12 @@
         <priority>0.5</priority>
     </url>
     <url>
+        <loc>https://www.ayanzadeh.com/claude-code-encyclopedia/academic-skills/venues/ipdps/</loc>
+        <lastmod>2026-12-07</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.5</priority>
+    </url>
+    <url>
         <loc>https://www.ayanzadeh.com/claude-code-encyclopedia/academic-skills/venues/iros/</loc>
         <lastmod>2026-12-07</lastmod>
         <changefreq>monthly</changefreq>
@@ -874,6 +886,12 @@
         <priority>0.5</priority>
     </url>
     <url>
+        <loc>https://www.ayanzadeh.com/claude-code-encyclopedia/academic-skills/venues/raid/</loc>
+        <lastmod>2026-12-07</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.5</priority>
+    </url>
+    <url>
         <loc>https://www.ayanzadeh.com/claude-code-encyclopedia/academic-skills/venues/re/</loc>
         <lastmod>2026-12-07</lastmod>
         <changefreq>monthly</changefreq>
@@ -893,6 +911,12 @@
     </url>
     <url>
         <loc>https://www.ayanzadeh.com/claude-code-encyclopedia/academic-skills/venues/saner/</loc>
+        <lastmod>2026-12-07</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.5</priority>
+    </url>
+    <url>
+        <loc>https://www.ayanzadeh.com/claude-code-encyclopedia/academic-skills/venues/sc/</loc>
         <lastmod>2026-12-07</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.5</priority>

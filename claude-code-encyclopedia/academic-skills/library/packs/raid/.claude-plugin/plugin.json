@@ -1,0 +1,21 @@
+{
+  "name": "raid-conference-skills",
+  "version": "0.1.0",
+  "description": "Conference skills for RAID.",
+  "skills": [
+    "./skills/raid-topic-selection",
+    "./skills/raid-workflow",
+    "./skills/raid-writing-style",
+    "./skills/raid-related-work",
+    "./skills/raid-experiments",
+    "./skills/raid-reproducibility",
+    "./skills/raid-supplementary",
+    "./skills/raid-artifact",
+    "./skills/raid-submission",
+    "./skills/raid-review-process",
+    "./skills/raid-author-response",
+    "./skills/raid-camera-ready",
+    "./skills/raid-oral",
+    "./skills/raid-poster"
+  ]
+}

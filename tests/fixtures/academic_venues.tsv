@@ -45,6 +45,7 @@ eurosp	EuroS&P	security	conference	NEW	NEW	NEW	A	A	C	23	stored
 eurosys	EuroSys	systems	conference	A	A	A	A	A	A	5	stored
 facct	FAccT	hci	conference	-	-	-	-	-	-	-	stored
 fast	FAST	systems	conference	A	A	A	A	A	A	5	stored
+fc	FC	security	conference	B	B	A	A	A	C	22	stored
 focs	FOCS	theory	conference	A*	A*	A*	A*	A*	A	41	stored
 fpga	FPGA	systems	conference	-	-	-	TBR	A	B	6	stored
 fse	FSE	plse	conference	A*	A*	A*	A*	A*	A	27	live
@@ -75,6 +76,7 @@ imc	IMC	networks	conference	A	A	A	A	A	B	14	stored
 imwut	IMWUT	hci	journal	-	-	-	-	-	-	-	stored
 infocom	INFOCOM	networks	conference	A*	A*	A*	A*	A*	A	13	live
 interspeech	Interspeech	nlp	conference	A	A	A	A	A	B	48	stored
+ipdps	IPDPS	systems	conference	A	A	A	A	A	B	7	stored
 iros	IROS	robotics	conference	A	A	A	A	A	C	59	stored
 isca	ISCA	systems	conference	A*	A*	A*	A*	A*	A	5	stored
 ismar	ISMAR	graphics	conference	A*	A*	A*	A*	A*	B	48	live
@@ -103,10 +105,12 @@ pldi	PLDI	plse	conference	A*	A*	A*	A*	A*	A	27	live
 podc	PODC	theory	conference	A*	A*	A*	A*	A*	B	6	live
 pods	PODS	data	conference	A*	A*	A*	A*	A*	B	36	live
 popl	POPL	plse	conference	A*	A*	A*	A*	A*	A	27	live
+raid	RAID	security	conference	A	A	A	A	A	B	21	stored
 re	RE	plse	conference	A	A	A	A	A	B	28	stored
 recsys	RecSys	data	conference	B	B	A	A	A	B	36	stored
 rss	RSS	robotics	conference	A*	-	-	TBR	-	-	-	stored
 saner	SANER	plse	conference	-	-	A	A	A	B	29	stored
+sc	SC	systems	conference	A	A	A	A	A	A	5	stored
 sigcomm	SIGCOMM	networks	conference	A*	A*	A*	A*	A*	A	13	live
 sigcse	SIGCSE	hci	conference	A	A	A	A	A	-	-	stored
 siggraph	SIGGRAPH	graphics	conference	A*	A*	A*	A*	A*	A	47	stored

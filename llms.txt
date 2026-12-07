@@ -14,7 +14,7 @@
 - [Publications](https://www.ayanzadeh.com/publications.html): peer-reviewed papers and preprints, each with its own page (abstract, figures, citation)
 - [All publications as BibTeX](https://www.ayanzadeh.com/assets/publications.bib)
 - [Projects](https://www.ayanzadeh.com/projects/): FloorPlan2Guide, WildfireVLM, medical segmentation, and more
-- [Academic skills finder](https://www.ayanzadeh.com/claude-code-encyclopedia/academic-skills/): 1,812 agent skills in 130 computer science venue packs, plus 9 for any venue, by conference name, CORE rank (ICORE 2026), CCF class (7th edition, 2026), field and paper stage. Machine-readable index: https://www.ayanzadeh.com/claude-code-encyclopedia/academic-skills/data/index.json (its `parts` is the number of index-1.json, index-2.json, ... beside it, which hold the venues and skills)
+- [Academic skills finder](https://www.ayanzadeh.com/claude-code-encyclopedia/academic-skills/): 1,868 agent skills in 134 computer science venue packs, plus 9 for any venue, by conference name, CORE rank (ICORE 2026), CCF class (7th edition, 2026), field and paper stage. Machine-readable index: https://www.ayanzadeh.com/claude-code-encyclopedia/academic-skills/data/index.json (its `parts` is the number of index-1.json, index-2.json, ... beside it, which hold the venues and skills)
 - [Contact](https://www.ayanzadeh.com/contact.html): collaboration contact details
 - [Blog](https://www.ayanzadeh.com/blog.html): research notes
 - [Curriculum vitae](https://www.ayanzadeh.com/cv.html): education, research experience, publications, teaching, honors and service

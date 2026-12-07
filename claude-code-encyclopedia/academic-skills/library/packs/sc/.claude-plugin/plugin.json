@@ -1,0 +1,21 @@
+{
+  "name": "sc-conference-skills",
+  "version": "0.1.0",
+  "description": "Conference skills for SC.",
+  "skills": [
+    "./skills/sc-topic-selection",
+    "./skills/sc-workflow",
+    "./skills/sc-writing-style",
+    "./skills/sc-related-work",
+    "./skills/sc-experiments",
+    "./skills/sc-reproducibility",
+    "./skills/sc-supplementary",
+    "./skills/sc-artifact",
+    "./skills/sc-submission",
+    "./skills/sc-review-process",
+    "./skills/sc-author-response",
+    "./skills/sc-camera-ready",
+    "./skills/sc-oral",
+    "./skills/sc-poster"
+  ]
+}
