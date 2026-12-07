@@ -1,0 +1,21 @@
+{
+  "name": "fc-conference-skills",
+  "version": "0.1.0",
+  "description": "Conference skills for Financial Cryptography.",
+  "skills": [
+    "./skills/fc-topic-selection",
+    "./skills/fc-workflow",
+    "./skills/fc-writing-style",
+    "./skills/fc-related-work",
+    "./skills/fc-experiments",
+    "./skills/fc-reproducibility",
+    "./skills/fc-supplementary",
+    "./skills/fc-artifact",
+    "./skills/fc-submission",
+    "./skills/fc-review-process",
+    "./skills/fc-author-response",
+    "./skills/fc-camera-ready",
+    "./skills/fc-oral",
+    "./skills/fc-poster"
+  ]
+}

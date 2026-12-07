@@ -60,7 +60,7 @@ test("the parts are asked for once each, under the id of the index, and joined i
   assert.deepEqual(got.asked, ["default data/index.json", ...parts.map((_, i) => `default data/index-${i + 1}.json?v=${head.id}`)]);
   assert.deepEqual(got.index, index);
   assert.ok(head.parts > 1 && !head.venues && !head.skills, "the head holds neither list");
-  assert.equal(index.venues.length, 130);
+  assert.equal(index.venues.length, 134);
 });
 test("a missing part, or a part of another build, is fetched again past the cache", async () => {
   for (const bad of [null, other(parts[1])]) {
@@ -87,7 +87,7 @@ test("the one-file index of before the split, still in a browser's cache, is use
 
 /* ---------- data ---------- */
 test("the index agrees with the venue fixture", () => {
-  assert.equal(FIX.length, 130);
+  assert.equal(FIX.length, 134);
   same(lib.venues.map(v => v.id), FIX.map(v => v.id));
   for (const v of lib.venues) {
     const want = fixture.get(v.id);
@@ -111,10 +111,10 @@ test("the index agrees with the venue fixture", () => {
     assert.equal(v.rank, want.core, v.id); assert.equal(v.ccf || "none", want.ccf, v.id);
     assert.equal(v.count, lib.byVenue.get(v.id).skills.length, v.id);
   }
-  assert.deepEqual(encyclopedia.counts, { skills: 1812, venues: 130, shared: 9 });
+  assert.deepEqual(encyclopedia.counts, { skills: 1868, venues: 134, shared: 9 });
 });
 test("every skill row matches its file", () => {
-  assert.equal(lib.skills.length, 1839);
+  assert.equal(lib.skills.length, 1895);
   for (const s of lib.skills) {
     const text = readFileSync(join(base, "library", s.path, "SKILL.md"), "utf8");
     const body = text.slice(text.indexOf("\n---\n", 4) + 5);
@@ -258,7 +258,7 @@ test("fields match the venues of the field", () => {
     }
   }
   for (const [q, area] of [["vision", "vision"], ["data", "data"], ["ar", "graphics"], ["se", "plse"], ["pl", "plse"], ["robots", "robotics"], ["security", "security"], ["vision rebuttal", "vision"]])
-    same(venues(q), where(v => v.area === area), q);
+    same(venues(q), where(v => v.area === area || (q === "data" && v.id === "fc")), q); /* FC is "... and Data Security" */
   same(venues("area:nosuchfield"), []);
   assert.deepEqual(new Set(venues("accessibility poster").slice(0, 4)), new Set(["chi-access", "assets", "w4a", "taccess"]));
   assert.deepEqual(new Set(venues("a11y").slice(0, 4)), new Set(["chi-access", "assets", "w4a", "taccess"]));
@@ -313,7 +313,7 @@ test("other fields of the query language", () => {
 });
 test("text that cannot be read finds nothing, and hostile text does not throw", () => {
   for (const q of ["计算机视觉", "Компьютерное зрение", "???", "😀", "مؤتمر"]) same(run(q).skills, [], q);
-  for (const q of ["", " ", null, undefined]) assert.equal(run(q).skills.length, 1839);
+  for (const q of ["", " ", null, undefined]) assert.equal(run(q).skills.length, 1895);
   for (const q of ["((((", "a*b+c[", "\\", "core:", "ccf:z", "core:<script>", "‮​", "x".repeat(5000), "constructor", "__proto__", "core:constructor", "ccf:toString", "'".repeat(160), "a/".repeat(80), "core ".repeat(40)]) {
     assert.doesNotThrow(() => { run(q); core.suggest(lib, q); core.parseQuery(q); core.parseQuery(q, lib); }, q);
   }
@@ -591,7 +591,7 @@ test("Markdown: every file in the library parses, quickly, with no text lost", (
     }
   };
   walk(join(base, "library"));
-  assert.equal(files, 5604);
+  assert.equal(files, 5776);
   assert.ok(Date.now() - started < 20000);
 });
 test("Markdown: hostile input finishes quickly and never overflows the stack", () => {

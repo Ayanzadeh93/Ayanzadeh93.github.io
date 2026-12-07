@@ -1,0 +1,21 @@
+{
+  "name": "ipdps-conference-skills",
+  "version": "0.1.0",
+  "description": "Conference skills for IPDPS.",
+  "skills": [
+    "./skills/ipdps-topic-selection",
+    "./skills/ipdps-workflow",
+    "./skills/ipdps-writing-style",
+    "./skills/ipdps-related-work",
+    "./skills/ipdps-experiments",
+    "./skills/ipdps-reproducibility",
+    "./skills/ipdps-supplementary",
+    "./skills/ipdps-artifact",
+    "./skills/ipdps-submission",
+    "./skills/ipdps-review-process",
+    "./skills/ipdps-author-response",
+    "./skills/ipdps-camera-ready",
+    "./skills/ipdps-oral",
+    "./skills/ipdps-poster"
+  ]
+}

@@ -102,6 +102,7 @@ No pack in this repository is CORE B yet. The B list is large, and it is not sta
 | EuroS&P | [eurosp](../eurosp/) |
 | EuroSys | [eurosys](../eurosys/) |
 | FAST | [fast](../fast/) |
+| Financial Cryptography | [fc](../fc/) |
 | FPGA | [fpga](../fpga/) |
 | GECCO | [gecco](../gecco/) |
 | HotOS | [hotos](../hotos/) |
@@ -115,6 +116,7 @@ No pack in this repository is CORE B yet. The B list is large, and it is not sta
 | ICWSM | [icwsm](../icwsm/) |
 | IMC | [imc](../imc/) |
 | Interspeech | [interspeech](../interspeech/) |
+| IPDPS | [ipdps](../ipdps/) |
 | IROS | [iros](../iros/) |
 | ISMB | [ismb](../ismb/) |
 | ISSTA | [issta](../issta/) |
@@ -129,9 +131,11 @@ No pack in this repository is CORE B yet. The B list is large, and it is not sta
 | OOPSLA | [oopsla](../oopsla/) |
 | IEEE VIS | [vis](../vis/) |
 | PETS | [pets](../pets/) |
+| RAID | [raid](../raid/) |
 | RE | [re](../re/) |
 | RecSys | [recsys](../recsys/) |
 | SANER | [saner](../saner/) |
+| SC | [sc](../sc/) |
 | SIGCSE | [sigcse](../sigcse/) |
 | SIGSPATIAL | [sigspatial](../sigspatial/) |
 | UAI | [uai](../uai/) |

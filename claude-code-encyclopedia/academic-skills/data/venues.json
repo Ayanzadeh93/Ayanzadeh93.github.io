@@ -1419,6 +1419,37 @@
       }
     },
     {
+      "id": "fc",
+      "name": "FC",
+      "fullName": "Financial Cryptography and Data Security",
+      "aliases": [
+        "Financial Cryptography",
+        "Financial Crypto",
+        "FC27"
+      ],
+      "area": "security",
+      "field": "Financial cryptography and data security",
+      "kind": "conference",
+      "call": "https://fc27.ifca.ai/cfp.html",
+      "core": {
+        "status": "ranked",
+        "rank": "A",
+        "id": 533,
+        "title": "Financial Cryptography and Data Security Conference",
+        "history": {
+          "CORE2018": "B",
+          "CORE2020": "B",
+          "CORE2021": "A",
+          "CORE2023": "A",
+          "ICORE2026": "A"
+        }
+      },
+      "ccf": {
+        "rank": "C",
+        "page": 22
+      }
+    },
+    {
       "id": "focs",
       "name": "FOCS",
       "fullName": "IEEE Symposium on Foundations of Computer Science",
@@ -2326,6 +2357,37 @@
       }
     },
     {
+      "id": "ipdps",
+      "name": "IPDPS",
+      "fullName": "IEEE International Parallel and Distributed Processing Symposium",
+      "aliases": [
+        "IPPS",
+        "IEEE IPDPS",
+        "International Parallel and Distributed Processing Symposium"
+      ],
+      "area": "systems",
+      "field": "Parallel and distributed processing",
+      "kind": "conference",
+      "call": "https://www.ipdps.org/ipdps2027/2027-call-for-papers.html",
+      "core": {
+        "status": "ranked",
+        "rank": "A",
+        "id": 688,
+        "title": "IEEE International Parallel and Distributed Processing Symposium (was IPPS and SPDP)",
+        "history": {
+          "CORE2018": "A",
+          "CORE2020": "A",
+          "CORE2021": "A",
+          "CORE2023": "A",
+          "ICORE2026": "A"
+        }
+      },
+      "ccf": {
+        "rank": "B",
+        "page": 7
+      }
+    },
+    {
       "id": "iros",
       "name": "IROS",
       "fullName": "IEEE/RSJ International Conference on Intelligent Robots and Systems",
@@ -3114,6 +3176,37 @@
       }
     },
     {
+      "id": "raid",
+      "name": "RAID",
+      "fullName": "International Symposium on Research in Attacks, Intrusions and Defenses",
+      "aliases": [
+        "Research in Attacks, Intrusions and Defenses",
+        "Recent Advances in Intrusion Detection",
+        "RAID Symposium"
+      ],
+      "area": "security",
+      "field": "Attacks, intrusions and defenses",
+      "kind": "conference",
+      "call": "https://raid2026.org/call.html",
+      "core": {
+        "status": "ranked",
+        "rank": "A",
+        "id": 1408,
+        "title": "The International Symposium on Research in Attacks, Intrusions and Defenses (was International Symposium on Recent Advances in Intrusion Detection)",
+        "history": {
+          "CORE2018": "A",
+          "CORE2020": "A",
+          "CORE2021": "A",
+          "CORE2023": "A",
+          "ICORE2026": "A"
+        }
+      },
+      "ccf": {
+        "rank": "B",
+        "page": 21
+      }
+    },
+    {
       "id": "re",
       "name": "RE",
       "fullName": "IEEE International Requirements Engineering Conference",
@@ -3220,6 +3313,38 @@
       "ccf": {
         "rank": "B",
         "page": 29
+      }
+    },
+    {
+      "id": "sc",
+      "name": "SC",
+      "fullName": "International Conference for High Performance Computing, Networking, Storage and Analysis",
+      "aliases": [
+        "Supercomputing Conference",
+        "SC conference",
+        "SC27",
+        "ACM/IEEE Supercomputing"
+      ],
+      "area": "systems",
+      "field": "High performance computing, networking, storage and analysis",
+      "kind": "conference",
+      "call": "https://sc27.supercomputing.org/program/papers/",
+      "core": {
+        "status": "ranked",
+        "rank": "A",
+        "id": 77,
+        "title": "International Conference for High Performance Computing, Networking, Storage and Analysis (was Supercomputing Conference)",
+        "history": {
+          "CORE2018": "A",
+          "CORE2020": "A",
+          "CORE2021": "A",
+          "CORE2023": "A",
+          "ICORE2026": "A"
+        }
+      },
+      "ccf": {
+        "rank": "A",
+        "page": 5
       }
     },
     {

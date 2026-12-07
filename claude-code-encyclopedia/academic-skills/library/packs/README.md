@@ -142,5 +142,9 @@ These packs are the unit we will publish later. They are not a marketplace packa
 | Requirements engineering | RE | [packs/re](re/) | 14 |
 | Model-driven engineering | MODELS | [packs/models](models/) | 14 |
 | Software analysis, evolution and reengineering | SANER | [packs/saner](saner/) | 14 |
+| Financial cryptography and data security | Financial Cryptography | [packs/fc](fc/) | 14 |
+| Attacks, intrusions and defenses | RAID | [packs/raid](raid/) | 14 |
+| High performance computing, networking, storage and analysis | SC | [packs/sc](sc/) | 14 |
+| Parallel and distributed processing | IPDPS | [packs/ipdps](ipdps/) | 14 |
 
 ARR is the upload for ACL, EMNLP, NAACL, and EACL. Those conference packs do not replace it.
