@@ -956,6 +956,37 @@
       }
     },
     {
+      "id": "csf",
+      "name": "CSF",
+      "fullName": "IEEE Computer Security Foundations Symposium",
+      "aliases": [
+        "CSFW",
+        "Computer Security Foundations Symposium",
+        "IEEE CSF"
+      ],
+      "area": "security",
+      "field": "Foundations of computer security",
+      "kind": "conference",
+      "call": "https://csf2027.ieee-security.org/cfp.html",
+      "core": {
+        "status": "ranked",
+        "rank": "A",
+        "id": 599,
+        "title": "IEEE Computer Security Foundations Symposium (was CSFW)",
+        "history": {
+          "CORE2018": "A",
+          "CORE2020": "A",
+          "CORE2021": "A",
+          "CORE2023": "A",
+          "ICORE2026": "A"
+        }
+      },
+      "ccf": {
+        "rank": "B",
+        "page": 21
+      }
+    },
+    {
       "id": "cvpr",
       "name": "CVPR",
       "fullName": "IEEE/CVF Conference on Computer Vision and Pattern Recognition",
@@ -1277,6 +1308,38 @@
       "ccf": {
         "rank": "A",
         "page": 20
+      }
+    },
+    {
+      "id": "eurosp",
+      "name": "EuroS&P",
+      "fullName": "IEEE European Symposium on Security and Privacy",
+      "aliases": [
+        "EuroSP",
+        "Euro S&P",
+        "IEEE EuroS&P",
+        "European Symposium on Security and Privacy"
+      ],
+      "area": "security",
+      "field": "Security and privacy",
+      "kind": "conference",
+      "call": "https://www.ieee-security.org/TC/EuroSP2027/cfp.html",
+      "core": {
+        "status": "ranked",
+        "rank": "A",
+        "id": 2185,
+        "title": "IEEE European Symposium on Security and Privacy",
+        "history": {
+          "CORE2018": "NEW",
+          "CORE2020": "NEW",
+          "CORE2021": "NEW",
+          "CORE2023": "A",
+          "ICORE2026": "A"
+        }
+      },
+      "ccf": {
+        "rank": "C",
+        "page": 23
       }
     },
     {
@@ -1849,6 +1912,37 @@
       "ccf": {
         "rank": "A",
         "page": 57
+      }
+    },
+    {
+      "id": "icpc",
+      "name": "ICPC",
+      "fullName": "IEEE/ACM International Conference on Program Comprehension",
+      "aliases": [
+        "IWPC",
+        "International Conference on Program Comprehension",
+        "program comprehension conference"
+      ],
+      "area": "plse",
+      "field": "Program comprehension",
+      "kind": "conference",
+      "call": "https://conf.researchr.org/track/icpc-2027/icpc-2027-research-track",
+      "core": {
+        "status": "ranked",
+        "rank": "A",
+        "id": 1181,
+        "title": "IEEE International Conference on Program Comprehension (previously IWPC, changed in 2006)",
+        "history": {
+          "CORE2018": "C",
+          "CORE2020": "C",
+          "CORE2021": "A",
+          "CORE2023": "A",
+          "ICORE2026": "A"
+        }
+      },
+      "ccf": {
+        "rank": "B",
+        "page": 28
       }
     },
     {
@@ -2614,6 +2708,37 @@
       "ccf": {
         "rank": "B",
         "page": 14
+      }
+    },
+    {
+      "id": "msr",
+      "name": "MSR",
+      "fullName": "International Conference on Mining Software Repositories",
+      "aliases": [
+        "Mining Software Repositories",
+        "MSR conference",
+        "Working Conference on Mining Software Repositories"
+      ],
+      "area": "plse",
+      "field": "Mining software repositories",
+      "kind": "conference",
+      "call": "https://2027.msrconf.org/track/msr-2027-technical-papers",
+      "core": {
+        "status": "ranked",
+        "rank": "A",
+        "id": 711,
+        "title": "IEEE International Working Conference on Mining Software Repositories",
+        "history": {
+          "CORE2018": "A",
+          "CORE2020": "A",
+          "CORE2021": "A",
+          "CORE2023": "A",
+          "ICORE2026": "A"
+        }
+      },
+      "ccf": {
+        "rank": "C",
+        "page": 31
       }
     },
     {

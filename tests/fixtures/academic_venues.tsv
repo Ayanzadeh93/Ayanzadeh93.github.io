@@ -28,6 +28,7 @@ conext	CoNEXT	networks	conference	A	A	A	A	A	B	14	stored
 corl	CoRL	robotics	conference	-	-	-	Unranked	Unranked	-	-	stored
 crypto	CRYPTO	security	conference	A*	A*	A*	A*	A*	A	20	live
 cscw	CSCW	hci	conference	A	A	A	A	A	A	64	live
+csf	CSF	security	conference	A	A	A	A	A	B	21	stored
 cvpr	CVPR	vision	conference	A*	A*	A*	A*	A*	A	57	stored
 dac	DAC	systems	conference	A	-	-	TBR	A*	A	5	live
 date	DATE	systems	conference	B	B	B	B	A	B	6	stored
@@ -40,6 +41,7 @@ ecoop	ECOOP	plse	conference	A	A	A	A	A	B	28	stored
 emnlp	EMNLP	nlp	conference	A	A	A	A*	A*	B	58	stored
 esop	ESOP	plse	conference	A	A	A	A	A	-	-	stored
 eurocrypt	Eurocrypt	security	conference	A*	A*	A*	A*	A*	A	20	stored
+eurosp	EuroS&P	security	conference	NEW	NEW	NEW	A	A	C	23	stored
 eurosys	EuroSys	systems	conference	A	A	A	A	A	A	5	stored
 facct	FAccT	hci	conference	-	-	-	-	-	-	-	stored
 fast	FAST	systems	conference	A	A	A	A	A	A	5	stored
@@ -61,6 +63,7 @@ icfp	ICFP	plse	conference	A*	A*	A	A	A	B	28	stored
 iclr	ICLR	ml	conference	-	-	A*	A*	A*	A	57	stored
 icme	ICME	vision	conference	B	B	A	A	A	B	48	stored
 icml	ICML	ml	conference	A*	A*	A*	A*	A*	A	57	stored
+icpc	ICPC	plse	conference	C	C	A	A	A	B	28	stored
 icra	ICRA	robotics	conference	B	B	B (needs review)	A*	A*	B	58	live
 ics	ICS	systems	conference	A	A	A	A	A	B	7	stored
 icse	ICSE	plse	conference	A*	A*	A*	A*	A*	A	27	stored
@@ -86,6 +89,7 @@ middleware	Middleware	systems	conference	A	A	A	A	A	B	29	stored
 mmsys	MMSys	vision	conference	-	-	-	-	A	-	-	stored
 mobicom	MobiCom	networks	conference	A*	A*	A*	A*	A*	A	13	live
 mobisys	MobiSys	networks	conference	B	B	B	A	A	B	14	stored
+msr	MSR	plse	conference	A	A	A	A	A	C	31	stored
 naacl	NAACL	nlp	conference	A	A	A	A	A	B	58	stored
 ndss	NDSS	security	conference	A*	A*	A*	A*	A*	A	20	live
 neurips	NeurIPS	ml	conference	A*	A*	A*	A*	A*	A	57	stored

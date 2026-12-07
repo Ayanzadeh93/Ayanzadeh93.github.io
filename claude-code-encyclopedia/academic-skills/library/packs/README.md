@@ -134,5 +134,9 @@ These packs are the unit we will publish later. They are not a marketplace packa
 | Artificial intelligence and statistics | AISTATS | [packs/aistats](aistats/) | 14 |
 | Web and social media research | ICWSM | [packs/icwsm](icwsm/) | 14 |
 | User modeling and personalization | UMAP | [packs/umap](umap/) | 14 |
+| Program comprehension | ICPC | [packs/icpc](icpc/) | 14 |
+| Mining software repositories | MSR | [packs/msr](msr/) | 14 |
+| Foundations of computer security | CSF | [packs/csf](csf/) | 14 |
+| Security and privacy | EuroS&P | [packs/eurosp](eurosp/) | 14 |
 
 ARR is the upload for ACL, EMNLP, NAACL, and EACL. Those conference packs do not replace it.

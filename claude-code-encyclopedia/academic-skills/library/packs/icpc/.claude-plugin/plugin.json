@@ -1,0 +1,21 @@
+{
+  "name": "icpc-conference-skills",
+  "version": "0.1.0",
+  "description": "Conference skills for ICPC.",
+  "skills": [
+    "./skills/icpc-topic-selection",
+    "./skills/icpc-workflow",
+    "./skills/icpc-writing-style",
+    "./skills/icpc-related-work",
+    "./skills/icpc-experiments",
+    "./skills/icpc-reproducibility",
+    "./skills/icpc-supplementary",
+    "./skills/icpc-artifact",
+    "./skills/icpc-submission",
+    "./skills/icpc-review-process",
+    "./skills/icpc-author-response",
+    "./skills/icpc-camera-ready",
+    "./skills/icpc-oral",
+    "./skills/icpc-poster"
+  ]
+}

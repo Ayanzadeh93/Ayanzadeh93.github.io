@@ -1,0 +1,21 @@
+{
+  "name": "eurosp-conference-skills",
+  "version": "0.1.0",
+  "description": "Conference skills for EuroS&P.",
+  "skills": [
+    "./skills/eurosp-topic-selection",
+    "./skills/eurosp-workflow",
+    "./skills/eurosp-writing-style",
+    "./skills/eurosp-related-work",
+    "./skills/eurosp-experiments",
+    "./skills/eurosp-reproducibility",
+    "./skills/eurosp-supplementary",
+    "./skills/eurosp-artifact",
+    "./skills/eurosp-submission",
+    "./skills/eurosp-review-process",
+    "./skills/eurosp-author-response",
+    "./skills/eurosp-camera-ready",
+    "./skills/eurosp-oral",
+    "./skills/eurosp-poster"
+  ]
+}
