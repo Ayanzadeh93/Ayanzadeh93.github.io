@@ -1,0 +1,21 @@
+{
+  "name": "cade-conference-skills",
+  "version": "0.1.0",
+  "description": "Conference skills for CADE.",
+  "skills": [
+    "./skills/cade-topic-selection",
+    "./skills/cade-workflow",
+    "./skills/cade-writing-style",
+    "./skills/cade-related-work",
+    "./skills/cade-experiments",
+    "./skills/cade-reproducibility",
+    "./skills/cade-supplementary",
+    "./skills/cade-artifact",
+    "./skills/cade-submission",
+    "./skills/cade-review-process",
+    "./skills/cade-author-response",
+    "./skills/cade-camera-ready",
+    "./skills/cade-oral",
+    "./skills/cade-poster"
+  ]
+}

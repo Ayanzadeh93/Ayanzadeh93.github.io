@@ -83,6 +83,7 @@ No pack in this repository is CORE B yet. The B list is large, and it is not sta
 | AsiaCCS | [asiaccs](../asiaccs/) |
 | ASSETS | [assets](../assets/) |
 | BMVC | [bmvc](../bmvc/) |
+| CADE | [cade](../cade/) |
 | CCC | [ccc](../ccc/) |
 | CHES | [ches](../ches/) |
 | CIDR | [cidr](../cidr/) |

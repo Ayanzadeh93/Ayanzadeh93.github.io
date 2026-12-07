@@ -503,6 +503,35 @@
       }
     },
     {
+      "id": "cade",
+      "name": "CADE",
+      "fullName": "International Conference on Automated Deduction",
+      "aliases": [
+        "CADE-31"
+      ],
+      "area": "theory",
+      "field": "Automated deduction",
+      "kind": "conference",
+      "call": "https://fscd-cade.science.ru.nl/calls/papers-cade",
+      "core": {
+        "status": "ranked",
+        "rank": "A",
+        "id": 918,
+        "title": "International Conference on Automated Deduction",
+        "history": {
+          "CORE2018": "A",
+          "CORE2020": "A",
+          "CORE2021": "A",
+          "CORE2023": "A",
+          "ICORE2026": "A"
+        }
+      },
+      "ccf": {
+        "rank": "B",
+        "page": 42
+      }
+    },
+    {
       "id": "cav",
       "name": "CAV",
       "fullName": "International Conference on Computer Aided Verification",
