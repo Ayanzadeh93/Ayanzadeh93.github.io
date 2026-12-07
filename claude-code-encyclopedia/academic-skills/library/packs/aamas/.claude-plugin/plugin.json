@@ -1,0 +1,21 @@
+{
+  "name": "aamas-conference-skills",
+  "version": "0.1.0",
+  "description": "Conference skills for AAMAS.",
+  "skills": [
+    "./skills/aamas-topic-selection",
+    "./skills/aamas-workflow",
+    "./skills/aamas-writing-style",
+    "./skills/aamas-related-work",
+    "./skills/aamas-experiments",
+    "./skills/aamas-reproducibility",
+    "./skills/aamas-supplementary",
+    "./skills/aamas-artifact",
+    "./skills/aamas-submission",
+    "./skills/aamas-review-process",
+    "./skills/aamas-author-response",
+    "./skills/aamas-camera-ready",
+    "./skills/aamas-oral",
+    "./skills/aamas-poster"
+  ]
+}

@@ -253,6 +253,37 @@
       }
     },
     {
+      "id": "aamas",
+      "name": "AAMAS",
+      "fullName": "International Conference on Autonomous Agents and Multiagent Systems",
+      "aliases": [
+        "aamas conference",
+        "autonomous agents and multiagent systems",
+        "aamas 2027"
+      ],
+      "area": "ai",
+      "field": "Autonomous agents and multiagent systems",
+      "kind": "conference",
+      "call": "https://warwick.ac.uk/fac/sci/dcs/aamas2027/calls/call-for-main-track/",
+      "core": {
+        "status": "ranked",
+        "rank": "A",
+        "id": 922,
+        "title": "International Joint Conference on Autonomous Agents and Multiagent Systems (previously the International Conference on Multiagent Systems, ICMAS, changed in 2000)",
+        "history": {
+          "CORE2018": "A*",
+          "CORE2020": "A*",
+          "CORE2021": "A*",
+          "CORE2023": "A*",
+          "ICORE2026": "A"
+        }
+      },
+      "ccf": {
+        "rank": "B",
+        "page": 58
+      }
+    },
+    {
       "id": "acl",
       "name": "ACL",
       "fullName": "Annual Meeting of the Association for Computational Linguistics",
@@ -337,6 +368,37 @@
       "ccf": {
         "rank": "B",
         "page": 21
+      }
+    },
+    {
+      "id": "aistats",
+      "name": "AISTATS",
+      "fullName": "International Conference on Artificial Intelligence and Statistics",
+      "aliases": [
+        "ai and statistics",
+        "artificial intelligence and statistics",
+        "aistats 2027"
+      ],
+      "area": "ml",
+      "field": "Artificial intelligence and statistics",
+      "kind": "conference",
+      "call": "https://virtual.aistats.org/Conferences/2027/CallForPapers",
+      "core": {
+        "status": "ranked",
+        "rank": "A",
+        "id": 913,
+        "title": "International Conference on Artificial Intelligence and Statistics",
+        "history": {
+          "CORE2018": "A",
+          "CORE2020": "A",
+          "CORE2021": "A",
+          "CORE2023": "A",
+          "ICORE2026": "A"
+        }
+      },
+      "ccf": {
+        "rank": "C",
+        "page": 59
       }
     },
     {
@@ -1873,6 +1935,37 @@
       }
     },
     {
+      "id": "icwsm",
+      "name": "ICWSM",
+      "fullName": "International AAAI Conference on Web and Social Media",
+      "aliases": [
+        "web and social media conference",
+        "icwsm 2027",
+        "aaai icwsm"
+      ],
+      "area": "data",
+      "field": "Web and social media research",
+      "kind": "conference",
+      "call": "https://www.icwsm.org/2027/submit/",
+      "core": {
+        "status": "ranked",
+        "rank": "A",
+        "id": 2169,
+        "title": "International Conference on Web and Social Media",
+        "history": {
+          "CORE2018": "Unranked",
+          "CORE2020": "Unranked",
+          "CORE2021": "Unranked",
+          "CORE2023": "A",
+          "ICORE2026": "A"
+        }
+      },
+      "ccf": {
+        "rank": "B",
+        "page": 65
+      }
+    },
+    {
       "id": "sp",
       "name": "IEEE S&P",
       "fullName": "IEEE Symposium on Security and Privacy",
@@ -3324,6 +3417,34 @@
         "rank": "A",
         "page": 64
       }
+    },
+    {
+      "id": "umap",
+      "name": "UMAP",
+      "fullName": "ACM Conference on User Modeling, Adaptation and Personalization",
+      "aliases": [
+        "acm umap",
+        "user modeling adaptation and personalization",
+        "umap conference"
+      ],
+      "area": "hci",
+      "field": "User modeling and personalization",
+      "kind": "conference",
+      "call": "https://um.org/umap2027/call-for-full-and-short-paper/",
+      "core": {
+        "status": "ranked",
+        "rank": "A",
+        "id": 1259,
+        "title": "International Conference on User Modelling, Adaptation, and Personalization (was AH and UM)",
+        "history": {
+          "CORE2018": "B",
+          "CORE2020": "B",
+          "CORE2021": "B",
+          "CORE2023": "B",
+          "ICORE2026": "A"
+        }
+      },
+      "ccf": {}
     },
     {
       "id": "usenix-security",

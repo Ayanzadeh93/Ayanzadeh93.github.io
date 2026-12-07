@@ -79,7 +79,9 @@ No pack in this repository is CORE B yet. The B list is large, and it is not sta
 
 | Venue | Pack |
 |---|---|
+| AAMAS | [aamas](../aamas/) |
 | ACSAC | [acsac](../acsac/) |
+| AISTATS | [aistats](../aistats/) |
 | AsiaCCS | [asiaccs](../asiaccs/) |
 | ASSETS | [assets](../assets/) |
 | BMVC | [bmvc](../bmvc/) |
@@ -106,6 +108,7 @@ No pack in this repository is CORE B yet. The B list is large, and it is not sta
 | ICFP | [icfp](../icfp/) |
 | ICME | [icme](../icme/) |
 | ICS | [ics](../ics/) |
+| ICWSM | [icwsm](../icwsm/) |
 | IMC | [imc](../imc/) |
 | Interspeech | [interspeech](../interspeech/) |
 | IROS | [iros](../iros/) |
@@ -124,6 +127,7 @@ No pack in this repository is CORE B yet. The B list is large, and it is not sta
 | SIGCSE | [sigcse](../sigcse/) |
 | SIGSPATIAL | [sigspatial](../sigspatial/) |
 | UAI | [uai](../uai/) |
+| UMAP | [umap](../umap/) |
 | WACV | [wacv](../wacv/) |
 | WSDM | [wsdm](../wsdm/) |
 

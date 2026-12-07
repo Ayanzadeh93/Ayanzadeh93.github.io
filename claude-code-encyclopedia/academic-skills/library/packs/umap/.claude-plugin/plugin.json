@@ -1,0 +1,21 @@
+{
+  "name": "umap-conference-skills",
+  "version": "0.1.0",
+  "description": "Conference skills for UMAP.",
+  "skills": [
+    "./skills/umap-topic-selection",
+    "./skills/umap-workflow",
+    "./skills/umap-writing-style",
+    "./skills/umap-related-work",
+    "./skills/umap-experiments",
+    "./skills/umap-reproducibility",
+    "./skills/umap-supplementary",
+    "./skills/umap-artifact",
+    "./skills/umap-submission",
+    "./skills/umap-review-process",
+    "./skills/umap-author-response",
+    "./skills/umap-camera-ready",
+    "./skills/umap-oral",
+    "./skills/umap-poster"
+  ]
+}
