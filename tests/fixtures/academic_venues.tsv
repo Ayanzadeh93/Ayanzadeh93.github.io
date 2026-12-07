@@ -12,6 +12,7 @@ asiaccs	AsiaCCS	security	conference	B	B	A	A	A	C	22	stored
 asplos	ASPLOS	systems	conference	A*	A*	A*	A*	A*	A	5	stored
 assets	ASSETS	hci	conference	-	-	A	A	A	C	66	stored
 bmvc	BMVC	vision	conference	-	-	-	A	A	C	59	live
+cade	CADE	theory	conference	A	A	A	A	A	B	42	stored
 cav	CAV	plse	conference	A*	A*	A*	A*	A*	A	41	stored
 ccc	CCC	theory	conference	A	A	A	A	A	B	42	stored
 ccs	CCS	security	conference	A*	A*	A*	A*	A*	A	20	live
