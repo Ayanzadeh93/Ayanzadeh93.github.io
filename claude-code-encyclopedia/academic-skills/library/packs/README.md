@@ -127,5 +127,8 @@ These packs are the unit we will publish later. They are not a marketplace packa
 | Multimedia | ICME | [packs/icme](icme/) | 14 |
 | Evolutionary computation | GECCO | [packs/gecco](gecco/) | 14 |
 | Automated deduction | CADE | [packs/cade](cade/) | 14 |
+| Speech science and technology | Interspeech | [packs/interspeech](interspeech/) | 14 |
+| Bioinformatics and computational biology | ISMB | [packs/ismb](ismb/) | 14 |
+| Document analysis and recognition | ICDAR | [packs/icdar](icdar/) | 14 |
 
 ARR is the upload for ACL, EMNLP, NAACL, and EACL. Those conference packs do not replace it.

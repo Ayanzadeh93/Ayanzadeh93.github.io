@@ -1,0 +1,21 @@
+{
+  "name": "ismb-conference-skills",
+  "version": "0.1.0",
+  "description": "Conference skills for ISMB.",
+  "skills": [
+    "./skills/ismb-topic-selection",
+    "./skills/ismb-workflow",
+    "./skills/ismb-writing-style",
+    "./skills/ismb-related-work",
+    "./skills/ismb-experiments",
+    "./skills/ismb-reproducibility",
+    "./skills/ismb-supplementary",
+    "./skills/ismb-artifact",
+    "./skills/ismb-submission",
+    "./skills/ismb-review-process",
+    "./skills/ismb-author-response",
+    "./skills/ismb-camera-ready",
+    "./skills/ismb-oral",
+    "./skills/ismb-poster"
+  ]
+}

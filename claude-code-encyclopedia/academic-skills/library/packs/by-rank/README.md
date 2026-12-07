@@ -102,11 +102,14 @@ No pack in this repository is CORE B yet. The B list is large, and it is not sta
 | GECCO | [gecco](../gecco/) |
 | HotOS | [hotos](../hotos/) |
 | HPDC | [hpdc](../hpdc/) |
+| ICDAR | [icdar](../icdar/) |
 | ICFP | [icfp](../icfp/) |
 | ICME | [icme](../icme/) |
 | ICS | [ics](../ics/) |
 | IMC | [imc](../imc/) |
+| Interspeech | [interspeech](../interspeech/) |
 | IROS | [iros](../iros/) |
+| ISMB | [ismb](../ismb/) |
 | ISSTA | [issta](../issta/) |
 | IUI | [iui](../iui/) |
 | MICCAI | [miccai](../miccai/) |
