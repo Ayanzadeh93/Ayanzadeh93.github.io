@@ -138,5 +138,9 @@ These packs are the unit we will publish later. They are not a marketplace packa
 | Mining software repositories | MSR | [packs/msr](msr/) | 14 |
 | Foundations of computer security | CSF | [packs/csf](csf/) | 14 |
 | Security and privacy | EuroS&P | [packs/eurosp](eurosp/) | 14 |
+| Software maintenance and evolution | ICSME | [packs/icsme](icsme/) | 14 |
+| Requirements engineering | RE | [packs/re](re/) | 14 |
+| Model-driven engineering | MODELS | [packs/models](models/) | 14 |
+| Software analysis, evolution and reengineering | SANER | [packs/saner](saner/) | 14 |
 
 ARR is the upload for ACL, EMNLP, NAACL, and EACL. Those conference packs do not replace it.

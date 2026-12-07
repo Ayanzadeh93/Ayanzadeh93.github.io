@@ -1,0 +1,9 @@
+# Sources for re-oral
+
+Read on 2026-12-07. Re-check before a submission.
+
+| Item | URL | What it is |
+|---|---|---|
+| Current call | https://conf.researchr.org/track/RE-2027/RE-2027-papers | Official page. Live rules win over this repository |
+
+Rules come from these pages. Advice on evidence, writing, talks, and posters is judgment and not a rule of the venue.

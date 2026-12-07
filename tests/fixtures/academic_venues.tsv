@@ -67,6 +67,7 @@ icpc	ICPC	plse	conference	C	C	A	A	A	B	28	stored
 icra	ICRA	robotics	conference	B	B	B (needs review)	A*	A*	B	58	live
 ics	ICS	systems	conference	A	A	A	A	A	B	7	stored
 icse	ICSE	plse	conference	A*	A*	A*	A*	A*	A	27	stored
+icsme	ICSME	plse	conference	A	A	A	A	A	B	29	stored
 icwsm	ICWSM	data	conference	Unranked	Unranked	Unranked	A	A	B	65	stored
 id	name	area	kind	2018	2020	2021	2023	2026	ccf	ccf_page	length
 ijcai	IJCAI	ai	conference	A*	A*	A*	A*	A*	B	58	live
@@ -89,6 +90,7 @@ middleware	Middleware	systems	conference	A	A	A	A	A	B	29	stored
 mmsys	MMSys	vision	conference	-	-	-	-	A	-	-	stored
 mobicom	MobiCom	networks	conference	A*	A*	A*	A*	A*	A	13	live
 mobisys	MobiSys	networks	conference	B	B	B	A	A	B	14	stored
+models	MODELS	plse	conference	A	A	A	A	A	B	28	stored
 msr	MSR	plse	conference	A	A	A	A	A	C	31	stored
 naacl	NAACL	nlp	conference	A	A	A	A	A	B	58	stored
 ndss	NDSS	security	conference	A*	A*	A*	A*	A*	A	20	live
@@ -101,8 +103,10 @@ pldi	PLDI	plse	conference	A*	A*	A*	A*	A*	A	27	live
 podc	PODC	theory	conference	A*	A*	A*	A*	A*	B	6	live
 pods	PODS	data	conference	A*	A*	A*	A*	A*	B	36	live
 popl	POPL	plse	conference	A*	A*	A*	A*	A*	A	27	live
+re	RE	plse	conference	A	A	A	A	A	B	28	stored
 recsys	RecSys	data	conference	B	B	A	A	A	B	36	stored
 rss	RSS	robotics	conference	A*	-	-	TBR	-	-	-	stored
+saner	SANER	plse	conference	-	-	A	A	A	B	29	stored
 sigcomm	SIGCOMM	networks	conference	A*	A*	A*	A*	A*	A	13	live
 sigcse	SIGCSE	hci	conference	A	A	A	A	A	-	-	stored
 siggraph	SIGGRAPH	graphics	conference	A*	A*	A*	A*	A*	A	47	stored

@@ -111,6 +111,7 @@ No pack in this repository is CORE B yet. The B list is large, and it is not sta
 | ICME | [icme](../icme/) |
 | ICPC | [icpc](../icpc/) |
 | ICS | [ics](../ics/) |
+| ICSME | [icsme](../icsme/) |
 | ICWSM | [icwsm](../icwsm/) |
 | IMC | [imc](../imc/) |
 | Interspeech | [interspeech](../interspeech/) |
@@ -122,12 +123,15 @@ No pack in this repository is CORE B yet. The B list is large, and it is not sta
 | Middleware | [middleware](../middleware/) |
 | MMSys | [mmsys](../mmsys/) |
 | MobiSys | [mobisys](../mobisys/) |
+| MODELS | [models](../models/) |
 | MSR | [msr](../msr/) |
 | NAACL | [naacl](../naacl/) |
 | OOPSLA | [oopsla](../oopsla/) |
 | IEEE VIS | [vis](../vis/) |
 | PETS | [pets](../pets/) |
+| RE | [re](../re/) |
 | RecSys | [recsys](../recsys/) |
+| SANER | [saner](../saner/) |
 | SIGCSE | [sigcse](../sigcse/) |
 | SIGSPATIAL | [sigspatial](../sigspatial/) |
 | UAI | [uai](../uai/) |

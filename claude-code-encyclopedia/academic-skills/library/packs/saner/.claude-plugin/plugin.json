@@ -1,0 +1,21 @@
+{
+  "name": "saner-conference-skills",
+  "version": "0.1.0",
+  "description": "Conference skills for SANER.",
+  "skills": [
+    "./skills/saner-topic-selection",
+    "./skills/saner-workflow",
+    "./skills/saner-writing-style",
+    "./skills/saner-related-work",
+    "./skills/saner-experiments",
+    "./skills/saner-reproducibility",
+    "./skills/saner-supplementary",
+    "./skills/saner-artifact",
+    "./skills/saner-submission",
+    "./skills/saner-review-process",
+    "./skills/saner-author-response",
+    "./skills/saner-camera-ready",
+    "./skills/saner-oral",
+    "./skills/saner-poster"
+  ]
+}

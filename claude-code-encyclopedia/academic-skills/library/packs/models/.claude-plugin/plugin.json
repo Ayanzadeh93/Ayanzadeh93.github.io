@@ -1,0 +1,21 @@
+{
+  "name": "models-conference-skills",
+  "version": "0.1.0",
+  "description": "Conference skills for MODELS.",
+  "skills": [
+    "./skills/models-topic-selection",
+    "./skills/models-workflow",
+    "./skills/models-writing-style",
+    "./skills/models-related-work",
+    "./skills/models-experiments",
+    "./skills/models-reproducibility",
+    "./skills/models-supplementary",
+    "./skills/models-artifact",
+    "./skills/models-submission",
+    "./skills/models-review-process",
+    "./skills/models-author-response",
+    "./skills/models-camera-ready",
+    "./skills/models-oral",
+    "./skills/models-poster"
+  ]
+}

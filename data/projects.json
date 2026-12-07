@@ -125,7 +125,7 @@
         "One encyclopedia UI for Claude Code, Codex CLI and GitHub CLI, with family filters and deep links.",
         "GitHub CLI records load from structured JSON so adding a command is a data edit.",
         "OS-aware examples, version awareness, keyboard navigation, and local favorites.",
-        "Academic skills finder: 1,756 agent skills in 126 venue packs, plus 9 for any venue, searchable by conference, CORE rank, CCF class, field and paper stage."
+        "Academic skills finder: 1,812 agent skills in 130 venue packs, plus 9 for any venue, searchable by conference, CORE rank, CCF class, field and paper stage."
       ],
       "methods": [
         "Vanilla JavaScript",
