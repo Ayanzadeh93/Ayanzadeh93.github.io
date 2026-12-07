@@ -3,9 +3,11 @@
 # columns are frozen copies of the site's own data: they catch an accidental edit, not a mistake made at the start.
 3dv	3DV	vision	conference	-	-	-	-	-	C	49	live
 aaai	AAAI	ai	conference	A*	A*	A*	A*	A*	A	57	stored
+aamas	AAMAS	ai	conference	A*	A*	A*	A*	A	B	58	stored
 acl	ACL	nlp	conference	A*	A*	A*	A*	A*	A	57	stored
 acmmm	ACM Multimedia	vision	conference	A*	A*	A*	A*	A*	A	47	stored
 acsac	ACSAC	security	conference	A	National: usa	National: usa	A	A	B	21	stored
+aistats	AISTATS	ml	conference	A	A	A	A	A	C	59	stored
 arr	ARR	nlp	process	-	-	-	-	-	-	-	stored
 ase	ASE	plse	conference	A	A	A*	A*	A*	A	27	stored
 asiaccs	AsiaCCS	security	conference	B	B	A	A	A	C	22	stored
@@ -62,6 +64,7 @@ icml	ICML	ml	conference	A*	A*	A*	A*	A*	A	57	stored
 icra	ICRA	robotics	conference	B	B	B (needs review)	A*	A*	B	58	live
 ics	ICS	systems	conference	A	A	A	A	A	B	7	stored
 icse	ICSE	plse	conference	A*	A*	A*	A*	A*	A	27	stored
+icwsm	ICWSM	data	conference	Unranked	Unranked	Unranked	A	A	B	65	stored
 id	name	area	kind	2018	2020	2021	2023	2026	ccf	ccf_page	length
 ijcai	IJCAI	ai	conference	A*	A*	A*	A*	A*	B	58	live
 imc	IMC	networks	conference	A	A	A	A	A	B	14	stored
@@ -112,6 +115,7 @@ stoc	STOC	theory	conference	A*	A*	A*	A*	A*	A	41	live
 taccess	TACCESS	hci	journal	-	-	-	-	-	-	-	live
 uai	UAI	ai	conference	A*	A*	A	A	A	B	58	stored
 uist	UIST	hci	conference	A	A	A*	A*	A*	A	64	live
+umap	UMAP	hci	conference	B	B	B	B	A	-	-	stored
 usenix-security	USENIX Security	security	conference	A*	A*	A*	A*	A*	A	20	live
 vis	IEEE VIS	graphics	conference	A	A	A	A	A	A	47	stored
 vldb	VLDB	data	conference	A*	A*	A*	A*	A*	A	35	stored

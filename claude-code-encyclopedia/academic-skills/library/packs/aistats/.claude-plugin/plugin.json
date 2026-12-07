@@ -1,0 +1,21 @@
+{
+  "name": "aistats-conference-skills",
+  "version": "0.1.0",
+  "description": "Conference skills for AISTATS.",
+  "skills": [
+    "./skills/aistats-topic-selection",
+    "./skills/aistats-workflow",
+    "./skills/aistats-writing-style",
+    "./skills/aistats-related-work",
+    "./skills/aistats-experiments",
+    "./skills/aistats-reproducibility",
+    "./skills/aistats-supplementary",
+    "./skills/aistats-artifact",
+    "./skills/aistats-submission",
+    "./skills/aistats-review-process",
+    "./skills/aistats-author-response",
+    "./skills/aistats-camera-ready",
+    "./skills/aistats-oral",
+    "./skills/aistats-poster"
+  ]
+}

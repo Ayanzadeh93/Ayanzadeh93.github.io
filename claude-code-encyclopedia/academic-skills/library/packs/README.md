@@ -130,5 +130,9 @@ These packs are the unit we will publish later. They are not a marketplace packa
 | Speech science and technology | Interspeech | [packs/interspeech](interspeech/) | 14 |
 | Bioinformatics and computational biology | ISMB | [packs/ismb](ismb/) | 14 |
 | Document analysis and recognition | ICDAR | [packs/icdar](icdar/) | 14 |
+| Autonomous agents and multiagent systems | AAMAS | [packs/aamas](aamas/) | 14 |
+| Artificial intelligence and statistics | AISTATS | [packs/aistats](aistats/) | 14 |
+| Web and social media research | ICWSM | [packs/icwsm](icwsm/) | 14 |
+| User modeling and personalization | UMAP | [packs/umap](umap/) | 14 |
 
 ARR is the upload for ACL, EMNLP, NAACL, and EACL. Those conference packs do not replace it.

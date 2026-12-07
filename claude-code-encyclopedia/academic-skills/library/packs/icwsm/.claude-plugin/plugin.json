@@ -1,0 +1,21 @@
+{
+  "name": "icwsm-conference-skills",
+  "version": "0.1.0",
+  "description": "Conference skills for ICWSM.",
+  "skills": [
+    "./skills/icwsm-topic-selection",
+    "./skills/icwsm-workflow",
+    "./skills/icwsm-writing-style",
+    "./skills/icwsm-related-work",
+    "./skills/icwsm-experiments",
+    "./skills/icwsm-reproducibility",
+    "./skills/icwsm-supplementary",
+    "./skills/icwsm-artifact",
+    "./skills/icwsm-submission",
+    "./skills/icwsm-review-process",
+    "./skills/icwsm-author-response",
+    "./skills/icwsm-camera-ready",
+    "./skills/icwsm-oral",
+    "./skills/icwsm-poster"
+  ]
+}
