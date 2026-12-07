@@ -1,0 +1,21 @@
+{
+  "name": "msr-conference-skills",
+  "version": "0.1.0",
+  "description": "Conference skills for MSR.",
+  "skills": [
+    "./skills/msr-topic-selection",
+    "./skills/msr-workflow",
+    "./skills/msr-writing-style",
+    "./skills/msr-related-work",
+    "./skills/msr-experiments",
+    "./skills/msr-reproducibility",
+    "./skills/msr-supplementary",
+    "./skills/msr-artifact",
+    "./skills/msr-submission",
+    "./skills/msr-review-process",
+    "./skills/msr-author-response",
+    "./skills/msr-camera-ready",
+    "./skills/msr-oral",
+    "./skills/msr-poster"
+  ]
+}

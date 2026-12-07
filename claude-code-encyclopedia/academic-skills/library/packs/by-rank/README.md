@@ -92,12 +92,14 @@ No pack in this repository is CORE B yet. The B list is large, and it is not sta
 | CIKM | [cikm](../cikm/) |
 | CoNEXT | [conext](../conext/) |
 | CSCW | [cscw](../cscw/) |
+| CSF | [csf](../csf/) |
 | DATE | [date](../date/) |
 | DIS | [dis](../dis/) |
 | EACL | [eacl](../eacl/) |
 | EASE | [ease](../ease/) |
 | ECOOP | [ecoop](../ecoop/) |
 | ESOP | [esop](../esop/) |
+| EuroS&P | [eurosp](../eurosp/) |
 | EuroSys | [eurosys](../eurosys/) |
 | FAST | [fast](../fast/) |
 | FPGA | [fpga](../fpga/) |
@@ -107,6 +109,7 @@ No pack in this repository is CORE B yet. The B list is large, and it is not sta
 | ICDAR | [icdar](../icdar/) |
 | ICFP | [icfp](../icfp/) |
 | ICME | [icme](../icme/) |
+| ICPC | [icpc](../icpc/) |
 | ICS | [ics](../ics/) |
 | ICWSM | [icwsm](../icwsm/) |
 | IMC | [imc](../imc/) |
@@ -119,6 +122,7 @@ No pack in this repository is CORE B yet. The B list is large, and it is not sta
 | Middleware | [middleware](../middleware/) |
 | MMSys | [mmsys](../mmsys/) |
 | MobiSys | [mobisys](../mobisys/) |
+| MSR | [msr](../msr/) |
 | NAACL | [naacl](../naacl/) |
 | OOPSLA | [oopsla](../oopsla/) |
 | IEEE VIS | [vis](../vis/) |

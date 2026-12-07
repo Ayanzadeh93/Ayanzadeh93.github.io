@@ -1,0 +1,21 @@
+{
+  "name": "csf-conference-skills",
+  "version": "0.1.0",
+  "description": "Conference skills for CSF.",
+  "skills": [
+    "./skills/csf-topic-selection",
+    "./skills/csf-workflow",
+    "./skills/csf-writing-style",
+    "./skills/csf-related-work",
+    "./skills/csf-experiments",
+    "./skills/csf-reproducibility",
+    "./skills/csf-supplementary",
+    "./skills/csf-artifact",
+    "./skills/csf-submission",
+    "./skills/csf-review-process",
+    "./skills/csf-author-response",
+    "./skills/csf-camera-ready",
+    "./skills/csf-oral",
+    "./skills/csf-poster"
+  ]
+}
