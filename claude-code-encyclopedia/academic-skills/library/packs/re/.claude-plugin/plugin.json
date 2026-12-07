@@ -1,0 +1,21 @@
+{
+  "name": "re-conference-skills",
+  "version": "0.1.0",
+  "description": "Conference skills for RE.",
+  "skills": [
+    "./skills/re-topic-selection",
+    "./skills/re-workflow",
+    "./skills/re-writing-style",
+    "./skills/re-related-work",
+    "./skills/re-experiments",
+    "./skills/re-reproducibility",
+    "./skills/re-supplementary",
+    "./skills/re-artifact",
+    "./skills/re-submission",
+    "./skills/re-review-process",
+    "./skills/re-author-response",
+    "./skills/re-camera-ready",
+    "./skills/re-oral",
+    "./skills/re-poster"
+  ]
+}

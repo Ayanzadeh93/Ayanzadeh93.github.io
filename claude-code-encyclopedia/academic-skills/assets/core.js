@@ -78,7 +78,7 @@ const NO_RANK = { core: "other", ccf: "none" };
 const FIELD = /^(core|icore|rank|ranked|ccf|stage|area|field|venue|conf|conference|type|kind|new):(.*)$/;
 const LISTS = /[,/|;]+/;
 /* Venue names that are also everyday words. */
-const COMMON_NAMES = new Set(["date", "ease", "fast"]);
+const COMMON_NAMES = new Set(["date", "ease", "fast", "models", "re"]);
 
 /* Split a raw query into words and rank filters. With a library it also knows
    venue names, so "cvpr/iccv", "CVPR'26" and "The Web Conference" are read as
@@ -210,7 +210,8 @@ function meansVenue(term, terms, raw, library) {
   if (new RegExp("(^|[^A-Za-z0-9])" + name.toUpperCase() + "(?![A-Za-z0-9])").test(typed)) return true;
   /* "fast/osdi" and "osdi, fast" are lists of names. */
   if (new RegExp("[,/|;+&]\\s*" + name + "(?![a-z0-9])|(^|[^a-z0-9])" + name + "\\s*[,/|;+&]").test(fold(typed))) return true;
-  const own = Array.from(library.names.get(term.text).keys()).map(i => library.venues[i].tokens);
+  /* "language models" is about a topic, so for this name only the stage words count. */
+  const own = name === "models" ? [] : Array.from(library.names.get(term.text).keys()).map(i => library.venues[i].tokens);
   return terms.every(other => other === term || (!other.name &&
     (own.some(map => hit(map, other.text)) || library.stageTokens.some(map => hit(map, other.text)))));
 }

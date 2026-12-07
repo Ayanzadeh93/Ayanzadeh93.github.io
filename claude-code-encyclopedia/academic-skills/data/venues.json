@@ -2029,6 +2029,36 @@
       }
     },
     {
+      "id": "icsme",
+      "name": "ICSME",
+      "fullName": "IEEE International Conference on Software Maintenance and Evolution",
+      "aliases": [
+        "ICSM",
+        "International Conference on Software Maintenance and Evolution"
+      ],
+      "area": "plse",
+      "field": "Software maintenance and evolution",
+      "kind": "conference",
+      "call": "https://conf.researchr.org/track/icsme-2027/icsme-2027-papers",
+      "core": {
+        "status": "ranked",
+        "rank": "A",
+        "id": 676,
+        "title": "IEEE International Conference on Software Maintenance and Evolution (prior to 2014 was ICSM, IEEE International Conference on Software Maintenance)",
+        "history": {
+          "CORE2018": "A",
+          "CORE2020": "A",
+          "CORE2021": "A",
+          "CORE2023": "A",
+          "ICORE2026": "A"
+        }
+      },
+      "ccf": {
+        "rank": "B",
+        "page": 29
+      }
+    },
+    {
       "id": "icwsm",
       "name": "ICWSM",
       "fullName": "International AAAI Conference on Web and Social Media",
@@ -2711,6 +2741,36 @@
       }
     },
     {
+      "id": "models",
+      "name": "MODELS",
+      "fullName": "ACM/IEEE International Conference on Model Driven Engineering Languages and Systems",
+      "aliases": [
+        "MoDELS",
+        "Model Driven Engineering Languages and Systems"
+      ],
+      "area": "plse",
+      "field": "Model-driven engineering",
+      "kind": "conference",
+      "call": "https://conf.researchr.org/track/models-2027/models-2027-research-papers",
+      "core": {
+        "status": "ranked",
+        "rank": "A",
+        "id": 1244,
+        "title": "International Conference on Model Driven Engineering Languages and Systems (Previously UML, changed in 2005)",
+        "history": {
+          "CORE2018": "A",
+          "CORE2020": "A",
+          "CORE2021": "A",
+          "CORE2023": "A",
+          "ICORE2026": "A"
+        }
+      },
+      "ccf": {
+        "rank": "B",
+        "page": 28
+      }
+    },
+    {
       "id": "msr",
       "name": "MSR",
       "fullName": "International Conference on Mining Software Repositories",
@@ -3054,6 +3114,36 @@
       }
     },
     {
+      "id": "re",
+      "name": "RE",
+      "fullName": "IEEE International Requirements Engineering Conference",
+      "aliases": [
+        "IEEE RE",
+        "Requirements Engineering Conference"
+      ],
+      "area": "plse",
+      "field": "Requirements engineering",
+      "kind": "conference",
+      "call": "https://conf.researchr.org/track/RE-2027/RE-2027-papers",
+      "core": {
+        "status": "ranked",
+        "rank": "A",
+        "id": 690,
+        "title": "IEEE International Requirements Engineering Conference",
+        "history": {
+          "CORE2018": "A",
+          "CORE2020": "A",
+          "CORE2021": "A",
+          "CORE2023": "A",
+          "ICORE2026": "A"
+        }
+      },
+      "ccf": {
+        "rank": "B",
+        "page": 28
+      }
+    },
+    {
       "id": "recsys",
       "name": "RecSys",
       "fullName": "ACM Conference on Recommender Systems",
@@ -3102,6 +3192,35 @@
         "id": 1709
       },
       "ccf": {}
+    },
+    {
+      "id": "saner",
+      "name": "SANER",
+      "fullName": "IEEE International Conference on Software Analysis, Evolution and Reengineering",
+      "aliases": [
+        "WCRE",
+        "CSMR",
+        "International Conference on Software Analysis, Evolution and Reengineering"
+      ],
+      "area": "plse",
+      "field": "Software analysis, evolution and reengineering",
+      "kind": "conference",
+      "call": "https://conf.researchr.org/track/saner-2027/saner-2027-papers",
+      "core": {
+        "status": "ranked",
+        "rank": "A",
+        "id": 2280,
+        "title": "IEEE International Conference on Software Analysis, Evolution and Reengineering",
+        "history": {
+          "CORE2021": "A",
+          "CORE2023": "A",
+          "ICORE2026": "A"
+        }
+      },
+      "ccf": {
+        "rank": "B",
+        "page": 29
+      }
     },
     {
       "id": "sigcomm",

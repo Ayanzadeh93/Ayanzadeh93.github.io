@@ -1,0 +1,21 @@
+{
+  "name": "icsme-conference-skills",
+  "version": "0.1.0",
+  "description": "Conference skills for ICSME.",
+  "skills": [
+    "./skills/icsme-topic-selection",
+    "./skills/icsme-workflow",
+    "./skills/icsme-writing-style",
+    "./skills/icsme-related-work",
+    "./skills/icsme-experiments",
+    "./skills/icsme-reproducibility",
+    "./skills/icsme-supplementary",
+    "./skills/icsme-artifact",
+    "./skills/icsme-submission",
+    "./skills/icsme-review-process",
+    "./skills/icsme-author-response",
+    "./skills/icsme-camera-ready",
+    "./skills/icsme-oral",
+    "./skills/icsme-poster"
+  ]
+}
