@@ -1,0 +1,21 @@
+{
+  "name": "stacs-conference-skills",
+  "version": "0.1.0",
+  "description": "Conference skills for STACS.",
+  "skills": [
+    "./skills/stacs-topic-selection",
+    "./skills/stacs-workflow",
+    "./skills/stacs-writing-style",
+    "./skills/stacs-related-work",
+    "./skills/stacs-experiments",
+    "./skills/stacs-reproducibility",
+    "./skills/stacs-supplementary",
+    "./skills/stacs-artifact",
+    "./skills/stacs-submission",
+    "./skills/stacs-review-process",
+    "./skills/stacs-author-response",
+    "./skills/stacs-camera-ready",
+    "./skills/stacs-oral",
+    "./skills/stacs-poster"
+  ]
+}

@@ -146,5 +146,9 @@ These packs are the unit we will publish later. They are not a marketplace packa
 | Attacks, intrusions and defenses | RAID | [packs/raid](raid/) | 14 |
 | High performance computing, networking, storage and analysis | SC | [packs/sc](sc/) | 14 |
 | Parallel and distributed processing | IPDPS | [packs/ipdps](ipdps/) | 14 |
+| Theoretical computer science | STACS | [packs/stacs](stacs/) | 14 |
+| Algorithms | ESA | [packs/esa](esa/) | 14 |
+| Approximation and randomization | APPROX/RANDOM | [packs/approx-random](approx-random/) | 14 |
+| Electronic design automation | ICCAD | [packs/iccad](iccad/) | 14 |
 
 ARR is the upload for ACL, EMNLP, NAACL, and EACL. Those conference packs do not replace it.

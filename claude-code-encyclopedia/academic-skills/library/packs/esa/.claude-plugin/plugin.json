@@ -1,0 +1,21 @@
+{
+  "name": "esa-conference-skills",
+  "version": "0.1.0",
+  "description": "Conference skills for ESA.",
+  "skills": [
+    "./skills/esa-topic-selection",
+    "./skills/esa-workflow",
+    "./skills/esa-writing-style",
+    "./skills/esa-related-work",
+    "./skills/esa-experiments",
+    "./skills/esa-reproducibility",
+    "./skills/esa-supplementary",
+    "./skills/esa-artifact",
+    "./skills/esa-submission",
+    "./skills/esa-review-process",
+    "./skills/esa-author-response",
+    "./skills/esa-camera-ready",
+    "./skills/esa-oral",
+    "./skills/esa-poster"
+  ]
+}

@@ -318,7 +318,7 @@ def page_errors() -> list[str]:
         errors.append("index.html: the table and the venue list differ")
     packs = sum(1 for r in index["skills"] if len(r) < 7 or not r[6])
     lead = page.find("p", class_="lead")[0][1]
-    for number in (f"{packs:,} agent skills in {len(want)} venue packs", "(62)", "with 63 more ranked A"):
+    for number in (f"{packs:,} agent skills in {len(want)} venue packs", "(62)", "with 67 more ranked A"):
         if number not in lead:
             errors.append(f"index.html: the lead should say {number!r}")
     for vid in want:

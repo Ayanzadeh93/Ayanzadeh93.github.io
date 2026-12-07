@@ -1,0 +1,21 @@
+{
+  "name": "approx-random-conference-skills",
+  "version": "0.1.0",
+  "description": "Conference skills for APPROX/RANDOM.",
+  "skills": [
+    "./skills/approx-random-topic-selection",
+    "./skills/approx-random-workflow",
+    "./skills/approx-random-writing-style",
+    "./skills/approx-random-related-work",
+    "./skills/approx-random-experiments",
+    "./skills/approx-random-reproducibility",
+    "./skills/approx-random-supplementary",
+    "./skills/approx-random-artifact",
+    "./skills/approx-random-submission",
+    "./skills/approx-random-review-process",
+    "./skills/approx-random-author-response",
+    "./skills/approx-random-camera-ready",
+    "./skills/approx-random-oral",
+    "./skills/approx-random-poster"
+  ]
+}

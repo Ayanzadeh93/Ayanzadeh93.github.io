@@ -59,7 +59,8 @@ TAGS = {
 NUMBER = r"(?:\d[\d,]*|four|six|seven|eight|nine|ten|eleven|twelve|fourteen|eighteen)"
 STORED = re.compile(
     rf"\b{NUMBER}(?:\s+(?:to|and)\s+{NUMBER})?(?:\s+[\w-]+){{0,3}}\s+(?:pages?|words)\b"
-    r"|there is no page limit|no page-length requirement|no hard page limit", re.I)
+    r"|there is no page limit|no page-length requirement|no hard page limit"
+    r"|may not exceed \d+ lines of text", re.I)
 NOT_STORED = re.compile(r"No (?:[\w&]+ ){0,4}(?:research-track )?page limit is stored")
 
 

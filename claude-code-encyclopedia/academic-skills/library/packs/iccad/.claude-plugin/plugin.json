@@ -1,0 +1,21 @@
+{
+  "name": "iccad-conference-skills",
+  "version": "0.1.0",
+  "description": "Conference skills for ICCAD.",
+  "skills": [
+    "./skills/iccad-topic-selection",
+    "./skills/iccad-workflow",
+    "./skills/iccad-writing-style",
+    "./skills/iccad-related-work",
+    "./skills/iccad-experiments",
+    "./skills/iccad-reproducibility",
+    "./skills/iccad-supplementary",
+    "./skills/iccad-artifact",
+    "./skills/iccad-submission",
+    "./skills/iccad-review-process",
+    "./skills/iccad-author-response",
+    "./skills/iccad-camera-ready",
+    "./skills/iccad-oral",
+    "./skills/iccad-poster"
+  ]
+}

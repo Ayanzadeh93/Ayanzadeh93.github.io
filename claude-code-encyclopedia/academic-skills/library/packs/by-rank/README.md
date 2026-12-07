@@ -82,6 +82,7 @@ No pack in this repository is CORE B yet. The B list is large, and it is not sta
 | AAMAS | [aamas](../aamas/) |
 | ACSAC | [acsac](../acsac/) |
 | AISTATS | [aistats](../aistats/) |
+| APPROX/RANDOM | [approx-random](../approx-random/) |
 | AsiaCCS | [asiaccs](../asiaccs/) |
 | ASSETS | [assets](../assets/) |
 | BMVC | [bmvc](../bmvc/) |
@@ -98,6 +99,7 @@ No pack in this repository is CORE B yet. The B list is large, and it is not sta
 | EACL | [eacl](../eacl/) |
 | EASE | [ease](../ease/) |
 | ECOOP | [ecoop](../ecoop/) |
+| ESA | [esa](../esa/) |
 | ESOP | [esop](../esop/) |
 | EuroS&P | [eurosp](../eurosp/) |
 | EuroSys | [eurosys](../eurosys/) |
@@ -107,6 +109,7 @@ No pack in this repository is CORE B yet. The B list is large, and it is not sta
 | GECCO | [gecco](../gecco/) |
 | HotOS | [hotos](../hotos/) |
 | HPDC | [hpdc](../hpdc/) |
+| ICCAD | [iccad](../iccad/) |
 | ICDAR | [icdar](../icdar/) |
 | ICFP | [icfp](../icfp/) |
 | ICME | [icme](../icme/) |
@@ -138,6 +141,7 @@ No pack in this repository is CORE B yet. The B list is large, and it is not sta
 | SC | [sc](../sc/) |
 | SIGCSE | [sigcse](../sigcse/) |
 | SIGSPATIAL | [sigspatial](../sigspatial/) |
+| STACS | [stacs](../stacs/) |
 | UAI | [uai](../uai/) |
 | UMAP | [umap](../umap/) |
 | WACV | [wacv](../wacv/) |
