@@ -1349,6 +1349,35 @@
       }
     },
     {
+      "id": "gecco",
+      "name": "GECCO",
+      "fullName": "Genetic and Evolutionary Computation Conference",
+      "aliases": [
+        "ACM GECCO"
+      ],
+      "area": "ai",
+      "field": "Evolutionary computation",
+      "kind": "conference",
+      "call": "https://gecco-2027.sigevo.org/Call-for-Papers",
+      "core": {
+        "status": "ranked",
+        "rank": "A",
+        "id": 556,
+        "title": "Genetic and Evolutionary Computations",
+        "history": {
+          "CORE2018": "A",
+          "CORE2020": "A",
+          "CORE2021": "A",
+          "CORE2023": "A",
+          "ICORE2026": "A"
+        }
+      },
+      "ccf": {
+        "rank": "C",
+        "page": 59
+      }
+    },
+    {
       "id": "hotos",
       "name": "HotOS",
       "fullName": "ACM SIGOPS Workshop on Hot Topics in Operating Systems",
@@ -1643,6 +1672,35 @@
       "ccf": {
         "rank": "A",
         "page": 57
+      }
+    },
+    {
+      "id": "icme",
+      "name": "ICME",
+      "fullName": "IEEE International Conference on Multimedia and Expo",
+      "aliases": [
+        "IEEE ICME"
+      ],
+      "area": "vision",
+      "field": "Multimedia",
+      "kind": "conference",
+      "call": "https://2027.ieeeicme.org/authors/initial-author-instructions",
+      "core": {
+        "status": "ranked",
+        "rank": "A",
+        "id": 664,
+        "title": "IEEE International Conference on Multimedia and Expo",
+        "history": {
+          "CORE2018": "B",
+          "CORE2020": "B",
+          "CORE2021": "A",
+          "CORE2023": "A",
+          "ICORE2026": "A"
+        }
+      },
+      "ccf": {
+        "rank": "B",
+        "page": 48
       }
     },
     {

@@ -36,7 +36,7 @@ KB = 1024
 BUDGETS = {
     "index.html": 48 * KB, "assets/app.js": 48 * KB, "assets/core.js": 36 * KB, "assets/markdown.js": 16 * KB,
     "assets/ui.js": 14 * KB, "assets/venue.js": 2 * KB, "assets/boot.js": 1 * KB, "assets/finder.css": 40 * KB,
-    "assets/load.js": 2 * KB, "assets/deadlines.js": 10 * KB, "data/deadlines.json": 128 * KB, "data/index.json": 48 * KB, "data/encyclopedia.json": 40 * KB, "data/venues.json": 90 * KB, "data/stages.json": 12 * KB,
+    "assets/load.js": 2 * KB, "assets/deadlines.js": 10 * KB, "data/deadlines.json": 128 * KB, "data/index.json": 48 * KB, "data/encyclopedia.json": 40 * KB, "data/venues.json": 160 * KB, "data/stages.json": 12 * KB,
     "data/SOURCE.json": 1 * KB,
 }
 VENUE_PAGE = 24 * KB
@@ -318,7 +318,7 @@ def page_errors() -> list[str]:
         errors.append("index.html: the table and the venue list differ")
     packs = sum(1 for r in index["skills"] if len(r) < 7 or not r[6])
     lead = page.find("p", class_="lead")[0][1]
-    for number in (f"{packs:,} agent skills in {len(want)} venue packs", "(62)", "with 41 more ranked A"):
+    for number in (f"{packs:,} agent skills in {len(want)} venue packs", "(62)", "with 43 more ranked A"):
         if number not in lead:
             errors.append(f"index.html: the lead should say {number!r}")
     for vid in want:

@@ -1,7 +1,6 @@
 # The year columns (CORE exports, joined on the portal row id) and the ccf columns (7th edition PDF) were read
 # again, separately from data/venues.json. Whether a venue has a history at all, its name, area, kind and length
 # columns are frozen copies of the site's own data: they catch an accidental edit, not a mistake made at the start.
-id	name	area	kind	2018	2020	2021	2023	2026	ccf	ccf_page	length
 3dv	3DV	vision	conference	-	-	-	-	-	C	49	live
 aaai	AAAI	ai	conference	A*	A*	A*	A*	A*	A	57	stored
 acl	ACL	nlp	conference	A*	A*	A*	A*	A*	A	57	stored
@@ -44,6 +43,7 @@ fast	FAST	systems	conference	A	A	A	A	A	A	5	stored
 focs	FOCS	theory	conference	A*	A*	A*	A*	A*	A	41	stored
 fpga	FPGA	systems	conference	-	-	-	TBR	A	B	6	stored
 fse	FSE	plse	conference	A*	A*	A*	A*	A*	A	27	live
+gecco	GECCO	ai	conference	A	A	A	A	A	C	59	stored
 hotos	HotOS	systems	conference	A	A	A	A	A	B	29	stored
 hpca	HPCA	systems	conference	A*	A*	A*	A*	A*	A	5	stored
 hpdc	HPDC	systems	conference	A	A	A	A	A	A	5	stored
@@ -55,10 +55,12 @@ icde	ICDE	data	conference	A*	A*	A*	A*	A*	A	35	live
 icdm	ICDM	data	conference	A*	A*	A*	A*	A*	B	36	live
 icfp	ICFP	plse	conference	A*	A*	A	A	A	B	28	stored
 iclr	ICLR	ml	conference	-	-	A*	A*	A*	A	57	stored
+icme	ICME	vision	conference	B	B	A	A	A	B	48	stored
 icml	ICML	ml	conference	A*	A*	A*	A*	A*	A	57	stored
 icra	ICRA	robotics	conference	B	B	B (needs review)	A*	A*	B	58	live
 ics	ICS	systems	conference	A	A	A	A	A	B	7	stored
 icse	ICSE	plse	conference	A*	A*	A*	A*	A*	A	27	stored
+id	name	area	kind	2018	2020	2021	2023	2026	ccf	ccf_page	length
 ijcai	IJCAI	ai	conference	A*	A*	A*	A*	A*	B	58	live
 imc	IMC	networks	conference	A	A	A	A	A	B	14	stored
 imwut	IMWUT	hci	journal	-	-	-	-	-	-	-	stored

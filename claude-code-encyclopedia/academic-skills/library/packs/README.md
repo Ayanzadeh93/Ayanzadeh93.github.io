@@ -124,5 +124,7 @@ These packs are the unit we will publish later. They are not a marketplace packa
 | Computational complexity | CCC | [packs/ccc](ccc/) | 14 |
 | Cryptographic hardware and embedded systems | CHES | [packs/ches](ches/) | 14 |
 | Empirical software engineering | EASE | [packs/ease](ease/) | 14 |
+| Multimedia | ICME | [packs/icme](icme/) | 14 |
+| Evolutionary computation | GECCO | [packs/gecco](gecco/) | 14 |
 
 ARR is the upload for ACL, EMNLP, NAACL, and EACL. Those conference packs do not replace it.

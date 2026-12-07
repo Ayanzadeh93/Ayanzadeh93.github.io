@@ -98,9 +98,11 @@ No pack in this repository is CORE B yet. The B list is large, and it is not sta
 | EuroSys | [eurosys](../eurosys/) |
 | FAST | [fast](../fast/) |
 | FPGA | [fpga](../fpga/) |
+| GECCO | [gecco](../gecco/) |
 | HotOS | [hotos](../hotos/) |
 | HPDC | [hpdc](../hpdc/) |
 | ICFP | [icfp](../icfp/) |
+| ICME | [icme](../icme/) |
 | ICS | [ics](../ics/) |
 | IMC | [imc](../imc/) |
 | IROS | [iros](../iros/) |

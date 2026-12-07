@@ -1,0 +1,21 @@
+{
+  "name": "gecco-conference-skills",
+  "version": "0.1.0",
+  "description": "Conference skills for GECCO.",
+  "skills": [
+    "./skills/gecco-topic-selection",
+    "./skills/gecco-workflow",
+    "./skills/gecco-writing-style",
+    "./skills/gecco-related-work",
+    "./skills/gecco-experiments",
+    "./skills/gecco-reproducibility",
+    "./skills/gecco-supplementary",
+    "./skills/gecco-artifact",
+    "./skills/gecco-submission",
+    "./skills/gecco-review-process",
+    "./skills/gecco-author-response",
+    "./skills/gecco-camera-ready",
+    "./skills/gecco-oral",
+    "./skills/gecco-poster"
+  ]
+}
