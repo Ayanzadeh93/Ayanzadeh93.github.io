@@ -1285,6 +1285,15 @@ def journals_html(profile: dict) -> str:
     )
 
 
+def editorial_html(profile: dict) -> str:
+    return "\n".join(
+        f'    <li><span class="rows__main"><a href="{esc(e["url"])}">{esc(e["journal"])}</a> '
+        f'<small>{esc(e["role"])} · {esc(e["section"])}</small></span>'
+        f'<span class="rows__side">{esc(e["when"])}</span></li>'
+        for e in profile.get("editorial_service", [])
+    )
+
+
 def render_teaching(profile: dict) -> str:
     """Homepage: teaching on the left, reviewing and mentoring on the right."""
     teaching = profile["teaching"]
@@ -1301,6 +1310,12 @@ def render_teaching(profile: dict) -> str:
   </div>
   <div class="stack stack--5">
     <div class="panel" id="service" data-reveal>
+      <h3 class="panel__title">Editorial board service</h3>
+      <ul class="rows" aria-label="Editorial appointments">
+{editorial_html(profile)}
+      </ul>
+    </div>
+    <div class="panel" data-reveal>
       <h3 class="panel__title">Journal reviewer</h3>
       <ul class="rows" aria-label="Journals reviewed for">
 {journals_html(profile)}
@@ -1467,6 +1482,10 @@ def render_cv(profile: dict, pubs: list[dict], topics: dict, site: dict) -> str:
       </section>
       <section id="service" aria-labelledby="service-h">
         <h2 id="service-h">Service and memberships</h2>
+        <h3 class="cv-sub">Editorial board service</h3>
+        <ul class="rows" aria-label="Editorial appointments">
+{indent(editorial_html(profile), 6)}
+        </ul>
         <h3 class="cv-sub">Journal reviewer</h3>
         <ul class="rows" aria-label="Journals reviewed for">
 {indent(journals_html(profile), 6)}

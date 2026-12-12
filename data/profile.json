@@ -208,6 +208,15 @@
       "Ran labs and discussion support, held office hours, and graded assignments and exams"
     ]
   },
+  "editorial_service": [
+    {
+      "role": "Community Reviewer",
+      "journal": "Frontiers in Quantum Science and Technology",
+      "section": "Quantum Computing and Simulation",
+      "when": "Nov 2026 – Present",
+      "url": "https://www.frontiersin.org/journals/quantum-science-and-technology/sections/quantum-computing-and-simulation"
+    }
+  ],
   "reviewing": [
     {
       "journal": "Expert Systems with Applications",
