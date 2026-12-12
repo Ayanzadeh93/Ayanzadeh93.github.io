@@ -1,9 +1,11 @@
 ## 201 upcoming dates for 87 of 138 venues
 
-confirmed: 154 · not-found: 44 · unreachable: 3 · unchecked: 0
+confirmed: 154 · not-found: 46 · unreachable: 1 · unchecked: 0
 
 | Changed | From | To |
 |---|---|---|
+| ICAPS 2027 rebuttal | 2027-02-08 | 2027-02-23 |
+| ICAPS 2027 notification | 2027-02-26 | 2027-03-19 |
 
 ### Sources disagree
 - AAMAS 2027 notification: 2027-02-01, also given as 2026-12-21
