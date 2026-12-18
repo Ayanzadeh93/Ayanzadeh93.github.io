@@ -1,6 +1,6 @@
-## 221 upcoming dates for 87 of 138 venues
+## 219 upcoming dates for 87 of 138 venues
 
-confirmed: 167 · not-found: 48 · unreachable: 6 · unchecked: 0
+confirmed: 170 · not-found: 45 · unreachable: 4 · unchecked: 0
 
 | Changed | From | To |
 |---|---|---|
