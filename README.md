@@ -4,7 +4,6 @@ confirmed: 179 · not-found: 50 · unreachable: 0 · unchecked: 0
 
 | Changed | From | To |
 |---|---|---|
-| SIGMETRICS 2027 notification | new | 2027-03-10 |
 
 ### Sources disagree
 - AAMAS 2027 notification: 2027-02-01, also given as 2026-12-21
