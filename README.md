@@ -1,13 +1,10 @@
-## 228 upcoming dates for 87 of 138 venues
+## 229 upcoming dates for 87 of 138 venues
 
-confirmed: 178 · not-found: 50 · unreachable: 0 · unchecked: 0
+confirmed: 179 · not-found: 50 · unreachable: 0 · unchecked: 0
 
 | Changed | From | To |
 |---|---|---|
-| ASE 2027 abstract | new | 2027-03-04 |
-| ASE 2027 paper | new | 2027-03-10 |
-| ASE 2027 rebuttal | new | 2027-05-24 |
-| ASE 2027 notification | new | 2027-07-27 |
+| SIGMETRICS 2027 notification | new | 2027-03-10 |
 
 ### Sources disagree
 - AAMAS 2027 notification: 2027-02-01, also given as 2026-12-21
