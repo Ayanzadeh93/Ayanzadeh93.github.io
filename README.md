@@ -1,9 +1,10 @@
-## 228 upcoming dates for 86 of 138 venues
+## 229 upcoming dates for 86 of 138 venues
 
-confirmed: 173 · not-found: 55 · unreachable: 0 · unchecked: 0
+confirmed: 174 · not-found: 55 · unreachable: 0 · unchecked: 0
 
 | Changed | From | To |
 |---|---|---|
+| EuroSys 2027 notification | new | 2027-01-29 |
 
 ### Sources disagree
 - AAMAS 2027 notification: 2027-02-01, also given as 2026-12-21
