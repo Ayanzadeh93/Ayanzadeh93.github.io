@@ -1,10 +1,9 @@
 ## 236 upcoming dates for 89 of 138 venues
 
-confirmed: 130 · not-found: 103 · unreachable: 3 · unchecked: 0
+confirmed: 182 · not-found: 51 · unreachable: 3 · unchecked: 0
 
 | Changed | From | To |
 |---|---|---|
-| DIS 2027 notification | new | 2027-03-19 |
 
 ### Sources disagree
 - AAMAS 2027 notification: 2027-02-01, also given as 2026-12-21
