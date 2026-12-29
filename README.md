@@ -1,9 +1,13 @@
-## 236 upcoming dates for 89 of 138 venues
+## 240 upcoming dates for 89 of 138 venues
 
-confirmed: 182 · not-found: 51 · unreachable: 3 · unchecked: 0
+confirmed: 183 · not-found: 54 · unreachable: 3 · unchecked: 0
 
 | Changed | From | To |
 |---|---|---|
+| CCS 2027 rebuttal | new | 2027-03-22 |
+| CCS 2027 rebuttal | new | 2027-06-28 |
+| CCS 2027 notification | new | 2027-04-14 |
+| CCS 2027 notification | new | 2027-07-14 |
 
 ### Sources disagree
 - AAMAS 2027 notification: 2027-02-01, also given as 2026-12-21
